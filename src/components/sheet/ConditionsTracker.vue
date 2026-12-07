@@ -183,16 +183,16 @@
           <span>Roll Fortitude Survival (DC 15, Bonus {{ heroStore.dyingTacticalState.fortitudeBonus >= 0 ? `+${heroStore.dyingTacticalState.fortitudeBonus}` : heroStore.dyingTacticalState.fortitudeBonus }})</span>
         </button>
 
-        <!-- 2. Spend Hero Point (Escape Death) -->
+        <!-- 2. Spend Hero Point (Improve Fortitude Survival Roll) -->
         <button
           v-if="!heroStore.isDead"
           type="button"
           class="btn-dying-sec"
           :disabled="heroStore.character.heroPoints <= 0"
-          @click="heroStore.spendHeroPointToStabilize()"
+          @click="heroStore.improveDyingRollWithHeroPoint()"
         >
           <i class="ri-copper-coin-line"></i>
-          <span>Spend 1 HP (Escape Death)</span>
+          <span>Spend 1 HP (Improve Roll)</span>
         </button>
 
         <!-- 3. Ally Treatment Check (DC 15) -->

@@ -169,39 +169,39 @@ const activeSection = ref('All');
 const searchQuery = ref('');
 
 const combatActions = [
-  { action: 'Aid', type: 'Standard', effect: '+2 circumstance bonus (+5 with 3+ degrees of success) to an ally\'s check on their next turn.' },
-  { action: 'Aim', type: 'Standard', effect: '+2 circumstance bonus on your next ranged attack check (+5 if you spend a full round aiming).' },
+  { action: 'Aid', type: 'Standard', effect: 'Make a DC 10 attack check: grants an ally +2 circumstance bonus (+5 with 3+ degrees) on their next attack check or Defense against that opponent.' },
+  { action: 'Aim', type: 'Standard', effect: '+5 circumstance bonus on close or close-range attacks (+2 at greater distance); you are Vulnerable while aiming.' },
   { action: 'Charge', type: 'Standard', effect: 'Move up to your full speed in a straight line and make a close attack with a -2 attack check penalty.' },
-  { action: 'Defend', type: 'Standard', effect: 'Active defense check; d20 rolls of 10 or less are treated as 11 for active defense until your next turn.' },
-  { action: 'Disarm', type: 'Standard', effect: 'Make an attack check at -2; target makes a STR or Dodge check vs. your attack result to keep hold of their weapon.' },
-  { action: 'Escape', type: 'Move', effect: 'Make an opposed STR or Acrobatics check against the grabber\'s STR to break free from a Grab condition.' },
-  { action: 'Grab', type: 'Standard', effect: 'Close attack check; target opposes with STR or Dodge. On success, target is Hindered & Vulnerable (or Defenseless & Immobile with 2 degrees).' },
-  { action: 'Recover', type: 'Standard', effect: 'Remove your highest damage condition (1 bruise) or recover from being fatigued; usable once per conflict.' },
-  { action: 'Smash', type: 'Standard', effect: 'Attack check against an inanimate or unattended object with -5 penalty; object has no active defense and Toughness resists damage.' },
-  { action: 'Trip', type: 'Standard', effect: 'Close attack check at -2; target resists with opposed STR, Agility, or Acrobatics. If you win, target falls Prone.' }
+  { action: 'Defend', type: 'Standard', effect: 'Opposed active defense check vs attacks until your next turn; add +10 to d20 rolls of 10 or less (yielding 11-20).' },
+  { action: 'Disarm', type: 'Standard', effect: 'Attack check at -2 (-5 ranged); if hit, make an opposed check of attack Damage vs. defender Strength.' },
+  { action: 'Escape', type: 'Move', effect: 'Make an Athletics or Acrobatics check against the grabber\'s routine check (10 + Strength/Grab rank) to break free.' },
+  { action: 'Grab', type: 'Standard', effect: 'Close attack check; target resists (DC 10 + rank) with STR or Dodge. 1 degree: Restrained (Immobile & Vulnerable); 2+ degrees: Bound (Defenseless, Immobile, Impaired).' },
+  { action: 'Recover', type: 'Entire Turn', effect: 'Removes your highest damage condition or 1 level of fatigue (or gives an extra resistance check), plus +2 active defenses until next turn; once per conflict.' },
+  { action: 'Smash', type: 'Standard', effect: 'Attack check against the active defense of an opponent holding or wearing an object (-5 penalty if held).' },
+  { action: 'Trip', type: 'Standard', effect: 'Close attack check at -2; opposed check of Acrobatics or Athletics vs. target\'s Acrobatics or Athletics to knock Prone.' }
 ];
 
 const combatManeuvers = [
-  { action: 'Accurate Attack', atkMod: '+1 to +5', defMod: '--', effect: 'Trade effect/damage rank for attack check bonus (up to +/-5 points).' },
-  { action: 'All-out Attack', atkMod: '+1 to +5', defMod: '-1 to -5', effect: 'Trade active defense (Dodge/Parry) for attack check bonus (up to +/-5 points).' },
-  { action: 'Defensive Attack', atkMod: '-1 to -5', defMod: '+1 to +5', effect: 'Trade attack check bonus to increase active defense (Dodge/Parry, up to +/-5 points).' },
-  { action: 'Power Attack', atkMod: '-1 to -5', defMod: '--', effect: 'Trade attack check bonus to increase Damage/Effect rank (up to +/-5 points).' },
-  { action: 'Slam Attack', atkMod: '-1 or -2', defMod: '+1 or +2', effect: 'A Charge attack using your full body velocity to inflict Damage based on your speed and mass.' },
+  { action: 'Accurate Attack', atkMod: '+1 to +2 (+5 w/ Adv)', defMod: '--', effect: 'Trade effect/damage rank for attack check bonus (up to +/-2 base, or +/-5 with Accurate Attack advantage).' },
+  { action: 'All-out Attack', atkMod: '+1 to +2 (+5 w/ Adv)', defMod: '-1 to -2 (-5 w/ Adv)', effect: 'Trade active defense (Dodge/Parry) for attack check bonus (up to +/-2 base, or +/-5 with All-out Attack advantage).' },
+  { action: 'Defensive Attack', atkMod: '-1 to -2 (-5 w/ Adv)', defMod: '+1 to +2 (+5 w/ Adv)', effect: 'Trade attack check bonus to increase active defense (up to +/-2 base, or +/-5 with Defensive Attack advantage).' },
+  { action: 'Power Attack', atkMod: '-1 to -2 (-5 w/ Adv)', defMod: '--', effect: 'Trade attack check bonus to increase Damage/Effect rank (up to +/-2 base, or +/-5 with Power Attack advantage).' },
+  { action: 'Slam Attack', atkMod: '-2', defMod: '--', effect: 'Charge inflicting movement speed rank (or normal damage) +1 (+2 if moving full distance); attacker makes Toughness check vs half damage rank.' },
   { action: 'Team Attack', atkMod: '--', defMod: '--', effect: 'Multiple allies coordinate their attacks against a single target to combine effective damage rank.' }
 ];
 
 const measurementRows = [
-  { rank: 0, mass: '50 lbs (25 kg)', distance: '30 ft (9 m)', speed: '30 ft/round (4 mph)', time: '6 seconds (1 round)' },
-  { rank: 1, mass: '100 lbs (50 kg)', distance: '60 ft (18 m)', speed: '60 ft/round (8 mph)', time: '12 seconds' },
-  { rank: 2, mass: '200 lbs (100 kg)', distance: '120 ft (36 m)', speed: '120 ft/round (16 mph)', time: '24 seconds' },
-  { rank: 3, mass: '400 lbs (200 kg)', distance: '250 ft (75 m)', speed: '250 ft/round (30 mph)', time: '1 minute' },
-  { rank: 4, mass: '800 lbs (400 kg)', distance: '500 ft (150 m)', speed: '500 ft/round (60 mph)', time: '2 minutes' },
-  { rank: 5, mass: '1,600 lbs (800 kg)', distance: '900 ft (250 m)', speed: '900 ft/round (120 mph)', time: '4 minutes' },
-  { rank: 6, mass: '1.5 tons (1.6 k-ton)', distance: '1,800 ft (500 m)', speed: '1,800 ft/round (250 mph)', time: '8 minutes' },
-  { rank: 7, mass: '3 tons', distance: '1/2 mile (1 km)', speed: '1/2 mile/round (500 mph)', time: '15 minutes' },
-  { rank: 8, mass: '6 tons', distance: '1 mile (2 km)', speed: '1 mile/round (Mach 1)', time: '30 minutes' },
-  { rank: 9, mass: '12 tons', distance: '2 miles (4 km)', speed: '2 miles/round (Mach 2)', time: '1 hour' },
-  { rank: 10, mass: '25 tons', distance: '4 miles (8 km)', speed: '4 miles/round (Mach 4)', time: '2 hours' }
+  { rank: 0, mass: '50 lbs (25 kg)', distance: '30 ft (9 m)', speed: '30 ft/round (2 mph)', time: '6 seconds (1 round)' },
+  { rank: 1, mass: '100 lbs (50 kg)', distance: '60 ft (18 m)', speed: '60 ft/round (4 mph)', time: '12 seconds' },
+  { rank: 2, mass: '200 lbs (100 kg)', distance: '120 ft (36 m)', speed: '120 ft/round (8 mph)', time: '30 seconds' },
+  { rank: 3, mass: '400 lbs (200 kg)', distance: '250 ft (75 m)', speed: '250 ft/round (16 mph)', time: '1 minute' },
+  { rank: 4, mass: '800 lbs (400 kg)', distance: '500 ft (150 m)', speed: '500 ft/round (30 mph)', time: '2 minutes' },
+  { rank: 5, mass: '1,600 lbs (800 kg)', distance: '900 ft (250 m)', speed: '900 ft/round (60 mph)', time: '4 minutes' },
+  { rank: 6, mass: '3,200 lbs (1.6 tons)', distance: '1,800 ft (500 m)', speed: '1,800 ft/round (120 mph)', time: '8 minutes' },
+  { rank: 7, mass: '3 tons', distance: '1/2 mile (1 km)', speed: '1/2 mile/round (250 mph)', time: '15 minutes' },
+  { rank: 8, mass: '6 tons', distance: '1 mile (2 km)', speed: '1 mile/round (500 mph)', time: '30 minutes' },
+  { rank: 9, mass: '12 tons', distance: '2 miles (4 km)', speed: '2 miles/round (1,000 mph)', time: '1 hour' },
+  { rank: 10, mass: '25 tons', distance: '4 miles (8 km)', speed: '4 miles/round (2,000 mph)', time: '2 hours' }
 ];
 
 const filteredActions = computed(() => {

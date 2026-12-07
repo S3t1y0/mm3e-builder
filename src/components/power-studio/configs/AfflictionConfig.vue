@@ -635,7 +635,7 @@ function applyAfflictionPreset(preset) {
     'Disabled': 'Defenseless',
     'Paralyzed': 'Incapacitated',
     'Asleep': 'Unaware',
-    'Controlled': 'Defenseless',
+    'Controlled': 'Unaware',
     'Incapacitated': 'Paralyzed'
   };
 
@@ -645,7 +645,7 @@ function applyAfflictionPreset(preset) {
 
   const t1 = cfg.value?.firstDegree?.find(x => x !== p1 && x !== s1) || 'Hindered';
   const t2 = cfg.value?.secondDegree?.find(x => x !== p2 && x !== s2) || 'Disabled';
-  const t3 = cfg.value?.thirdDegree?.find(x => x !== p3 && x !== s3) || 'Blind';
+  const t3 = cfg.value?.thirdDegree?.find(x => x !== p3 && x !== s3) || 'Transformed';
 
   props.effect.config.firstConditions = [p1, s1, t1];
   props.effect.config.secondConditions = [p2, s2, t2];

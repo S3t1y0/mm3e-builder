@@ -233,24 +233,29 @@ export const useHeroStore = defineStore('hero', {
       const eff = this.effectiveAbilities;
       const traits = this.activeEnhancedTraits;
       const bought = state.character.defensesBought || {};
-      const isStaAbsent = (state.character.absentAbilities || []).includes('STA');
+      const absent = state.character.absentAbilities || [];
+      const isStaAbsent = absent.includes('STA');
+      const isAglAbsent = absent.includes('AGL');
+      const isIntAbsent = absent.includes('INT');
+      const isAweAbsent = absent.includes('AWE');
+      const isPreAbsent = absent.includes('PRE');
 
-      // Calculate Protection bonus from Powers
+      // Protection power vs. Equipment Armor: non-stacking, only highest applies
       const powerProtBonus = this.protectionBonus;
-      // Calculate Armor Protection bonus from equipped equipment (non-stacking, take highest)
       const armorBonus = this.equipmentArmorBonus;
-      // Calculate Active Defense bonus from equipped shields (Dodge & Parry)
+      const nonStackingArmor = Math.max(powerProtBonus, armorBonus);
+      // Equipment Shield bonus vs. Enhanced Defenses: non-stacking for equipment bonus
       const shieldBonus = this.equipmentShieldBonus;
 
-      // Calculate Defensive Roll advantage bonus to Toughness
+      // Defensive Roll advantage bonus to Toughness (note: active defense, lost when Vulnerable/Defenseless)
       const defRoll = (this.effectiveAdvantages || []).find(a => (a.name || '').toLowerCase() === 'defensive roll')?.ranks || 0;
 
       return {
-        DODGE: (eff.AGL || 0) + (bought.DODGE || 0) + (traits.defenses.DODGE || 0) + shieldBonus,
-        PARRY: (eff.FGT || 0) + (bought.PARRY || 0) + (traits.defenses.PARRY || 0) + shieldBonus,
+        DODGE: (isAglAbsent || isAweAbsent) ? null : ((eff.AGL || 0) + (bought.DODGE || 0) + Math.max(traits.defenses.DODGE || 0, shieldBonus)),
+        PARRY: isAweAbsent ? null : ((eff.FGT || 0) + (bought.PARRY || 0) + Math.max(traits.defenses.PARRY || 0, shieldBonus)),
         FORTITUDE: isStaAbsent ? null : ((eff.STA || 0) + (bought.FORTITUDE || 0) + (traits.defenses.FORTITUDE || 0)),
-        TOUGHNESS: (eff.STA || 0) + (bought.TOUGHNESS || 0) + powerProtBonus + armorBonus + defRoll + (traits.defenses.TOUGHNESS || 0),
-        WILL: (eff.AWE || 0) + (bought.WILL || 0) + (traits.defenses.WILL || 0)
+        TOUGHNESS: (eff.STA || 0) + nonStackingArmor + defRoll + (traits.defenses.TOUGHNESS || 0),
+        WILL: (isIntAbsent || isPreAbsent || isAweAbsent) ? null : ((eff.AWE || 0) + (bought.WILL || 0) + (traits.defenses.WILL || 0))
       };
     },
 
@@ -308,9 +313,19 @@ export const useHeroStore = defineStore('hero', {
     },
 
     totalDefensePP(state) {
-      const isStaAbsent = (state.character.absentAbilities || []).includes('STA');
+      const absent = state.character.absentAbilities || [];
+      const isStaAbsent = absent.includes('STA');
+      const isAglAbsent = absent.includes('AGL');
+      const isIntAbsent = absent.includes('INT');
+      const isAweAbsent = absent.includes('AWE');
+      const isPreAbsent = absent.includes('PRE');
       return sum(Object.entries(state.character.defensesBought || {}), ([key, val]) => {
-        return (key !== 'TOUGHNESS' && !(key === 'FORTITUDE' && isStaAbsent)) ? (val || 0) : 0;
+        if (key === 'TOUGHNESS') return 0;
+        if (key === 'FORTITUDE' && isStaAbsent) return 0;
+        if (key === 'DODGE' && (isAglAbsent || isAweAbsent)) return 0;
+        if (key === 'PARRY' && isAweAbsent) return 0;
+        if (key === 'WILL' && (isIntAbsent || isPreAbsent || isAweAbsent)) return 0;
+        return val || 0;
       });
     },
 
@@ -451,8 +466,9 @@ export const useHeroStore = defineStore('hero', {
     initiativeTotal() {
       const eff = this.effectiveAbilities || {};
       const initBonus = this.getAdvantageRanks('Improved Initiative') * 4;
+      const powerInit = Number(this.activeEnhancedTraits?.initiative) || 0;
       const circ = this.circumstancePenalty || 0;
-      return (eff.AGL || 0) + initBonus + circ;
+      return (eff.AGL || 0) + initBonus + powerInit + circ;
     },
 
     speedTotal() {
@@ -666,28 +682,24 @@ export const useHeroStore = defineStore('hero', {
 
     getDefenseTotal(code) {
       const c = (code || '').toUpperCase();
-      if (c === 'FORTITUDE' && this.isAbilityAbsent('STA')) {
-        return null;
-      }
-      return this.defenseTotals?.[c] ?? 0;
+      if (!(c in (this.defenseTotals || {}))) return 0;
+      return this.defenseTotals[c];
     },
 
     getDefenseBase(code) {
       const c = (code || '').toUpperCase();
       const eff = this.effectiveAbilities || {};
-      const advs = this.character.advantages || [];
-      const initAdv = advs.find(a => a.name === 'Improved Initiative');
-      const initBonus = (initAdv ? (initAdv.ranks || 1) * 4 : 0);
+      const initBonus = this.getAdvantageRanks('Improved Initiative') * 4 + (Number(this.activeEnhancedTraits?.initiative) || 0);
 
       const map = {
-        'DODGE': eff.AGL !== null ? (eff.AGL || 0) : 0,
-        'PARRY': eff.FGT !== null ? (eff.FGT || 0) : 0,
-        'FORTITUDE': eff.STA !== null ? (eff.STA || 0) : null,
+        'DODGE': this.defenseTotals?.DODGE === null ? null : (eff.AGL !== null ? (eff.AGL || 0) : 0),
+        'PARRY': this.defenseTotals?.PARRY === null ? null : (eff.FGT !== null ? (eff.FGT || 0) : 0),
+        'FORTITUDE': this.defenseTotals?.FORTITUDE === null ? null : (eff.STA !== null ? (eff.STA || 0) : null),
         'TOUGHNESS': eff.STA !== null ? (eff.STA || 0) : 0,
-        'WILL': eff.AWE !== null ? (eff.AWE || 0) : 0,
+        'WILL': this.defenseTotals?.WILL === null ? null : (eff.AWE !== null ? (eff.AWE || 0) : 0),
         'INITIATIVE': (eff.AGL || 0) + initBonus
       };
-      return map[c] ?? 0;
+      return map[c] !== undefined ? map[c] : 0;
     },
 
     getAbility(code) {
@@ -863,7 +875,7 @@ export const useHeroStore = defineStore('hero', {
     setAbility(key, rank) {
       const code = (key || '').toUpperCase();
       if (this.character.abilities[code] !== undefined) {
-        this.character.abilities[code] = Number(rank);
+        this.character.abilities[code] = Math.max(-5, Number(rank) || 0);
         this.pushHistory();
       }
     },
@@ -976,6 +988,11 @@ export const useHeroStore = defineStore('hero', {
 
     setDefense(key, rank) {
       const code = (key || '').toUpperCase();
+      if (code === 'TOUGHNESS') return; // Toughness cannot be purchased directly with PP
+      if (code === 'FORTITUDE' && this.isAbilityAbsent('STA')) return;
+      if (code === 'DODGE' && (this.isAbilityAbsent('AGL') || this.isAbilityAbsent('AWE'))) return;
+      if (code === 'PARRY' && this.isAbilityAbsent('AWE')) return;
+      if (code === 'WILL' && (this.isAbilityAbsent('INT') || this.isAbilityAbsent('PRE') || this.isAbilityAbsent('AWE'))) return;
       if (!this.character.defensesBought) {
         this.character.defensesBought = {
           DODGE: 0,
@@ -1144,6 +1161,10 @@ export const useHeroStore = defineStore('hero', {
 
       const rule = getAdvantageRule(trimmedName);
       const isMulti = rule?.allowMultiple || !!trimmedSpec;
+      const isLuck = trimmedName.toLowerCase() === 'luck';
+      const maxCap = isLuck
+        ? Math.max(1, Math.floor((this.character.powerLevel || 10) / 2))
+        : (rule?.ranked ? (rule.maxRanks || Infinity) : 1);
 
       // Find existing: if multi, match both name and specification; if not, match name
       const existing = this.character.advantages.find(a => {
@@ -1156,13 +1177,15 @@ export const useHeroStore = defineStore('hero', {
       });
 
       if (existing) {
-        existing.ranks = (Number(existing.ranks) || 1) + 1;
+        if (!rule || rule.ranked) {
+          existing.ranks = Math.min(maxCap, (Number(existing.ranks) || 1) + 1);
+        }
       } else {
         this.character.advantages.push({
           id: 'adv_' + Date.now() + Math.random().toString(36).substr(2, 4),
           name: trimmedName,
           specification: trimmedSpec,
-          ranks: targetRank,
+          ranks: Math.min(maxCap, Math.max(1, targetRank)),
           desc: rule?.desc || '',
           isCustom: false,
           category: rule?.category || 'General'
@@ -1323,30 +1346,36 @@ export const useHeroStore = defineStore('hero', {
       // Deduct 1 Hero Point
       this.character.heroPoints = Math.max(0, curHp - 1);
 
-      // M&M 3e Hero Point: d20 roll, if 1..10 add +10 (result 11..20)
+      const prevRoll = this.lastRoll;
+      // M&M 3e Hero/Victory Point Improve Roll: d20 roll, if 1..10 add +10 (11..20).
+      // Natural 20 only scores a critical threat on rawD20 === 20; keep better of the two rolls.
       const rawD20 = rollD20();
       const boosted = rawD20 <= 10;
       const d20 = boosted ? (rawD20 + 10) : rawD20;
-      const isCrit = (d20 === 20);
-      const isCritFail = (d20 === 1);
-      const modifier = this.lastRoll.modifier || 0;
-      const total = d20 + modifier;
-      const degrees = calculateDegrees(total, this.lastRoll.dc);
+      const isCrit = (rawD20 === 20);
+      const isCritFail = (rawD20 === 1);
+      const modifier = prevRoll.modifier || 0;
+      const rerollTotal = d20 + modifier;
+      const keptOriginal = (typeof prevRoll.total === 'number') && (prevRoll.total > rerollTotal);
+      const total = keptOriginal ? prevRoll.total : rerollTotal;
+      const degrees = calculateDegrees(total, prevRoll.dc);
 
       const rollData = {
         id: 'roll_' + Date.now(),
-        name: this.lastRoll.name,
-        d20,
-        rawD20,
+        name: prevRoll.name,
+        d20: keptOriginal ? prevRoll.d20 : d20,
+        rawD20: keptOriginal ? (prevRoll.rawD20 ?? prevRoll.d20) : rawD20,
         isHeroPointReroll: true,
-        isBoosted: boosted,
+        isBoosted: keptOriginal ? Boolean(prevRoll.isBoosted) : boosted,
+        keptOriginal,
+        rerollAttemptTotal: rerollTotal,
         modifier,
         total,
-        isCrit,
-        isCritFail,
+        isCrit: keptOriginal ? Boolean(prevRoll.isCrit) : isCrit,
+        isCritFail: keptOriginal ? Boolean(prevRoll.isCritFail) : isCritFail,
         degrees,
-        dc: this.lastRoll.dc,
-        category: this.lastRoll.category || 'General',
+        dc: prevRoll.dc,
+        category: prevRoll.category || 'General',
         timestamp: new Date().toLocaleTimeString()
       };
 
@@ -1504,12 +1533,61 @@ export const useHeroStore = defineStore('hero', {
       this.pushHistory();
     },
 
-    spendHeroPointToStabilize() {
+    improveDyingRollWithHeroPoint() {
       const hp = Number(this.character.heroPoints) || 0;
-      if (hp <= 0) return false;
+      if (hp <= 0) return null;
       this.character.heroPoints = hp - 1;
-      this.stabilizeHero('Hero Point (Escape Death)');
-      return true;
+
+      const isStaDeb = this.isStaDebilitated;
+      const staPenalty = isStaDeb ? -5 : 0;
+      const baseFort = Number(this.effectiveCombatDefenses.FORTITUDE) || 0;
+      const modifier = baseFort + staPenalty;
+
+      const rawD20 = rollD20();
+      const boosted = rawD20 <= 10;
+      const d20 = boosted ? (rawD20 + 10) : rawD20;
+      const total = d20 + modifier;
+      const degrees = calculateDegrees(total, DYING_DC);
+      const rollData = {
+        id: 'roll_' + Date.now(),
+        name: 'Dying Survival Check (Hero Point Improve Roll)',
+        d20,
+        rawD20,
+        isHeroPointReroll: true,
+        isBoosted: boosted,
+        modifier,
+        total,
+        isCrit: rawD20 === 20,
+        isCritFail: rawD20 === 1,
+        degrees,
+        dc: DYING_DC,
+        category: 'Defense',
+        isDyingCheck: true,
+        timestamp: new Date().toLocaleTimeString()
+      };
+
+      this.lastRoll = rollData;
+      if (!Array.isArray(this.rollHistory)) this.rollHistory = [];
+      this.rollHistory.unshift(rollData);
+      if (this.rollHistory.length > 20) this.rollHistory.pop();
+
+      const evalResult = evaluateDyingFortitudeCheck(total, DYING_DC);
+      if (evalResult.isStabilized) {
+        this.stabilizeHero('Hero Point Improved Fortitude (2+ Degrees)');
+      } else if (evalResult.failureDegreesAdded > 0) {
+        const currentFailures = Number(this.character.dyingFailures) || 0;
+        this.character.dyingFailures = Math.min(DEATH_FAILURE_LIMIT, currentFailures + evalResult.failureDegreesAdded);
+        this.character.isDyingStable = false;
+      }
+
+      sendRollToVTT(rollData, this.character);
+      sendDiceRoll(rollData, this.character);
+      this.pushHistory();
+      return { rollData, evalResult };
+    },
+
+    spendHeroPointToStabilize() {
+      return this.improveDyingRollWithHeroPoint();
     },
 
     adjustDyingFailures(delta) {

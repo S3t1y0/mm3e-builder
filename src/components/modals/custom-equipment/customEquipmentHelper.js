@@ -61,11 +61,11 @@ export function createDefaultArmorConfig() {
 export function createDefaultVehicleConfig() {
   return {
     size: 'Medium',
-    str: 2,
+    str: 0,
     speedType: 'Ground',
     speedRank: 5,
-    defense: 1,
-    toughness: 6,
+    defense: 0,
+    toughness: 5,
     impervious: 0,
     features: []
   };
@@ -74,7 +74,7 @@ export function createDefaultVehicleConfig() {
 export function createDefaultHqConfig() {
   return {
     size: 'Medium',
-    toughness: 8,
+    toughness: 6,
     features: []
   };
 }
@@ -113,15 +113,15 @@ export function getCategoryIcon(cat) {
 }
 
 export function getVehicleBaseStr(sz) {
-  return VEHICLE_SIZES.find(s => s.size === sz)?.strBase ?? 2;
+  return VEHICLE_SIZES.find(s => s.size === sz)?.strBase ?? 0;
 }
 
 export function getVehicleBaseTough(sz) {
-  return VEHICLE_SIZES.find(s => s.size === sz)?.toughBase ?? 6;
+  return VEHICLE_SIZES.find(s => s.size === sz)?.toughBase ?? 5;
 }
 
 export function getHQBaseTough(sz) {
-  return HQ_SIZES.find(s => s.size === sz)?.toughBase ?? 8;
+  return HQ_SIZES.find(s => s.size === sz)?.toughBase ?? 6;
 }
 
 export { getSpeedMph };
@@ -135,7 +135,7 @@ export function calculateAtkBonus(heroStore, weaponConfig, itemName, customDescr
       weapon: {
         ...weaponConfig,
         range: weaponConfig.rangeType,
-        attackBonus: weaponConfig.laserSight ? Number(weaponConfig.laserSightRanks || 1) : 0
+        attackBonus: weaponConfig.laserSight ? Number(weaponConfig.laserSightRanks || 1) * 2 : 0
       }
     };
     return getWeaponAttackBonus(resource, heroStore);
@@ -206,7 +206,7 @@ export function buildEquipmentResource({
     newResource.weapon = {
       isStrengthBased: weaponConfig.rangeType === 'Close' && weaponConfig.isStrengthBased,
       damageRank: weaponConfig.damageRank,
-      attackBonus: weaponConfig.laserSight ? Number(weaponConfig.laserSightRanks || 1) : 0,
+      attackBonus: weaponConfig.laserSight ? Number(weaponConfig.laserSightRanks || 1) * 2 : 0,
       range: weaponConfig.rangeType === 'Ranged' ? 'Ranged' : 'Close',
       crit: weaponConfig.critBonus > 0 ? `${20 - weaponConfig.critBonus}-20` : '20',
       resistance: 'Toughness',
@@ -314,7 +314,7 @@ export function parseResourceToConfigs(item) {
     subtle: hasTrait('Subtle') || hasTrait('Suppressed'),
     thrown: hasTrait('Thrown'),
     laserSight: (w.attackBonus > 0) || hasTrait('Laser Sight'),
-    laserSightRanks: w.attackBonus || getTraitRank('Laser Sight') || 0,
+    laserSightRanks: w.attackBonus > 0 ? Math.max(1, Math.round(w.attackBonus / 2)) : (getTraitRank('Laser Sight') || 0),
     improvedRange: hasTrait('Improved Range'),
     improvedRangeRanks: getTraitRank('Improved Range'),
     ricochet: hasTrait('Ricochet'),

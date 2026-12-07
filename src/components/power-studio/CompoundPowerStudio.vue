@@ -8,9 +8,9 @@
       <div class="warning-left">
         <i class="ri-error-warning-fill"></i>
         <div class="warning-text">
-          <h5 class="warning-title">Linked Effect Rule Discrepancy (DHH p. 147)</h5>
+          <h5 class="warning-title">Linked Effect Range Discrepancy</h5>
           <p class="warning-desc">
-            Effects linked to trigger together must have the same Action and Range as the Primary Effect ({{ validation.primaryAction }}, {{ validation.primaryRange }}).
+            Linked effects must operate at the same effective range; the combined action uses the longest component action (Primary: {{ validation.primaryAction }}, {{ validation.primaryRange }}).
           </p>
           <ul class="warning-bullets">
             <li v-for="(warn, wIdx) in validation.warnings" :key="'warn_' + wIdx">

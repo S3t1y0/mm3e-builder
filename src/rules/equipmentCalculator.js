@@ -14,21 +14,35 @@ import {
 export { SPEED_RANK_TABLE, SPEED_RANK_LIST, formatSpeedRank, getSpeedMph };
 
 export const HQ_SIZES = [
-  { size: 'Small', epCost: 0, toughBase: 8, desc: '1 room, hidden bunker, shed, small safehouse' },
-  { size: 'Medium', epCost: 1, toughBase: 8, desc: 'House, small clinic, brownstone townhouse, loft' },
-  { size: 'Large', epCost: 2, toughBase: 10, desc: 'Mansion, industrial warehouse, city hall wing' },
-  { size: 'Huge', epCost: 3, toughBase: 10, desc: 'Skyscraper, sprawling compound, tactical base' },
-  { size: 'Gargantuan', epCost: 4, toughBase: 12, desc: 'Castle fortress, deep subterranean complex, mountain redoubt' },
-  { size: 'Colossal', epCost: 5, toughBase: 14, desc: 'Remote volcanic island, orbital space station' },
-  { size: 'Awesome', epCost: 6, toughBase: 16, desc: 'Subterranean metropolis, planetary redoubt' }
+  { size: 'Small', epCost: 0, toughBase: 6, desc: '1 room, hidden bunker, shed, small safehouse' },
+  { size: 'Medium', epCost: 1, toughBase: 6, desc: 'House, small clinic, brownstone townhouse, loft' },
+  { size: 'Large', epCost: 2, toughBase: 6, desc: 'Mansion, industrial warehouse, city hall wing' },
+  { size: 'Huge', epCost: 3, toughBase: 6, desc: 'Skyscraper, sprawling compound, tactical base' },
+  { size: 'Gargantuan', epCost: 4, toughBase: 6, desc: 'Castle fortress, deep subterranean complex, mountain redoubt' },
+  { size: 'Colossal', epCost: 5, toughBase: 6, desc: 'Remote volcanic island, orbital space station' },
+  { size: 'Awesome', epCost: 6, toughBase: 6, desc: 'Subterranean metropolis, planetary redoubt' }
 ];
+
+export const VEHICLE_FEATURE_COSTS = {
+  'Mounted Heavy Weapon': 10,
+  'Smokescreen Dispenser': 12,
+  'Stealth Radar / ECM': 4,
+  'Armor Plating (Impervious)': 0
+};
+
+export function getVehicleFeatureCost(featureName, imperviousRank = 0) {
+  if (featureName === 'Armor Plating (Impervious)') {
+    return (Number(imperviousRank) || 0) > 0 ? 0 : 1;
+  }
+  return VEHICLE_FEATURE_COSTS[featureName] ?? 1;
+}
 
 export const ARMOR_EXTRAS = [
   { id: 'Subtle', label: 'Subtle (Concealed)', cost: 1, desc: 'Concealable under civilian clothes (e.g. Undercover Vest).' },
   { id: 'ImmunityCold', label: 'Immunity: Extreme Cold', cost: 1, desc: 'Protects from Arctic conditions and environmental frostbite.' },
   { id: 'ImmunityHeat', label: 'Immunity: Extreme Heat', cost: 1, desc: 'Protects from desert heat and environmental fire hazards.' },
   { id: 'ImmunityRad', label: 'Immunity: Radiation', cost: 1, desc: 'Lead-lined shielding against ambient radioactive zones.' },
-  { id: 'ImmunityGas', label: 'Immunity: Suffocation / Gas', cost: 1, desc: 'Built-in oxygen rebreather against smoke, toxic gas, and vacuum.' },
+  { id: 'ImmunityGas', label: 'Rebreather (20 Rds Air Supply)', cost: 1, desc: 'Filtered air supply providing Limited immunity to suffocation/gas for 20 rounds (full Suffocation is 2 EP).' },
   { id: 'SecondChance', label: 'Second Chance (Hazard Reroll)', cost: 1, desc: 'Reroll a failed Toughness check against a specific environmental hazard.' }
 ];
 
@@ -38,7 +52,7 @@ export const GADGET_PACKS = [
   { id: 'commlink', name: 'Commlink', cost: 1, category: 'Communications', desc: 'Miniaturized audio transceiver for team radio communications.' },
   { id: 'smartphone', name: 'Smartphone / Secure PDA', cost: 2, category: 'Communications', desc: 'Pocket computer with GPS, camera, audio recorder, and encrypted uplink.' },
   { id: 'satellite_link', name: 'Satellite Uplink', cost: 3, category: 'Communications', desc: 'Global high-bandwidth secure orbital relay transceiver.' },
-  { id: 'night_vision', name: 'Night Vision Goggles', cost: 2, category: 'Sensors', desc: 'Optics granting Darkvision / Low-light thermal vision.' },
+  { id: 'night_vision', name: 'Night Vision Goggles', cost: 1, category: 'Sensors', desc: 'Optics granting Darkvision (-2 circumstance penalty to Perception).' },
   { id: 'binoculars', name: 'Binoculars (Extended Vision)', cost: 1, category: 'Sensors', desc: 'Magnifying optics reducing distance penalties (Extended Vision 1).' },
   { id: 'audio_recorder', name: 'Audio Recorder / Wiretap', cost: 1, category: 'Sensors', desc: 'Miniature listening bug and voice recorder.' },
   { id: 'gas_mask', name: 'Gas Mask / Rebreather', cost: 1, category: 'Survival', desc: 'Filters airborne contaminants and provides clean breathing air.' },
@@ -61,8 +75,8 @@ export const GADGET_PACKS = [
  * - Penetrating: +1 EP per rank
  * - Reach: +1 EP per rank (5 ft/rank)
  * - Subtle: +1 EP
- * - Thrown: +1 EP
- * - Laser Sight / Accurate: +1 EP per rank (+1 to hit)
+ * - Thrown: +0 EP (throwing a melee weapon once until retrieved adds no cost)
+ * - Laser Sight / Accurate: +1 EP per rank (+2 to hit per rank)
  */
 export function calculateWeaponCost(config) {
   const isRanged = config.rangeType === 'Ranged';
@@ -102,7 +116,6 @@ export function calculateWeaponCost(config) {
   }
 
   if (config.subtle) traitsCost += 1;
-  if (config.thrown) traitsCost += 1;
   if (config.laserSight) traitsCost += (Number(config.laserSightRanks) || 1);
 
   let rangeRanks = 0;
@@ -138,8 +151,8 @@ export function calculateWeaponCost(config) {
       ...(penRanks > 0 ? [{ label: `Penetrating ${penRanks}`, cost: penRanks }] : []),
       ...(reachRanks > 0 ? [{ label: `Reach ${reachRanks} (${reachRanks * 5} ft)`, cost: reachRanks }] : []),
       ...(config.subtle ? [{ label: isRanged ? 'Silencer / Suppressor' : 'Subtle / Concealable', cost: 1 }] : []),
-      ...(config.thrown ? [{ label: 'Thrown Weapon', cost: 1 }] : []),
-      ...(config.laserSight ? [{ label: 'Laser Sight / Accurate', cost: Number(config.laserSightRanks) || 1 }] : []),
+      ...(config.thrown ? [{ label: 'Thrown Weapon (0 EP)', cost: 0 }] : []),
+      ...(config.laserSight ? [{ label: `Laser Sight / Accurate (+${(Number(config.laserSightRanks) || 1) * 2} to hit)`, cost: Number(config.laserSightRanks) || 1 }] : []),
       ...(rangeRanks > 0 ? [{ label: `Improved Range ${rangeRanks}`, cost: rangeRanks }] : []),
       ...(ricoRanks > 0 ? [{ label: `Ricochet ${ricoRanks}`, cost: ricoRanks }] : []),
       ...(homeRanks > 0 ? [{ label: `Homing ${homeRanks}`, cost: homeRanks }] : [])
@@ -151,13 +164,14 @@ export function calculateWeaponCost(config) {
  * Calculate Armor EP Cost
  * - Protection: 1 EP per +1 Toughness rank
  * - Impervious: 1 EP per rank
- * - Shield (Active Defense): 1 EP per rank (adds to Dodge/Parry)
+ * - Shield (Active Defense): 2 EP per rank (+1 Dodge & +1 Parry)
  * - Extras (Subtle, Immunities, Second Chance): 1 EP each
  */
 export function calculateArmorCost(config) {
   const prot = Math.max(0, Number(config.protectionRank) || 0);
   const imperv = Math.max(0, Number(config.imperviousRank) || 0);
   const shield = Math.max(0, Number(config.shieldRank) || 0);
+  const shieldCost = shield * 2;
 
   let extrasCost = 0;
   if (config.subtle) extrasCost += 1;
@@ -165,18 +179,18 @@ export function calculateArmorCost(config) {
   const immunities = Array.isArray(config.immunities) ? config.immunities : [];
   extrasCost += immunities.length;
 
-  const total = Math.max(1, prot + imperv + shield + extrasCost);
+  const total = Math.max(1, prot + imperv + shieldCost + extrasCost);
 
   return {
     total,
     protCost: prot,
     impervCost: imperv,
-    shieldCost: shield,
+    shieldCost,
     extrasCost,
     breakdown: [
       ...(prot > 0 ? [{ label: `Protection (+${prot} Toughness)`, cost: prot }] : []),
       ...(imperv > 0 ? [{ label: `Impervious Toughness ${imperv}`, cost: imperv }] : []),
-      ...(shield > 0 ? [{ label: `Active Defense Shield (+${shield} Dodge/Parry)`, cost: shield }] : []),
+      ...(shield > 0 ? [{ label: `Active Defense Shield (+${shield} Dodge & Parry)`, cost: shieldCost }] : []),
       ...(config.subtle ? [{ label: 'Subtle (Concealed)', cost: 1 }] : []),
       ...immunities.map(im => ({ label: `Immunity: ${im}`, cost: 1 })),
       ...(config.secondChance ? [{ label: 'Second Chance (Hazard Reroll)', cost: 1 }] : [])
@@ -186,22 +200,24 @@ export function calculateArmorCost(config) {
 
 /**
  * Calculate Vehicle EP Cost
- * - Size: Base Size EP from VEHICLE_SIZES
+ * - Size: Base Size EP from VEHICLE_SIZES (Medium 0 EP, +1 EP per category)
  * - Extra STR: +1 EP per STR above base
- * - Speed: 1 EP per rank
+ * - Speed: Ground/Swimming 1 EP/rank; Flight/Space 2 EP/rank
  * - Extra Toughness: +1 EP per Toughness above base
  * - Impervious: 1 EP per rank
  * - Extra Defense: +1 EP per Defense above base
- * - Features: 1 EP each
+ * - Features: mapped via getVehicleFeatureCost (1 EP standard; Smokescreen 12, Stealth/ECM 4, Heavy Weapon 10)
  */
 export function calculateVehicleCost(config) {
-  const sizeObj = VEHICLE_SIZES.find(s => s.size === config.size) || VEHICLE_SIZES[3]; // default Medium
+  const sizeObj = VEHICLE_SIZES.find(s => s.size === config.size) || VEHICLE_SIZES.find(s => s.size === 'Medium') || VEHICLE_SIZES[0];
   const sizeCost = sizeObj.epCost;
 
   const currentStr = Number(config.str ?? sizeObj.strBase);
   const extraStr = Math.max(0, currentStr - sizeObj.strBase);
 
   const speedRank = Math.max(0, Number(config.speedRank) || 0);
+  const isFlightMode = config.speedType === 'Flight' || config.speedType === 'Space';
+  const speedCost = isFlightMode ? (speedRank * 2) : speedRank;
 
   const currentTough = Number(config.toughness ?? sizeObj.toughBase);
   const extraTough = Math.max(0, currentTough - sizeObj.toughBase);
@@ -212,15 +228,16 @@ export function calculateVehicleCost(config) {
   const extraDef = Math.max(0, currentDef - sizeObj.defMod);
 
   const features = Array.isArray(config.features) ? config.features : [];
-  const featuresCost = features.length;
+  const featuresCost = features.reduce((sum, f) => sum + getVehicleFeatureCost(f, impervious), 0);
 
-  const total = Math.max(1, sizeCost + extraStr + speedRank + extraTough + impervious + extraDef + featuresCost);
+  const total = Math.max(1, sizeCost + extraStr + speedCost + extraTough + impervious + extraDef + featuresCost);
 
   return {
     total,
     sizeCost,
     extraStr,
     speedRank,
+    speedCost,
     extraTough,
     impervious,
     extraDef,
@@ -228,19 +245,19 @@ export function calculateVehicleCost(config) {
     breakdown: [
       { label: `Size (${sizeObj.size})`, cost: sizeCost },
       ...(extraStr > 0 ? [{ label: `Enhanced Strength (+${extraStr} STR)`, cost: extraStr }] : []),
-      ...(speedRank > 0 ? [{ label: `Movement Speed (${config.speedType || 'Ground'} Rank ${speedRank})`, cost: speedRank }] : []),
+      ...(speedRank > 0 ? [{ label: `Movement Speed (${config.speedType || 'Ground'} Rank ${speedRank}${isFlightMode ? ' × 2 EP' : ''})`, cost: speedCost }] : []),
       ...(extraTough > 0 ? [{ label: `Reinforced Toughness (+${extraTough} Tough)`, cost: extraTough }] : []),
       ...(impervious > 0 ? [{ label: `Impervious Armor Plating (${impervious} Rk)`, cost: impervious }] : []),
       ...(extraDef > 0 ? [{ label: `Handling Defense (+${extraDef} Def)`, cost: extraDef }] : []),
-      ...features.map(f => ({ label: `Feature: ${f}`, cost: 1 }))
+      ...features.map(f => ({ label: `Feature: ${f}`, cost: getVehicleFeatureCost(f, impervious) }))
     ]
   };
 }
 
 /**
- * Calculate Headquarters (HQ) EP Cost
+ * Calculate Headquarters (HQ) EP Cost (Installations.md)
  * - Size: Base Size EP from HQ_SIZES
- * - Extra Toughness: +1 EP per Toughness above base
+ * - Extra Toughness: All sizes start at Toughness 6; +1 EP per +2 Toughness above 6
  * - Features / Amenities: 1 EP each
  */
 export function calculateHQCost(config) {
@@ -248,7 +265,8 @@ export function calculateHQCost(config) {
   const sizeCost = sizeObj.epCost;
 
   const currentTough = Number(config.toughness ?? sizeObj.toughBase);
-  const extraTough = Math.max(0, currentTough - sizeObj.toughBase);
+  const extraToughRanks = Math.max(0, currentTough - sizeObj.toughBase);
+  const extraTough = Math.ceil(extraToughRanks / 2);
 
   const features = Array.isArray(config.features) ? config.features : [];
   const featuresCost = features.length;
@@ -259,10 +277,11 @@ export function calculateHQCost(config) {
     total,
     sizeCost,
     extraTough,
+    extraToughRanks,
     featuresCost,
     breakdown: [
       { label: `HQ Size (${sizeObj.size})`, cost: sizeCost },
-      ...(extraTough > 0 ? [{ label: `Reinforced Structure (+${extraTough} Toughness)`, cost: extraTough }] : []),
+      ...(extraTough > 0 ? [{ label: `Reinforced Structure (+${extraToughRanks} Toughness)`, cost: extraTough }] : []),
       ...features.map(f => ({ label: `Amenity: ${f}`, cost: 1 }))
     ]
   };
@@ -327,7 +346,7 @@ export function generateEquipmentDescription(category, config) {
     if (config.reachRank > 0) parts.push(`Reach ${config.reachRank} (${config.reachRank * 5} ft)`);
     if (config.subtle) parts.push(isRanged ? 'Silenced / Suppressed' : 'Subtle (Concealable)');
     if (config.thrown) parts.push('Thrown');
-    if (config.laserSight) parts.push(`Laser Sight (+${config.laserSightRanks || 1} to hit)`);
+    if (config.laserSight) parts.push(`Laser Sight (+${(Number(config.laserSightRanks) || 1) * 2} to hit)`);
     if (config.improvedRange || config.improvedRangeRanks > 0) {
       const rRk = Number(config.improvedRangeRanks) || 1;
       parts.push(rRk > 1 ? `Improved Range ${rRk}` : 'Improved Range');
@@ -496,7 +515,9 @@ export function getWeaponDC(r, heroStore) {
     const m = (item.desc || '').match(/Damage\s+(\d+)/i) || (item.desc || '').match(/Affliction\s+(\d+)/i);
     dmgRank = m ? parseInt(m[1], 10) : 1;
   }
-  const effectiveDmg = isStrengthBased ? (str + dmgRank) : dmgRank;
+  const isRanged = w.range === 'Ranged' || (/Ranged/i.test(item.desc || '') && !/Close/i.test(w.range || ''));
+  const appliedStr = isStrengthBased ? (isRanged ? Math.floor(str / 2) : str) : 0;
+  const effectiveDmg = dmgRank + appliedStr;
   const isAffliction = (w.traits || []).includes('Affliction') || /Affliction/i.test(item.desc || '');
   return (isAffliction ? 10 : 15) + effectiveDmg;
 }

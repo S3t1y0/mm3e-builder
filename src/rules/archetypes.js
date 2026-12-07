@@ -12,11 +12,11 @@ export const ARCHETYPES = [
     tradeoffStyle: 'High Toughness / Moderate Dodge (Dodge 8, Toughness 12)',
     recommendedPL: 10,
     budgetGuidelines: {
-      abilities: 30,
-      defenses: 12,
-      skills: 16,
-      advantages: 12,
-      powers: 80
+      abilities: 40,
+      defenses: 23,
+      skills: 12,
+      advantages: 8,
+      powers: 42
     },
     abilities: {
       STR: 1, STA: 2, AGL: 1, DEX: 3,
@@ -75,7 +75,7 @@ export const ARCHETYPES = [
         costPerRank: 2,
         ranks: 6,
         range: 'Personal',
-        action: 'Move',
+        action: 'Free',
         duration: 'Sustained',
         cost: 12,
         extras: [],
@@ -94,10 +94,10 @@ export const ARCHETYPES = [
     recommendedPL: 10,
     budgetGuidelines: {
       abilities: 36,
-      defenses: 16,
-      skills: 14,
-      advantages: 8,
-      powers: 76
+      defenses: 27,
+      skills: 11,
+      advantages: 5,
+      powers: 40
     },
     abilities: {
       STR: 0, STA: 2, AGL: 4, DEX: 4,
@@ -155,7 +155,7 @@ export const ARCHETYPES = [
         costPerRank: 2,
         ranks: 7,
         range: 'Personal',
-        action: 'Move',
+        action: 'Free',
         duration: 'Sustained',
         cost: 14,
         extras: [],
@@ -170,14 +170,14 @@ export const ARCHETYPES = [
     tagline: 'Master of clever gadgets, tactical gear, utility belts, and rapid innovation.',
     origin: 'Training & Tech',
     description: 'Relies on intellect and tools. The Gadgeteer carries gadgets, smoke pellets, hacking gear, and light armor.',
-    tradeoffStyle: 'High Dodge / Balanced Toughness (Dodge 11, Toughness 9)',
+    tradeoffStyle: 'High Dodge / Light Toughness (Dodge 11, Base Toughness 2 — boosts via Equipment)',
     recommendedPL: 10,
     budgetGuidelines: {
-      abilities: 46,
-      defenses: 14,
-      skills: 30,
-      advantages: 24,
-      powers: 36
+      abilities: 56,
+      defenses: 25,
+      skills: 21,
+      advantages: 10,
+      powers: 17
     },
     abilities: {
       STR: 1, STA: 2, AGL: 3, DEX: 4,
@@ -215,7 +215,7 @@ export const ARCHETYPES = [
         range: 'Ranged',
         action: 'Standard',
         duration: 'Instant',
-        cost: 16,
+        cost: 13,
         extras: [{ name: 'Increased Range', costPerRank: 1, isFlat: false }],
         flaws: [{ name: 'Removable', costPerRank: 0, isFlat: true, flatValue: -3 }]
       },
@@ -244,11 +244,11 @@ export const ARCHETYPES = [
     tradeoffStyle: 'Extreme Dodge / Low Toughness (Dodge 14, Toughness 6)',
     recommendedPL: 10,
     budgetGuidelines: {
-      abilities: 56,
-      defenses: 16,
-      skills: 34,
-      advantages: 28,
-      powers: 16
+      abilities: 66,
+      defenses: 24,
+      skills: 23,
+      advantages: 12,
+      powers: 12
     },
     abilities: {
       STR: 3, STA: 3, AGL: 6, DEX: 4,
@@ -269,7 +269,7 @@ export const ARCHETYPES = [
       { name: 'Stealth', ranks: 8, subtype: '' }
     ],
     advantages: [
-      { name: 'Defensive Roll', ranks: 4 },
+      { name: 'Defensive Roll', ranks: 3 },
       { name: 'Improved Initiative', ranks: 2 },
       { name: 'Power Attack', ranks: 1 },
       { name: 'Takedown', ranks: 2 },
@@ -281,15 +281,15 @@ export const ARCHETYPES = [
     samplePowers: [
       {
         name: 'Chi Flurry',
-        description: 'A rapid succession of pressure-point strikes.',
+        description: 'A rapid succession of pressure-point strikes (Strength-based Damage 3 + STR 3 = Damage 6, Multiattack on 6 Damage).',
         effectType: 'Damage',
-        costPerRank: 1,
-        ranks: 6,
+        costPerRank: 2,
+        ranks: 3,
         range: 'Close',
         action: 'Standard',
         duration: 'Instant',
         cost: 9,
-        extras: [{ name: 'Multiattack', costPerRank: 1, isFlat: false }, { name: 'Strength-based', costPerRank: 0, isFlat: true, flatValue: 1 }],
+        extras: [{ name: 'Multiattack', costPerRank: 1, isFlat: false }, { name: 'Strength-based', costPerRank: 0, isFlat: false, flatValue: 0 }],
         flaws: []
       },
       {
@@ -299,7 +299,7 @@ export const ARCHETYPES = [
         costPerRank: 1,
         ranks: 3,
         range: 'Personal',
-        action: 'Move',
+        action: 'Free',
         duration: 'Instant',
         cost: 3,
         extras: [],
@@ -317,11 +317,11 @@ export const ARCHETYPES = [
     tradeoffStyle: 'Balanced Defenses (Dodge 10, Toughness 10)',
     recommendedPL: 10,
     budgetGuidelines: {
-      abilities: 40,
-      defenses: 16,
-      skills: 18,
-      advantages: 10,
-      powers: 66
+      abilities: 46,
+      defenses: 27,
+      skills: 14,
+      advantages: 4,
+      powers: 38
     },
     abilities: {
       STR: 0, STA: 2, AGL: 2, DEX: 2,
@@ -379,7 +379,7 @@ export const ARCHETYPES = [
         costPerRank: 2,
         ranks: 5,
         range: 'Personal',
-        action: 'Move',
+        action: 'Free',
         duration: 'Sustained',
         cost: 10,
         extras: [],
@@ -397,11 +397,11 @@ export const ARCHETYPES = [
     tradeoffStyle: 'High Toughness / Low Dodge (Dodge 8, Toughness 12)',
     recommendedPL: 10,
     budgetGuidelines: {
-      abilities: 64,
-      defenses: 8,
-      skills: 12,
-      advantages: 6,
-      powers: 60
+      abilities: 74,
+      defenses: 16,
+      skills: 10,
+      advantages: 5,
+      powers: 20
     },
     abilities: {
       STR: 12, STA: 10, AGL: 2, DEX: 1,
@@ -428,14 +428,14 @@ export const ARCHETYPES = [
     samplePowers: [
       {
         name: 'Impervious Toughness',
-        description: 'Resilient tissue that shrugs off attacks with ranks less than the impervious rating.',
+        description: 'Resilient tissue that shrugs off attacks with resistance modifiers equal to or less than half the Impervious rank (rounded up).',
         effectType: 'Protection',
         costPerRank: 2,
-        ranks: 8,
+        ranks: 2,
         range: 'Personal',
         action: 'None',
         duration: 'Permanent',
-        cost: 16,
+        cost: 4,
         extras: [{ name: 'Impervious', costPerRank: 1, isFlat: false }],
         flaws: []
       },
@@ -446,7 +446,7 @@ export const ARCHETYPES = [
         costPerRank: 2,
         ranks: 8,
         range: 'Personal',
-        action: 'Move',
+        action: 'Free',
         duration: 'Sustained',
         cost: 16,
         extras: [],
@@ -461,14 +461,14 @@ export const ARCHETYPES = [
     tagline: 'A titanic juggernaut with overwhelming brute strength and shockwave groundstrikes.',
     origin: 'Accident / Mutation',
     description: 'A towering engine of sheer muscle and kinetic momentum. The Powerhouse demolishes fortifications with bare hands, withstands artillery shells, and creates shockwaves that knock enemies off their feet.',
-    tradeoffStyle: 'Extreme Toughness / Minimal Dodge (Dodge 6, Toughness 14)',
+    tradeoffStyle: 'High Toughness / Minimal Dodge (Dodge 6, Toughness 12)',
     recommendedPL: 10,
     budgetGuidelines: {
-      abilities: 56,
-      defenses: 6,
-      skills: 10,
-      advantages: 8,
-      powers: 70
+      abilities: 70,
+      defenses: 12,
+      skills: 9,
+      advantages: 4,
+      powers: 28
     },
     abilities: {
       STR: 14, STA: 12, AGL: 1, DEX: 0,
@@ -478,7 +478,7 @@ export const ARCHETYPES = [
       DODGE: 5,
       PARRY: 0,
       FORTITUDE: 2,
-      WILL: 6
+      WILL: 5
     },
     skills: [
       { name: 'Athletics', ranks: 6, subtype: '' },
@@ -512,7 +512,7 @@ export const ARCHETYPES = [
         costPerRank: 1,
         ranks: 8,
         range: 'Personal',
-        action: 'Move',
+        action: 'Free',
         duration: 'Instant',
         cost: 8,
         extras: [],
@@ -527,14 +527,14 @@ export const ARCHETYPES = [
     tagline: 'Master of telepathy, psychokinesis, mental illusions, and astral perception.',
     origin: 'Psionic / Mutant',
     description: 'Reads thoughts, projects psychic blasts, and moves objects with telekinesis.',
-    tradeoffStyle: 'Balanced Defenses with Perception Attack (Dodge 10, Toughness 10)',
+    tradeoffStyle: 'Balanced Active Defenses / Perception Attack (Dodge 10, Parry 10, Toughness 2)',
     recommendedPL: 10,
     budgetGuidelines: {
-      abilities: 44,
-      defenses: 16,
-      skills: 18,
-      advantages: 8,
-      powers: 64
+      abilities: 48,
+      defenses: 26,
+      skills: 13,
+      advantages: 4,
+      powers: 52
     },
     abilities: {
       STR: 0, STA: 2, AGL: 2, DEX: 2,
@@ -597,14 +597,14 @@ export const ARCHETYPES = [
     tagline: 'Fluid physiology capable of morphing into beasts, mimicking forms, and stretching.',
     origin: 'Alien / Genetic',
     description: 'A biological chameleon whose genetic structure can reconfigure on command. Capable of mimicking any humanoid, adopting deadly predatory animal forms, or stretching limbs across rooms.',
-    tradeoffStyle: 'Adaptive Defenses (Dodge 10, Toughness 10)',
+    tradeoffStyle: 'Balanced Active Defenses (Dodge 10, Parry 10, Toughness 3)',
     recommendedPL: 10,
     budgetGuidelines: {
-      abilities: 40,
-      defenses: 16,
-      skills: 20,
-      advantages: 10,
-      powers: 64
+      abilities: 46,
+      defenses: 22,
+      skills: 14,
+      advantages: 4,
+      powers: 24
     },
     abilities: {
       STR: 2, STA: 3, AGL: 4, DEX: 3,
@@ -634,11 +634,11 @@ export const ARCHETYPES = [
         description: 'Changing outward appearance and vocal patterns at will.',
         effectType: 'Morph',
         costPerRank: 5,
-        ranks: 3,
+        ranks: 4,
         range: 'Personal',
         action: 'Free',
         duration: 'Sustained',
-        cost: 15,
+        cost: 20,
         extras: [],
         flaws: []
       },
@@ -667,11 +667,11 @@ export const ARCHETYPES = [
     tradeoffStyle: 'Extreme Dodge / Low Toughness (Dodge 15, Toughness 5)',
     recommendedPL: 10,
     budgetGuidelines: {
-      abilities: 44,
-      defenses: 14,
-      skills: 18,
-      advantages: 14,
-      powers: 60
+      abilities: 52,
+      defenses: 24,
+      skills: 13,
+      advantages: 12,
+      powers: 30
     },
     abilities: {
       STR: 2, STA: 2, AGL: 7, DEX: 4,
@@ -726,17 +726,17 @@ export const ARCHETYPES = [
       },
       {
         name: 'Rapid-Fire Strike',
-        description: 'Dozens of supersonic blows raining down on an opponent.',
+        description: 'Dozens of supersonic blows raining down on an opponent (Damage 5, Strength-based + STR 2 = 7 Damage, Multiattack on 7 Damage).',
         effectType: 'Damage',
-        costPerRank: 1,
+        costPerRank: 2,
         ranks: 5,
         range: 'Close',
         action: 'Standard',
         duration: 'Instant',
-        cost: 10,
+        cost: 12,
         extras: [
           { name: 'Multiattack', costPerRank: 1, isFlat: false },
-          { name: 'Strength-based', costPerRank: 0, isFlat: true, flatValue: 1 }
+          { name: 'Strength-based', costPerRank: 0, isFlat: false, flatValue: 0 }
         ],
         flaws: []
       }

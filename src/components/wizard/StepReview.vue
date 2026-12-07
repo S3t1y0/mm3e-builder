@@ -136,17 +136,25 @@ const maxCap = computed(() => (heroStore.character.powerLevel || 10) * 2);
 
 const isDefenseCapsValid = computed(() => {
   const cap = maxCap.value;
-  const dodge = (heroStore.effectiveAbilities.AGL || 0) + (heroStore.character.defensesBought.DODGE || 0);
-  const parry = (heroStore.effectiveAbilities.FGT || 0) + (heroStore.character.defensesBought.PARRY || 0);
-  const isStaAbsent = heroStore.isAbilityAbsent ? heroStore.isAbilityAbsent('STA') : (heroStore.character.absentAbilities || []).includes('STA');
-  const will = (heroStore.effectiveAbilities.AWE || 0) + (heroStore.character.defensesBought.WILL || 0);
-  const tough = (heroStore.effectiveAbilities.STA || 0) + (heroStore.protectionBonus || 0);
+  const dt = heroStore.defenseTotals || {};
+  const dodge = dt.DODGE;
+  const parry = dt.PARRY;
+  const fort = dt.FORTITUDE;
+  const will = dt.WILL;
+  const tough = dt.TOUGHNESS ?? 0;
 
-  const willCapValid = isStaAbsent
-    ? (will <= (heroStore.character.powerLevel || 10))
-    : (((heroStore.effectiveAbilities.STA || 0) + (heroStore.character.defensesBought.FORTITUDE || 0) + will) <= cap);
+  const dodgeOk = dodge === null || (dodge + tough <= cap);
+  const parryOk = parry === null || (parry + tough <= cap);
+  let willFortOk = true;
+  if (fort !== null && will !== null) {
+    willFortOk = (fort + will) <= cap;
+  } else if (will !== null) {
+    willFortOk = will <= (heroStore.character.powerLevel || 10);
+  } else if (fort !== null) {
+    willFortOk = fort <= (heroStore.character.powerLevel || 10);
+  }
 
-  return (dodge + tough <= cap) && (parry + tough <= cap) && willCapValid;
+  return dodgeOk && parryOk && willFortOk;
 });
 
 const isComplicationsValid = computed(() => {

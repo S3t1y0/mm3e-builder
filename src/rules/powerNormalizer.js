@@ -8,19 +8,23 @@ import { BASE_EFFECTS, CONFIGURABLE_EFFECTS, EXTRAS, FLAWS } from '../data/index
 export function hasResistanceCheck(eff) {
   if (!eff) return false;
   const base = (eff.baseEffect || eff.name || '').toLowerCase();
-  const inherentAttackEffects = ['damage', 'blast', 'affliction', 'weaken', 'nullify', 'mind reading', 'mind control'];
+  const inherentAttackEffects = ['damage', 'blast', 'affliction', 'weaken', 'nullify', 'mind reading', 'mind control', 'illusion'];
   if (inherentAttackEffects.includes(base)) return true;
 
   const extras = Array.isArray(eff.extras) ? eff.extras : [];
   const hasAttackExtra = extras.some(x => (x.name || '').trim().toLowerCase() === 'attack');
   if (hasAttackExtra) return true;
 
+  const flaws = Array.isArray(eff.flaws) ? eff.flaws : [];
+  const hasResistibleFlaw = flaws.some(f => (f.name || '').trim().toLowerCase() === 'resistible');
+  if (hasResistibleFlaw) return true;
+
   const nonResistanceEffects = [
     'senses', 'enhanced trait', 'movement', 'immunity', 'flight', 'speed', 'quickness',
     'leaping', 'swimming', 'growth', 'shrinking', 'morph', 'variable', 'comprehend',
     'feature', 'protection', 'regeneration', 'immortality', 'elongation', 'invisibility',
     'insubstantial', 'burrowing', 'teleport', 'deflect', 'healing', 'remote sensing',
-    'create', 'illusion', 'transform', 'communication', 'luck control', 'extra limbs', 'environment', 'summon'
+    'create', 'transform', 'communication', 'luck control', 'extra limbs', 'environment', 'summon'
   ];
   if (nonResistanceEffects.includes(base) || eff.action === 'None') {
     return false;
@@ -29,7 +33,7 @@ export function hasResistanceCheck(eff) {
   const res = (eff.resistance || '').trim().toLowerCase();
   if (!res || res === 'none' || res === '-') return false;
 
-  return ['toughness', 'fortitude', 'will', 'dodge', 'parry', 'fortitude or will', 'dodge or will', 'dodge or fortitude'].includes(res);
+  return ['toughness', 'fortitude', 'will', 'dodge', 'parry', 'insight', 'strength', 'fortitude or will', 'dodge or will', 'dodge or fortitude'].includes(res);
 }
 
 /**
@@ -108,7 +112,7 @@ export function createEmptyPower(type = 'standard') {
     deviceConfig: {
       type: 'none',
       descriptor: '',
-      toughness: 10
+      toughness: null
     },
     active: true,
     activeSlotId: 'main',
@@ -148,13 +152,15 @@ export function normalizePower(rawPower) {
     power.deviceConfig = {
       type: power.type === 'device' ? 'removable' : 'none',
       descriptor: '',
-      toughness: 10
+      toughness: null
     };
   } else {
     power.deviceConfig = {
       type: power.deviceConfig.type || (power.type === 'device' ? 'removable' : 'none'),
       descriptor: power.deviceConfig.descriptor || '',
-      toughness: Number(power.deviceConfig.toughness) || 10
+      toughness: (power.deviceConfig.toughness !== undefined && power.deviceConfig.toughness !== null && Number(power.deviceConfig.toughness) !== 10)
+        ? Number(power.deviceConfig.toughness)
+        : (power.deviceConfig._customToughness ? Number(power.deviceConfig.toughness) : null)
     };
   }
 
@@ -291,7 +297,7 @@ export function normalizePower(rawPower) {
       power.deviceConfig = {
         type: 'removable',
         descriptor: power.name || 'Device',
-        toughness: 10
+        toughness: null
       };
     }
 
@@ -446,16 +452,17 @@ export function normalizeEffect(rawEffect) {
 
   const isAttackEffect = baseRef ? (baseRef.category === 'Attack' || ['Damage', 'Blast', 'Affliction', 'Weaken', 'Nullify', 'Mind Reading'].includes(baseRef.name)) : false;
   const hasAttackExtra = Array.isArray(eff.extras) && eff.extras.some(x => (x.name || '').trim().toLowerCase() === 'attack');
+  const hasResistibleFlaw = Array.isArray(eff.flaws) && eff.flaws.some(f => (f.name || '').trim().toLowerCase() === 'resistible');
 
-  if (isAttackEffect || hasAttackExtra) {
-    eff.resistance = eff.resistance || (baseRef ? (baseRef.resistance || (baseRef.name === 'Affliction' ? 'Fortitude' : 'Toughness')) : 'Toughness');
+  if (isAttackEffect || hasAttackExtra || hasResistibleFlaw || (eff.baseEffect || '').toLowerCase() === 'illusion') {
+    eff.resistance = eff.resistance || (baseRef ? (baseRef.resistance || (baseRef.name === 'Affliction' ? 'Fortitude' : baseRef.name === 'Illusion' ? 'Insight' : 'Toughness')) : 'Toughness');
   } else {
     const nonResList = [
       'senses', 'enhanced trait', 'movement', 'immunity', 'flight', 'speed', 'quickness',
       'leaping', 'swimming', 'growth', 'shrinking', 'morph', 'variable', 'comprehend',
       'feature', 'protection', 'regeneration', 'immortality', 'elongation', 'invisibility',
       'insubstantial', 'burrowing', 'teleport', 'deflect', 'healing', 'remote sensing',
-      'create', 'illusion', 'transform', 'communication', 'luck control', 'extra limbs', 'environment', 'summon'
+      'create', 'transform', 'communication', 'luck control', 'extra limbs', 'environment', 'summon'
     ];
     if (nonResList.includes((eff.baseEffect || '').toLowerCase()) || eff.action === 'None' || eff.resistance === 'None' || eff.resistance === 'none') {
       eff.resistance = '';

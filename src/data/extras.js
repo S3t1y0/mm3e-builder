@@ -66,7 +66,7 @@ export const EXTRAS = [
     "costDisplay": "+0-1 per rank",
     "hasRanks": false,
     "hasConfig": true,
-    "desc": "Allows effects normally resisted by Fortitude to affect inanimate objects (which have no Stamina). The object gets a Toughness check or Dodge defense where appropriate.\n\nCan be taken at +1 PP/Rank to affect both living beings and objects, or +0 PP/Rank to affect objects only.",
+    "desc": "Allows effects normally resisted by Fortitude to affect inanimate objects (which have no Stamina). Objects do not get resistance checks (the effect works at maximum degree of success; someone holding/wearing an object may make a Dodge check at GM discretion).\n\nCan be taken at +1 PP/Rank to affect both living beings and objects, or +0 PP/Rank to affect objects only.",
     "options": [
       {
         "id": "both",
@@ -173,7 +173,7 @@ export const EXTRAS = [
     "appliesTo": [
       "Flight"
     ],
-    "desc": "Allows you to travel through water as easily as through the air, retaining your full flight speed underwater."
+    "desc": "Allows you to swim underwater at a water speed rank equal to your Flight rank minus 2."
   },
   {
     "name": "Area",
@@ -393,7 +393,7 @@ export const EXTRAS = [
     "appliesTo": [
       "Healing"
     ],
-    "desc": "Your Healing effect can recover Fatigued and Exhausted conditions (DC 10 effect check removes one degree) in addition to physical damage."
+    "desc": "Your Healing effect can recover Fatigued and Exhausted conditions (DC 10 effect check removes one degree) in addition to physical damage, though you take on any fatigue conditions you remove."
   },
   {
     "name": "Extended",
@@ -504,7 +504,7 @@ export const EXTRAS = [
     "appliesTo": [
       "Move Object"
     ],
-    "desc": "Provides the benefit of the Throwing Mastery or Improvised Weapon advantage to objects thrown or wielded via Move Object, adding +1 damage per rank (up to the series PL cap)."
+    "desc": "Provides the benefit of the Throwing Mastery or Improvised Weapon advantage to objects wielded or thrown with Move Object, adding +1 damage per rank (up to the series PL cap)."
   },
   {
     "name": "Increased Duration",
@@ -514,7 +514,7 @@ export const EXTRAS = [
     "costDisplay": "+1 per rank",
     "hasRanks": false,
     "hasConfig": true,
-    "desc": "Increases the duration step of an effect: Instant to Concentration (+1 PP/Rank), Sustained to Continuous (+1 PP/Rank), or Instant to Continuous (+2 PP/Rank).\n\nContinuous effects remain active even if you are stunned or unconscious until you choose to dismiss them.",
+    "desc": "Increases the duration step of an effect: Instant to Concentration (+1 PP/Rank), Sustained to Continuous (+1 PP/Rank), or Instant to Continuous (+3 PP/Rank).\n\nContinuous effects remain active even if you are stunned or unconscious until you choose to dismiss them.",
     "options": [
       {
         "id": "concentration",
@@ -532,10 +532,10 @@ export const EXTRAS = [
       },
       {
         "id": "instant_to_continuous",
-        "label": "Instant -> Continuous (+2/Rank)",
-        "cost": 2,
+        "label": "Instant -> Continuous (+3/Rank)",
+        "cost": 3,
         "type": "per_rank",
-        "desc": "+2 PP/Rank: Two steps of duration increase, taking an instant effect directly to continuous."
+        "desc": "+3 PP/Rank: Three steps of duration increase (Instant -> Concentration -> Sustained -> Continuous)."
       }
     ]
   },
@@ -590,7 +590,7 @@ export const EXTRAS = [
     "costDisplay": "1 flat point",
     "hasRanks": false,
     "hasConfig": false,
-    "desc": "Prevents damage or conditions inflicted by this effect from being healed or removed by normal Healing or Regeneration effects.\n\nSuch damage can only be treated naturally through rest or by a healing effect with the Persistent advantage."
+    "desc": "Prevents damage or conditions inflicted by this effect from being healed or removed by normal Healing or Regeneration effects.\n\nSuch damage can only be treated naturally through rest or by a Healing or Regeneration effect with the Persistent extra."
   },
   {
     "name": "Indirect",
@@ -769,10 +769,22 @@ export const EXTRAS = [
     "hasRanks": false,
     "hasConfig": false,
     "appliesTo": [
-      "Healing",
+      "Healing"
+    ],
+    "desc": "Allows your Healing effect to treat and recover damage or conditions inflicted by attacks with the Incurable modifier (1 flat point on Healing; Regeneration requires +1/rank)."
+  },
+  {
+    "name": "Persistent (Regeneration)",
+    "category": "Defense & Recovery",
+    "type": "per_rank",
+    "cost": 1,
+    "costDisplay": "+1 per rank",
+    "hasRanks": false,
+    "hasConfig": false,
+    "appliesTo": [
       "Regeneration"
     ],
-    "desc": "Allows your Healing or Regeneration effect to treat and recover damage or conditions inflicted by attacks with the Incurable modifier."
+    "desc": "Allows your Regeneration effect to recover Incurable damage conditions (+1 cost per rank on Regeneration)."
   },
   {
     "name": "Portal",
@@ -807,23 +819,35 @@ export const EXTRAS = [
     "hasConfig": false,
     "appliesTo": [
       "Affliction",
-      "Weaken",
-      "Insubstantial"
+      "Weaken"
     ],
     "desc": "Causes the effect to intensify incrementally on each of the target's turns until they successfully make a resistance check. A failed check advances to the next degree or further reduces traits."
+  },
+  {
+    "name": "Progressive (Insubstantial)",
+    "category": "Movement",
+    "type": "per_rank",
+    "cost": 0,
+    "costDisplay": "+0 per rank",
+    "hasRanks": false,
+    "hasConfig": false,
+    "appliesTo": [
+      "Insubstantial"
+    ],
+    "desc": "Allows assuming lower-ranked forms of Insubstantial, progressing through them in order to reach your maximum rank (+0 cost per rank)."
   },
   {
     "name": "Randomize",
     "category": "Combat",
     "type": "per_rank",
-    "cost": 1,
-    "costDisplay": "+1 per rank",
+    "cost": 0,
+    "costDisplay": "+0 per rank",
     "hasRanks": false,
     "hasConfig": false,
     "appliesTo": [
       "Nullify"
     ],
-    "desc": "Rather than being countered, targeted effects acquire the Uncontrolled flaw and activate erratically at the GM's discretion."
+    "desc": "Rather than being countered, targeted effects acquire the Uncontrolled flaw and go out of control as dictated by the GM (+0 cost per rank)."
   },
   {
     "name": "Reach",
@@ -873,7 +897,7 @@ export const EXTRAS = [
       "Deflect",
       "Immunity"
     ],
-    "desc": "Allows you to redirect an attack you successfully deflect toward any target within the attack's normal range as a free action."
+    "desc": "Applied alongside the Reflect extra: lets you redirect a reflected attack at another target within range, using a normal attack check with your own attack bonus."
   },
   {
     "name": "Reflect",
@@ -887,7 +911,7 @@ export const EXTRAS = [
       "Deflect",
       "Immunity"
     ],
-    "desc": "Allows you to reflect an attack back at the original attacker as a free reaction if your active defense check exceeds the attacker's attack roll."
+    "desc": "Allows reflecting a deflected or immune attack back at the attacker as a reaction, making a normal attack check using your own attack modifier."
   },
   {
     "name": "Restorative",
@@ -900,7 +924,7 @@ export const EXTRAS = [
     "appliesTo": [
       "Healing"
     ],
-    "desc": "Restores power points removed by Weaken effects. An effect check removes points equal to the check result minus 10."
+    "desc": "Restores character points lost to Weaken effects. Each rank restores points equal to your Healing rank to the affected trait(s)."
   },
   {
     "name": "Resurrection",
@@ -1216,7 +1240,7 @@ export const EXTRAS = [
       "Weaken",
       "Nullify"
     ],
-    "desc": "Once you have hit with a Concentration effect, so long as you continue to take a standard action each round to concentrate, the subject makes an additional resistance check against the effect on your turn without requiring a new attack roll."
+    "desc": "For Affliction/Weaken: while you concentrate (standard action), the target makes an additional resistance check on your turn without a new attack roll. For Nullify: any countered effect remains suppressed while you concentrate (user may use Extra Effort for a new opposed check)."
   },
   {
     "name": "Continuous (Permanent State)",
@@ -1236,31 +1260,17 @@ export const EXTRAS = [
     "desc": "Extends duration to continuous (+1 cost per rank). For Create, objects remain until destroyed or nullified. For Flight, you remain aloft even when incapacitated. For Insubstantial, Extra Limbs, or Move Object, the effect persists without conscious maintenance."
   },
   {
-    "name": "Sustained (Toggleable)",
-    "category": "Duration & Action",
-    "type": "per_rank",
-    "cost": 0,
-    "costDisplay": "+0 per rank",
-    "hasRanks": false,
-    "hasConfig": false,
-    "appliesTo": [
-      "Extra Limbs",
-      "Immunity"
-    ],
-    "desc": "Converts a permanent or continuous effect into sustained (+0 cost per rank). This allows you to turn the effect on and off at will and improve it using extra effort."
-  },
-  {
     "name": "Sustained (Counter Suppression)",
     "category": "Duration & Action",
     "type": "per_rank",
     "cost": 1,
-    "costDisplay": "+1 per rank",
+    "costDisplay": "+1 per rank (requires Concentration)",
     "hasRanks": false,
     "hasConfig": false,
     "appliesTo": [
       "Nullify"
     ],
-    "desc": "Any countered effect is suppressed and cannot be reactivated while you maintain this effect as a free action each round."
+    "desc": "Applied to Concentration Nullify (+1/rank on top of Concentration's +1/rank, +2/rank total from Instant): keeping countered effects suppressed becomes a free action each round."
   },
   {
     "name": "Rapid (Fast Transmission)",
@@ -1273,7 +1283,7 @@ export const EXTRAS = [
     "appliesTo": [
       "Communication"
     ],
-    "desc": "Your communication occurs 10 times faster than normal speech per rank (speed rank -1 per rank). Excellent for high-speed digital broadcasts or telepathic data downloads."
+    "desc": "Your communication occurs 10 times faster than normal speech per rank (-1 time rank per rank). Ideal for high-speed digital transmissions or telepathic data bursts."
   },
   {
     "name": "Projection",
@@ -1305,14 +1315,37 @@ export const EXTRAS = [
     "name": "Action (Accelerated Reconfig)",
     "category": "Action & Activation",
     "type": "per_rank",
-    "cost": 3,
-    "costDisplay": "+3 per rank",
+    "cost": 1,
+    "costDisplay": "+1-3 per rank",
     "hasRanks": false,
-    "hasConfig": false,
+    "hasConfig": true,
     "appliesTo": [
       "Variable"
     ],
-    "desc": "You can change the configuration of your Variable effect faster: +1 cost per rank for a move action, +2 cost per rank for a free action, or +3 cost per rank for a reaction."
+    "desc": "Accelerates reconfiguring your Variable effect: +1/rank for Move action, +2/rank for Free action, or +3/rank for Reaction.",
+    "options": [
+      {
+        "id": "move",
+        "label": "Move Action (+1/Rank)",
+        "cost": 1,
+        "type": "per_rank",
+        "desc": "+1 PP/Rank: Change Variable configuration as a move action."
+      },
+      {
+        "id": "free",
+        "label": "Free Action (+2/Rank)",
+        "cost": 2,
+        "type": "per_rank",
+        "desc": "+2 PP/Rank: Change Variable configuration as a free action."
+      },
+      {
+        "id": "reaction",
+        "label": "Reaction (+3/Rank)",
+        "cost": 3,
+        "type": "per_rank",
+        "desc": "+3 PP/Rank: Change Variable configuration as a reaction."
+      }
+    ]
   },
   {
     "name": "Perception (No Attack Check)",
@@ -1355,36 +1388,52 @@ export const EXTRAS = [
     "options": [
       {
         "id": "ranged",
-        "label": "Ranged (+1 PP/Rank)",
+        "label": "Remote Tunneling OR Ranged Affects Others (+1/Rank)",
         "cost": 1,
         "type": "per_rank",
-        "desc": "Create tunnels at distance (Standard range)."
+        "desc": "+1 PP/Rank: Create tunnels at distance OR affect others at range."
       },
       {
-        "id": "perception",
-        "label": "Perception (+2 PP/Rank)",
+        "id": "both",
+        "label": "Remote Tunneling + Ranged Affects Others (+2/Rank)",
         "cost": 2,
         "type": "per_rank",
-        "desc": "Create tunnels anywhere accurately perceived."
+        "desc": "+2 PP/Rank: Both create tunnels at a distance and affect others at range."
       }
     ],
     "appliesTo": [
       "Burrowing"
     ],
-    "desc": "Allows you to create tunnels at a distance without having to travel through them yourself."
+    "desc": "Allows creating tunnels at range (+1/rank) or doing both remote tunneling and Ranged Affects Others (+2/rank)."
   },
   {
     "name": "Ranged (Sensory Projection)",
     "category": "Range & Area",
     "type": "per_rank",
-    "cost": 2,
-    "costDisplay": "+2 per rank",
+    "cost": 1,
+    "costDisplay": "+1-2 per rank",
     "hasRanks": false,
-    "hasConfig": false,
+    "hasConfig": true,
     "appliesTo": [
       "Senses"
     ],
-    "desc": "Applies to Senses with Affects Others, extending the range at which you can bestow senses onto allies from Close to Ranged (+2 cost per rank)."
+    "desc": "Applies to Senses with Affects Others, extending range from Close to Ranged (+1/rank) or Perception (+2/rank).",
+    "options": [
+      {
+        "id": "ranged",
+        "label": "Close -> Ranged (+1/Rank)",
+        "cost": 1,
+        "type": "per_rank",
+        "desc": "+1 PP/Rank: Bestow Senses onto allies at Ranged distance."
+      },
+      {
+        "id": "perception",
+        "label": "Close -> Perception (+2/Rank)",
+        "cost": 2,
+        "type": "per_rank",
+        "desc": "+2 PP/Rank: Bestow Senses onto any perceived ally."
+      }
+    ]
   },
   {
     "name": "Independent",
@@ -1429,26 +1478,29 @@ export const EXTRAS = [
     "name": "Attack (Force Insubstantial)",
     "category": "Combat",
     "type": "per_rank",
-    "cost": 1,
-    "costDisplay": "+1 per rank",
+    "cost": 0,
+    "costDisplay": "+0-1 per rank",
     "hasRanks": false,
-    "hasConfig": false,
+    "hasConfig": true,
     "appliesTo": [
       "Insubstantial"
     ],
-    "desc": "Allows turning another character insubstantial as an offensive attack (close attack check resisted by Dodge or Fortitude)."
-  },
-  {
-    "name": "Improvised Weapon (TK)",
-    "category": "Combat",
-    "type": "flat_per_rank",
-    "cost": 1,
-    "costDisplay": "1 flat per rank",
-    "hasRanks": true,
-    "hasConfig": false,
-    "appliesTo": [
-      "Move Object"
-    ],
-    "desc": "You are adept at using objects as weapons with telekinesis. Each rank gives the equivalent of a rank of Throwing Mastery or Improvised Weapon."
+    "desc": "Allows turning another character insubstantial as an attack (Dodge or Fortitude resist): +0/rank if Attack-only, or +1/rank for both self and attack.",
+    "options": [
+      {
+        "id": "attack_only",
+        "label": "Attack Only (+0/Rank)",
+        "cost": 0,
+        "type": "per_rank",
+        "desc": "+0 PP/Rank: Can force others Insubstantial as an attack, but cannot become Insubstantial yourself."
+      },
+      {
+        "id": "both",
+        "label": "Self & Attack (+1/Rank)",
+        "cost": 1,
+        "type": "per_rank",
+        "desc": "+1 PP/Rank: Can both become Insubstantial yourself and force others Insubstantial."
+      }
+    ]
   }
 ];

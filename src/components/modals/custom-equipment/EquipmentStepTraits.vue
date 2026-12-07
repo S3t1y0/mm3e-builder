@@ -355,9 +355,9 @@
               <span class="chk-custom-sm"></span>
               <strong>Thrown Weapon</strong>
             </label>
-            <span class="chip-cost" :class="{ 'chip-cost-inactive': !weaponConfig.thrown }">+1 EP</span>
+            <span class="chip-cost" :class="{ 'chip-cost-inactive': !weaponConfig.thrown }">+0 EP</span>
           </div>
-          <p>Aerodynamically balanced for thrown attacks at short range (tomahawks, knives).</p>
+          <p>Aerodynamically balanced for single-use throwing at short range (no extra EP cost).</p>
         </div>
       </div>
     </div>
@@ -384,7 +384,7 @@
     <!-- 3C. VEHICLE FEATURES -->
     <div v-else-if="selectedCategory === 'Vehicle'" class="traits-section">
       <div class="features-summary-hint">
-        <span>SELECT VEHICLE AMENITIES (+1 EP each):</span>
+        <span>SELECT VEHICLE FEATURES (+1 EP unless noted):</span>
         <span class="features-count-tag">{{ vehicleConfig.features.length }} selected</span>
       </div>
       <div class="features-chips-grid">
@@ -397,7 +397,7 @@
           @click="toggleVehicleFeature(feat)"
         >
           <i :class="vehicleConfig.features.includes(feat) ? 'ri-checkbox-circle-fill' : 'ri-add-line'"></i>
-          <span>{{ feat }}</span>
+          <span>{{ feat }}<template v-if="(VEHICLE_FEATURE_COSTS[feat] ?? 1) > 1"> ({{ VEHICLE_FEATURE_COSTS[feat] }} EP)</template></span>
         </button>
       </div>
     </div>
@@ -439,7 +439,7 @@
 </template>
 
 <script setup>
-import { ARMOR_EXTRAS } from '../../../rules/equipmentCalculator.js';
+import { ARMOR_EXTRAS, VEHICLE_FEATURE_COSTS } from '../../../rules/equipmentCalculator.js';
 import { VEHICLE_FEATURES, HQ_FEATURES } from '../../../rules/resources.js';
 
 const props = defineProps({

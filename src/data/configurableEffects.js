@@ -5,16 +5,20 @@ export const CONFIGURABLE_EFFECTS = {
     type: 'senses_multiselect',
     label: 'Sensory Impressions Affected',
     senses: [
-      { id: 'Visual', name: 'Visual (Sight)', icon: 'ri-eye-line', desc: 'Creates optical and holographic imagery' },
-      { id: 'Auditory', name: 'Auditory (Hearing)', icon: 'ri-volume-up-line', desc: 'Creates phantom voices, sounds, and acoustics' },
-      { id: 'Olfactory', name: 'Olfactory & Gustatory', icon: 'ri-drop-line', desc: 'Creates scents, smells, and taste sensations' },
-      { id: 'Tactile', name: 'Tactile (Touch)', icon: 'ri-hand-coin-line', desc: 'Creates physical texture, temperature, and touch impressions' },
-      { id: 'Mental', name: 'Mental (Psychic)', icon: 'ri-brain-line', desc: 'Creates telepathic impressions directly in minds' }
+      { id: 'Visual', name: 'Visual (Sight, 2 Senses)', cost: 2, icon: 'ri-eye-line', desc: 'Creates optical and holographic imagery (counts as two sense types = 2 PP/Rank)' },
+      { id: 'Auditory', name: 'Auditory (Hearing)', cost: 1, icon: 'ri-volume-up-line', desc: 'Creates phantom voices, sounds, and acoustics' },
+      { id: 'Olfactory', name: 'Olfactory & Gustatory', cost: 1, icon: 'ri-drop-line', desc: 'Creates scents, smells, and taste sensations' },
+      { id: 'Tactile', name: 'Tactile (Touch)', cost: 1, icon: 'ri-hand-coin-line', desc: 'Creates physical texture, temperature, and touch impressions' },
+      { id: 'Mental', name: 'Mental / Radio / Special', cost: 1, icon: 'ri-brain-line', desc: 'Creates mental, radio, or special sensory impressions (max 5 PP/Rank for all sense types)' }
     ],
     defaultSenses: ['Visual'],
     computeCost: (config) => {
-      const count = Array.isArray(config?.senses) && config.senses.length > 0 ? config.senses.length : 1;
-      return count; // 1 to 5 PP/Rank
+      const selected = Array.isArray(config?.senses) && config.senses.length > 0 ? config.senses : ['Visual'];
+      let total = 0;
+      selected.forEach(s => {
+        total += (String(s).toLowerCase() === 'visual') ? 2 : 1;
+      });
+      return Math.min(5, Math.max(1, total)); // Visual counts as 2 sense types; all senses cap at 5 PP/Rank
     }
   },
 
@@ -84,7 +88,7 @@ export const CONFIGURABLE_EFFECTS = {
     defaultResistance: 'Fortitude',
     firstDegree: ['Dazed', 'Fatigued', 'Hindered', 'Impaired', 'Vulnerable', 'Entranced'],
     secondDegree: ['Compelled', 'Defenseless', 'Disabled', 'Exhausted', 'Immobile', 'Prone', 'Stunned'],
-    thirdDegree: ['Asleep', 'Blind', 'Controlled', 'Deaf', 'Incapacitated', 'Paralyzed', 'Transformed', 'Unaware'],
+    thirdDegree: ['Asleep', 'Controlled', 'Incapacitated', 'Paralyzed', 'Transformed', 'Unaware'],
     presets: [
       { id: 'stun', name: 'Stun / Paralyze', first: 'Dazed', second: 'Stunned', third: 'Paralyzed', res: 'Fortitude' },
       { id: 'sleep', name: 'Sleep / Sedative', first: 'Fatigued', second: 'Exhausted', third: 'Asleep', res: 'Fortitude' },
@@ -105,12 +109,12 @@ export const CONFIGURABLE_EFFECTS = {
       { id: 'dimension_travel', name: 'Dimension Travel', maxRanks: 3, ranks: 1, desc: 'Travel across dimensions (Rank 1: single, 2: related, 3: any)', icon: 'ri-planet-line' },
       { id: 'env_adaptation', name: 'Environmental Adaptation', maxRanks: 5, ranks: 1, desc: 'Move without penalty in hostile environment (Aquatic, Zero-G, Cold, Vacuum, etc.)', icon: 'ri-shield-user-line' },
       { id: 'permeate', name: 'Permeate', maxRanks: 3, ranks: 1, desc: 'Pass through solid obstacles (Rank 1: speed -2, 2: speed -1, 3: full speed)', icon: 'ri-ghost-line' },
-      { id: 'slithering', name: 'Slithering', maxRanks: 1, ranks: 1, desc: 'Move full speed while prone and squeeze through tight openings', icon: 'ri-drag-move-2-line' },
+      { id: 'slithering', name: 'Slithering', maxRanks: 1, ranks: 1, desc: 'Move at normal ground speed while prone without suffering attack penalties while prone', icon: 'ri-drag-move-2-line' },
       { id: 'space_travel', name: 'Space Travel', maxRanks: 3, ranks: 1, desc: 'Fly through vacuum of space (Rank 1: solar system, 2: other star systems, 3: galaxies)', icon: 'ri-rocket-line' },
-      { id: 'sure_footed', name: 'Sure-Footed', maxRanks: 2, ranks: 1, desc: 'Reduce speed penalties for obstacles and difficult terrain (Rank 1: -1 penalty, Rank 2: full normal speed)', icon: 'ri-walk-line' },
+      { id: 'sure_footed', name: 'Sure-Footed', maxRanks: 5, ranks: 1, desc: 'Reduce speed penalties from difficult terrain or obstacles by 1 rank per rank of Sure-Footed', icon: 'ri-walk-line' },
       { id: 'swinging', name: 'Swinging', maxRanks: 1, ranks: 1, desc: 'Swing through city or forest obstacles at normal movement speed', icon: 'ri-route-line' },
       { id: 'time_travel', name: 'Time Travel', maxRanks: 3, ranks: 1, desc: 'Travel through time (Rank 1: single era/point, Rank 2: related eras / past or future, Rank 3: any era)', icon: 'ri-history-line' },
-      { id: 'trackless', name: 'Trackless', maxRanks: 2, ranks: 1, desc: 'Leave no visual trail (Rank 1) or no sensory trail (Rank 2)', icon: 'ri-eye-off-line' }
+      { id: 'trackless', name: 'Trackless', maxRanks: 5, ranks: 1, desc: 'Leave no visual trail (Rank 1); each additional rank makes you trackless to one additional sense type', icon: 'ri-eye-off-line' }
     ],
     defaultModes: ['wall_crawling'],
     computeRanks: (config) => {
@@ -144,7 +148,7 @@ export const CONFIGURABLE_EFFECTS = {
       { id: 'poison', name: 'Poison', ranks: 1, category: 'survival', desc: 'Immune to natural, chemical, and synthetic toxins and venoms', icon: 'ri-flask-line' },
       { id: 'sleep', name: 'Need for Sleep', ranks: 1, category: 'survival', desc: 'Never need sleep or suffer from exhaustion/sleep deprivation', icon: 'ri-zzz-line' },
       { id: 'starvation', name: 'Starvation & Thirst', ranks: 1, category: 'survival', desc: 'Do not need food, nourishment, or water to survive', icon: 'ri-restaurant-line' },
-      { id: 'suffocation_partial', name: 'Suffocation (Hold Breath)', ranks: 1, category: 'survival', desc: 'Can hold breath indefinitely without suffocating', icon: 'ri-lungs-line' },
+      { id: 'suffocation_partial', name: 'Suffocation (One Type)', ranks: 1, category: 'survival', desc: 'Immune to one type of suffocation (e.g. breathe underwater or in an alien atmosphere)', icon: 'ri-lungs-line' },
       { id: 'suffocation_drowning', name: 'Suffocation (Drowning / Liquids)', ranks: 1, category: 'survival', desc: 'Breathe liquids and water freely without drowning', icon: 'ri-drop-line' },
       { id: 'suffocation_all', name: 'Suffocation (No Breathing)', ranks: 2, category: 'survival', desc: 'Completely do not breathe air or gas; vacuum & gas proof', icon: 'ri-lungs-fill' },
       { id: 'env_cold', name: 'Environmental Cold', ranks: 1, category: 'survival', desc: 'Unaffected by freezing atmospheric cold temperatures', icon: 'ri-temp-cold-line' },
@@ -162,9 +166,9 @@ export const CONFIGURABLE_EFFECTS = {
       { id: 'emotion', name: 'Emotion Effects', ranks: 5, category: 'biological', desc: 'Immune to emotional manipulation, fear, despair, and morale debuffs', icon: 'ri-emotion-happy-line' },
 
       { id: 'life_support', name: 'Life Support', ranks: 10, category: 'descriptors', desc: 'Complete immunity: disease, poison, environmental cold/heat/radiation/vacuum, suffocation, and starvation', icon: 'ri-heart-pulse-line' },
-      { id: 'fire', name: 'Common Descriptor: Fire / Heat', ranks: 10, category: 'descriptors', desc: 'Immune to all fire, heat, plasma, and thermal damage effects', icon: 'ri-fire-line' },
-      { id: 'cold', name: 'Common Descriptor: Cold / Ice', ranks: 10, category: 'descriptors', desc: 'Immune to all cold, frost, freezing, and cryo damage effects', icon: 'ri-snowflake-line' },
-      { id: 'electricity', name: 'Common Descriptor: Electricity', ranks: 10, category: 'descriptors', desc: 'Immune to all lightning, shock, voltage, and electrical damage', icon: 'ri-flashlight-line' },
+      { id: 'fire', name: 'Common Descriptor: Fire / Heat', ranks: 10, category: 'descriptors', desc: 'Immune to all effects with the fire or heat descriptor (damage-only immunity is 5 ranks)', icon: 'ri-fire-line' },
+      { id: 'cold', name: 'Common Descriptor: Cold / Ice', ranks: 10, category: 'descriptors', desc: 'Immune to all effects with the cold or ice descriptor (damage-only immunity is 5 ranks)', icon: 'ri-snowflake-line' },
+      { id: 'electricity', name: 'Common Descriptor: Electricity', ranks: 10, category: 'descriptors', desc: 'Immune to all effects with the electrical descriptor (damage-only immunity is 5 ranks)', icon: 'ri-flashlight-line' },
       { id: 'magic', name: 'Common Descriptor: Magic', ranks: 10, category: 'descriptors', desc: 'Immune to all mystical, arcane, eldritch, and spell effects', icon: 'ri-sparkling-line' },
       { id: 'mental', name: 'Common Descriptor: Mental Effects', ranks: 10, category: 'descriptors', desc: 'Immune to all psychic, psionic, and telepathic powers', icon: 'ri-brain-line' },
       { id: 'energy', name: 'Very Common: All Energy', ranks: 20, category: 'descriptors', desc: 'Immune to all energy-based damage (fire, electricity, lasers, radiation, plasma)', icon: 'ri-sun-line' },
@@ -172,8 +176,7 @@ export const CONFIGURABLE_EFFECTS = {
 
       { id: 'fortitude', name: 'All Fortitude Effects', ranks: 30, category: 'defenses', desc: 'Immune to any effect requiring a Fortitude resistance check', icon: 'ri-shield-cross-line' },
       { id: 'will', name: 'All Will Effects', ranks: 30, category: 'defenses', desc: 'Immune to any effect requiring a Will resistance check', icon: 'ri-mental-health-line' },
-      { id: 'lethal', name: 'All Lethal Damage', ranks: 30, category: 'defenses', desc: 'Cannot suffer lethal harm or deadly injury', icon: 'ri-skull-line' },
-      { id: 'damage_all', name: 'All Damage (Toughness)', ranks: 80, category: 'defenses', desc: 'Immune to all damage; automatically succeed Toughness resistance checks', icon: 'ri-shield-star-line' }
+      { id: 'damage_all', name: 'All Damage (Toughness)', ranks: 80, category: 'defenses', desc: 'Immune to all damage (effects resisted by Toughness)', icon: 'ri-shield-star-line' }
     ],
     defaultPresets: ['life_support'],
     computeRanks: (config) => {
@@ -232,10 +235,10 @@ export const CONFIGURABLE_EFFECTS = {
       { id: 'languages_understand', name: 'Languages: Understand Spoken', ranks: 1, desc: 'Understand all spoken languages spoken to you', icon: 'ri-voice-recognition-line' },
       { id: 'languages_speak', name: 'Languages: Speak Any One', ranks: 1, desc: 'Speak any language, one language at a time', icon: 'ri-voiceprint-line' },
       { id: 'languages_read', name: 'Languages: Read All', ranks: 1, desc: 'Understand and read any written language or script', icon: 'ri-book-read-line' },
-      { id: 'languages_understood', name: 'Languages: Understood by All', ranks: 1, desc: 'Anyone who can hear you understands your speech', icon: 'ri-broadcast-line' },
+      { id: 'languages_understood', name: 'Languages: Understood by All', ranks: 3, desc: 'Anyone able to hear you can understand your speech (requires 3 ranks total)', icon: 'ri-broadcast-line' },
       { id: 'animals_understand', name: 'Animals: Understand', ranks: 1, desc: 'Understand communications and sounds of all animals', icon: 'ri-bear-smile-line' },
       { id: 'animals_speak', name: 'Animals: Speak', ranks: 1, desc: 'Speak to and converse bidirectionally with animals', icon: 'ri-chat-smile-3-line' },
-      { id: 'plants', name: 'Plants: Speak & Understand', ranks: 1, desc: 'Communicate bidirectionally with plant life and flora', icon: 'ri-leaf-line' },
+      { id: 'plants', name: 'Plants: Speak & Understand', ranks: 2, desc: 'Communicate with normal plants and plant creatures (2 ranks)', icon: 'ri-leaf-line' },
       { id: 'machines', name: 'Machines: Speak & Understand', ranks: 2, desc: 'Communicate fluently with electronics, computers, and AI', icon: 'ri-cpu-line' },
       { id: 'spirits', name: 'Spirits: Speak & Understand', ranks: 2, desc: 'Communicate with spirits, ghosts, and astral souls', icon: 'ri-ghost-line' },
       { id: 'objects', name: 'Objects: Read Impressions', ranks: 2, desc: 'Read psychometric impressions left on physical items', icon: 'ri-hand-coin-line' }
@@ -268,10 +271,10 @@ export const CONFIGURABLE_EFFECTS = {
       { id: 'heat_2', name: 'Extreme Heat', cost: 2, desc: 'Severe heatstroke and heat exhaustion hazard checks', icon: 'ri-fire-line' },
       { id: 'impede_1', name: 'Impede Movement (-1)', cost: 1, desc: 'Reduces ground movement speed rank by 1 in area', icon: 'ri-walk-line' },
       { id: 'impede_2', name: 'Impede Movement (-2)', cost: 2, desc: 'Reduces ground movement speed rank by 2 in area', icon: 'ri-run-line' },
-      { id: 'light_1', name: 'Bright Light', cost: 1, desc: 'Daylight level illumination dispelling shadow', icon: 'ri-sun-line' },
-      { id: 'light_2', name: 'Blinding Light', cost: 2, desc: 'Blinding glare imposing -5 penalty to Perception', icon: 'ri-flashlight-line' },
-      { id: 'vis_1', name: 'Visibility (-2)', cost: 1, desc: 'Fog or smoke imposing -2 penalty to visual Perception', icon: 'ri-cloud-line' },
-      { id: 'vis_2', name: 'Total Concealment', cost: 2, desc: 'Impenetrable obscurement providing Total Concealment', icon: 'ri-mist-line' }
+      { id: 'light_1', name: 'Light (Dim / Reduced Concealment)', cost: 1, desc: 'Reduces total concealment from darkness to partial and partial to none', icon: 'ri-sun-line' },
+      { id: 'light_2', name: 'Light (Daylight Illumination)', cost: 2, desc: 'Daylight-level illumination, eliminating all concealment from natural darkness', icon: 'ri-flashlight-line' },
+      { id: 'vis_1', name: 'Visibility (-2)', cost: 1, desc: 'Fog, smoke, or glare imposing -2 penalty to Perception checks', icon: 'ri-cloud-line' },
+      { id: 'vis_2', name: 'Visibility (-5)', cost: 2, desc: 'Heavy obscurement imposing -5 penalty to Perception checks (for Total Concealment use Area Concealment Attack)', icon: 'ri-mist-line' }
     ],
     defaultElements: ['cold_1'],
     computeCost: (config) => {
@@ -308,14 +311,15 @@ export const CONFIGURABLE_EFFECTS = {
       { id: 'infravision', name: 'Infravision', pts: 1, category: 'visual', desc: 'See thermal infrared radiation patterns, heat signatures, and warm bodies', icon: 'ri-fire-line' },
       { id: 'ultravision', name: 'Ultravision', pts: 1, category: 'visual', desc: 'See ultraviolet frequencies, energy trails, and radioactive leaks', icon: 'ri-sun-line' },
       { id: 'microscopic', name: 'Microscopic Vision (Dust)', pts: 1, category: 'visual', desc: 'See dust-sized and tiny microscopic details clearly', icon: 'ri-zoom-in-line' },
-      { id: 'microscopic_2', name: 'Microscopic Vision (Cellular)', pts: 2, category: 'visual', desc: 'See individual biological cells, bacteria, and DNA structures', icon: 'ri-microscope-line' },
+      { id: 'microscopic_2', name: 'Microscopic Vision (Cellular)', pts: 2, category: 'visual', desc: 'See cellular-sized organisms and bacteria (3 pts for DNA/molecules, 4 pts for atoms)', icon: 'ri-microscope-line' },
       { id: 'penetrates_concealment_vis', name: 'Penetrates Concealment (Visual)', pts: 4, category: 'visual', desc: 'X-Ray vision: perceive visually through solid walls, lead, or smoke', icon: 'ri-scan-line' },
-      { id: 'counters_concealment_vis', name: 'Counters Concealment (Visual)', pts: 2, category: 'visual', desc: 'Ignore invisibility, darkness, camouflage, and visual obscurement', icon: 'ri-eye-fill' },
+      { id: 'counters_concealment_vis', name: 'Counters Concealment (Visual, 1 Descriptor)', pts: 2, category: 'visual', desc: 'Ignore visual Concealment of a single chosen descriptor (e.g. darkness or invisibility); 5 ranks counters all descriptors', icon: 'ri-eye-fill' },
+      { id: 'counters_concealment_vis_all', name: 'Counters All Concealment (Visual)', pts: 5, category: 'visual', desc: 'Ignore all visual Concealment effects regardless of descriptor', icon: 'ri-eye-fill' },
       { id: 'counters_illusion_vis', name: 'Counters Illusion (Visual)', pts: 2, category: 'visual', desc: 'Automatically see through all optical and holographic illusions', icon: 'ri-shield-check-line' },
 
       { id: 'ultra_hearing', name: 'Ultra-Hearing', pts: 1, category: 'auditory', desc: 'Hear very high and low ultrasonic acoustic frequencies', icon: 'ri-volume-up-line' },
       { id: 'auditory_radar', name: 'Auditory Radar (Echolocation)', pts: 2, category: 'auditory', desc: 'Accurate sonic reflection sense mapping physical objects via audio bounce', icon: 'ri-broadcast-line' },
-      { id: 'counters_concealment_aud', name: 'Counters Concealment (Auditory)', pts: 2, category: 'auditory', desc: 'Hear clearly through silence fields, white noise, and deafening zones', icon: 'ri-sound-module-line' },
+      { id: 'counters_concealment_aud', name: 'Counters Concealment (Auditory, 1 Descriptor)', pts: 2, category: 'auditory', desc: 'Ignore auditory Concealment of one descriptor; 5 ranks counters all descriptors', icon: 'ri-sound-module-line' },
 
       { id: 'danger_sense', name: 'Danger Sense', pts: 1, category: 'mental', desc: 'Notice impending surprise attacks with Perception check (never surprised)', icon: 'ri-alarm-warning-line' },
       { id: 'radio', name: 'Radio', pts: 1, category: 'mental', desc: 'Pick up radio, cellular, WiFi, and wireless data broadcasts', icon: 'ri-radio-line' },
@@ -326,9 +330,10 @@ export const CONFIGURABLE_EFFECTS = {
       { id: 'precognition', name: 'Precognition', pts: 4, category: 'mental', desc: 'Receive visions, premonitions, and glimpses of future events', icon: 'ri-compass-3-line' },
 
       { id: 'acute_scent', name: 'Acute Scent', pts: 1, category: 'tactile', desc: 'Distinguish identical scents and uniquely identify individuals by smell', icon: 'ri-drop-line' },
-      { id: 'tracking', name: 'Tracking', pts: 1, category: 'tactile', desc: 'Follow scent trails or sensory traces at full movement speed', icon: 'ri-footprint-line' },
+      { id: 'tracking', name: 'Tracking (Speed -1)', pts: 1, category: 'tactile', desc: 'Follow trails or sensory traces at speed rank -1 (2 ranks for full normal speed)', icon: 'ri-footprint-line' },
+      { id: 'tracking_full', name: 'Tracking (Full Speed)', pts: 2, category: 'tactile', desc: 'Follow trails or sensory traces at full normal movement speed', icon: 'ri-footprint-line' },
       { id: 'tremorsense', name: 'Tremorsense', pts: 2, category: 'tactile', desc: 'Detect ground vibrations and underground movements through physical contact', icon: 'ri-pulse-line' },
-      { id: 'analytical_taste', name: 'Analytical Taste', pts: 1, category: 'tactile', desc: 'Detect trace poisons, chemical compositions, and ingredients by taste', icon: 'ri-test-tube-line' },
+      { id: 'analytical_taste', name: 'Acute + Analytical Taste', pts: 2, category: 'tactile', desc: 'Includes Acute (1 pt) prerequisite + Analytical (1 pt) to identify exact chemical composition by taste', icon: 'ri-test-tube-line' },
 
       { id: 'direction_sense', name: 'Direction Sense', pts: 1, category: 'spatial', desc: 'Always know which way is true north and spatial orientation', icon: 'ri-compass-line' },
       { id: 'distance_sense', name: 'Distance Sense', pts: 1, category: 'spatial', desc: 'Accurately judge distances and ranges without tools', icon: 'ri-ruler-line' },
@@ -367,7 +372,7 @@ export const CONFIGURABLE_EFFECTS = {
       { id: 'mental_exotic', label: 'Mental & Exotic' }
     ],
     options: [
-      { id: 'visual_normal', name: 'Normal Vision', ranks: 2, category: 'visual', scope: 'single', scopeLabel: 'Single Visual Sense', desc: 'Invisible to normal optical sight (+5 circumstance bonus to active defense vs visual attacks). Standard invisibility.', icon: 'ri-eye-off-line' },
+      { id: 'visual_normal', name: 'Normal Vision', ranks: 2, category: 'visual', scope: 'single', scopeLabel: 'Single Visual Sense', desc: 'Invisible to normal optical sight (-5 circumstance penalty to visual attacks against you). Standard invisibility.', icon: 'ri-eye-off-line' },
       { id: 'visual_infra', name: 'Infravision', ranks: 2, category: 'visual', scope: 'single', scopeLabel: 'Single Visual Sense', desc: 'Undetectable by infrared vision, thermal imaging scopes, and heat signatures.', icon: 'ri-fire-line' },
       { id: 'visual_ultra', name: 'Ultravision', ranks: 2, category: 'visual', scope: 'single', scopeLabel: 'Single Visual Sense', desc: 'Undetectable by ultraviolet light perception, blacklight scanners, and UV cameras.', icon: 'ri-sun-line' },
       { id: 'visual_all', name: 'All Visual Senses', ranks: 4, category: 'visual', scope: 'type', scopeLabel: 'Entire Sense Type', desc: 'Total concealment from the entire visual sense type (normal sight, infravision, ultravision, low-light vision). Complete optical invisibility.', icon: 'ri-eye-close-line' },

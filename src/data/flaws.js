@@ -122,8 +122,9 @@ export const FLAWS = [
     "cost": -1,
     "costDisplay": "-1 flat per rank",
     "hasRanks": true,
+    "maxRanks": 3,
     "hasConfig": false,
-    "desc": "Reduces the range increments of a ranged effect. Short range becomes 5 ft per rank, medium 10 ft, and maximum 25 ft per rank.\n\nEach rank of Diminished Range reduces the effect's total cost by -1 flat point."
+    "desc": "Reduces the range increments of a ranged effect (max 3 ranks). Rank 1: 10/25/50 ft per rank; Rank 2: 5/10/25 ft per rank; Rank 3: 2/5/10 ft per rank.\n\nEach rank of Diminished Range reduces the effect's total cost by -1 flat point."
   },
   {
     "name": "Distracting",
@@ -166,20 +167,20 @@ export const FLAWS = [
     "costDisplay": "-1 per rank",
     "hasRanks": false,
     "hasConfig": false,
-    "desc": "You suffer damage whenever the manifestations of your power (such as a projected illusion, duplicate, or sensory probe) are attacked.\n\nYou must make a Toughness resistance check against attacks directed at the manifested power."
+    "desc": "You suffer damage whenever a manifestation of your power (such as a projected illusion, duplicate, or sensory probe) is attacked.\n\nMake a resistance check against the attack's damage using your effect's rank in place of your normal Toughness."
   },
   {
     "name": "Full Power",
     "category": "Action & Activation",
-    "type": "per_rank",
+    "type": "flat",
     "cost": -1,
-    "costDisplay": "-1 per rank",
+    "costDisplay": "Flat -1 point",
     "hasRanks": false,
     "hasConfig": false,
     "appliesTo": [
       "Leaping"
     ],
-    "desc": "You can only jump your maximum possible leap distance whenever you use this power."
+    "desc": "You can only leap your maximum distance whenever you use this power (Flat -1 point)."
   },
   {
     "name": "Gliding",
@@ -192,7 +193,7 @@ export const FLAWS = [
     "appliesTo": [
       "Flight"
     ],
-    "desc": "You fly by gliding on air currents, descending at least 1 rank of distance for every rank traveled forward."
+    "desc": "You glide on air currents instead of flying freely; maximum gliding distance equals your starting height's distance rank plus your Flight speed rank."
   },
   {
     "name": "Grab-Based",
@@ -222,28 +223,28 @@ export const FLAWS = [
     "costDisplay": "-1-3 per rank",
     "hasRanks": false,
     "hasConfig": true,
-    "desc": "Increases the action time needed to use the effect by one or more steps (Standard to Full-Round, Free to Move, etc.).\n\nEach step increase in required action reduces the cost by -1 PP/Rank (up to -3 PP/Rank for 3 steps).",
+    "desc": "Increases the action time needed to use the effect along the MM3e ladder (Reaction -> Free -> Move -> Standard).\n\nEach step increase in required action reduces the cost by -1 PP/Rank (up to -3 PP/Rank for Reaction -> Standard).",
     "options": [
       {
         "id": "one_step",
         "label": "1 Step Increase (-1/Rank)",
         "cost": -1,
         "type": "per_rank",
-        "desc": "-1 PP/Rank: Free to Move action, or Standard to Full action."
+        "desc": "-1 PP/Rank: Reaction -> Free, Free -> Move, or Move -> Standard."
       },
       {
         "id": "two_steps",
         "label": "2 Steps Increase (-2/Rank)",
         "cost": -2,
         "type": "per_rank",
-        "desc": "-2 PP/Rank: Free to Standard action."
+        "desc": "-2 PP/Rank: Reaction -> Move, or Free -> Standard."
       },
       {
         "id": "three_steps",
         "label": "3 Steps Increase (-3/Rank)",
         "cost": -3,
         "type": "per_rank",
-        "desc": "-3 PP/Rank: Free to Full round action."
+        "desc": "-3 PP/Rank: Reaction -> Standard."
       }
     ]
   },
@@ -378,7 +379,7 @@ export const FLAWS = [
     "appliesTo": [
       "Immunity"
     ],
-    "desc": "Grants half-effect resistance (+5 circumstance bonus or half damage taken) instead of complete immunity."
+    "desc": "Halves the rank of incoming effects (rounded down) before determining the resistance check DC, or checks half as often for environmental hazards."
   },
   {
     "name": "Limited to Surface Thoughts",
@@ -431,7 +432,7 @@ export const FLAWS = [
     "appliesTo": [
       "Concealment"
     ],
-    "desc": "Provides partial concealment (+2 circumstance bonus to defense) rather than total concealment."
+    "desc": "Provides partial concealment (-2 circumstance penalty to attacks against you) rather than total concealment."
   },
   {
     "name": "Passive",
@@ -454,7 +455,7 @@ export const FLAWS = [
     "costDisplay": "-1 per rank",
     "hasRanks": false,
     "hasConfig": false,
-    "desc": "The effect cannot be turned off voluntarily and is always active. You cannot use extra effort or stunt alternate effects from it.\n\nCosts -1 PP/Rank and is only applied to sustained personal effects like Protection or Enhanced Traits."
+    "desc": "Converts a Continuous effect to Permanent duration (-1 PP/Rank); you cannot turn it off voluntarily or use extra effort/power stunts from it. (Sustained -> Permanent is +0/rank; Protection is already Permanent by default.)"
   },
   {
     "name": "Platform",
@@ -656,7 +657,7 @@ export const FLAWS = [
     "costDisplay": "-1 per rank",
     "hasRanks": false,
     "hasConfig": false,
-    "desc": "Using the power leaves you fatigued. You must spend extra effort or rest to recover from the exhaustion.\n\nIf you are already fatigued when using the power, you become exhausted, and then incapacitated."
+    "desc": "Using the power leaves you fatigued. Recover normally with rest, or spend a Hero/Victory Point at the start of the following round to overcome the fatigue.\n\nIf already fatigued, you become exhausted, and then incapacitated."
   },
   {
     "name": "Uncontrolled",
@@ -725,27 +726,43 @@ export const FLAWS = [
     "name": "Type (Restricted Group)",
     "category": "Limitations",
     "type": "per_rank",
-    "cost": -2,
-    "costDisplay": "-2 per rank",
+    "cost": -1,
+    "costDisplay": "-1 or -2 per rank",
     "hasRanks": false,
-    "hasConfig": false,
+    "hasConfig": true,
     "appliesTo": [
       "Comprehend"
     ],
-    "desc": "You can only comprehend a broad type of subject (such as only elves, only canines, only avians, or only insectoid machines)."
+    "desc": "Restricts Comprehend to a broad type (-1/rank, e.g., canines, avians, or elves) or a narrow type (-2/rank, e.g., falcons or dogs).",
+    "options": [
+      {
+        "id": "broad",
+        "label": "Broad Type (-1/Rank)",
+        "cost": -1,
+        "type": "per_rank",
+        "desc": "-1 PP/Rank: Broad category (e.g., elves, canines, avians)."
+      },
+      {
+        "id": "narrow",
+        "label": "Narrow Type (-2/Rank)",
+        "cost": -2,
+        "type": "per_rank",
+        "desc": "-2 PP/Rank: Narrow category (e.g., falcons, dogs, dolphins)."
+      }
+    ]
   },
   {
     "name": "Reduced Trait",
     "category": "Limitations",
     "type": "flat_per_rank",
     "cost": -1,
-    "costDisplay": "-1 flat per rank",
+    "costDisplay": "-trait value (flat)",
     "hasRanks": true,
     "hasConfig": false,
     "appliesTo": [
       "Enhanced Trait"
     ],
-    "desc": "One or more of your traits is lowered while others are enhanced (e.g. gaining Enhanced Strength lowers Agility by the same amount). Gives -1 PP per rank of reduced trait."
+    "desc": "One or more traits is lowered while another is enhanced. Worth flat minus points equal to the PP cost of the lowered trait (-2 PP per Ability rank, -1 PP per Defense/Advantage rank, -1 PP per 2 Skill ranks)."
   },
   {
     "name": "Limited to One Subject",
@@ -790,14 +807,37 @@ export const FLAWS = [
     "name": "Action (Standard Action)",
     "category": "Action & Activation",
     "type": "per_rank",
-    "cost": -1,
-    "costDisplay": "-1 per rank",
+    "cost": -3,
+    "costDisplay": "-1 to -3 per rank",
     "hasRanks": false,
-    "hasConfig": false,
+    "hasConfig": true,
     "appliesTo": [
       "Luck Control"
     ],
-    "desc": "Increases the action required for Luck Control from a reaction to a standard action, drastically limiting when it can be used."
+    "desc": "Increases the action required for Luck Control from a reaction: Free (-1/rank), Move (-2/rank), or Standard (-3/rank).",
+    "options": [
+      {
+        "id": "free",
+        "label": "Free Action (-1/Rank)",
+        "cost": -1,
+        "type": "per_rank",
+        "desc": "-1 PP/Rank: Reaction -> Free action."
+      },
+      {
+        "id": "move",
+        "label": "Move Action (-2/Rank)",
+        "cost": -2,
+        "type": "per_rank",
+        "desc": "-2 PP/Rank: Reaction -> Move action."
+      },
+      {
+        "id": "standard",
+        "label": "Standard Action (-3/Rank)",
+        "cost": -3,
+        "type": "per_rank",
+        "desc": "-3 PP/Rank: Reaction -> Standard action."
+      }
+    ]
   },
   {
     "name": "Ranged (Attack Check Required)",
@@ -819,14 +859,30 @@ export const FLAWS = [
     "category": "Range & Targeting",
     "type": "per_rank",
     "cost": -1,
-    "costDisplay": "-1 per rank",
+    "costDisplay": "-1 or -2 per rank",
     "hasRanks": false,
-    "hasConfig": false,
+    "hasConfig": true,
     "appliesTo": [
       "Mind Reading",
       "Move Object"
     ],
-    "desc": "Reduces range to Close. For Mind Reading, you must touch the subject. For Move Object, you can only move objects within physical reach (tactile telekinesis)."
+    "desc": "Reduces range to Close (touch only). -1/rank from Ranged (e.g. Move Object or Ranged Mind Reading), or -2/rank directly from Perception (e.g. default Mind Reading).",
+    "options": [
+      {
+        "id": "from_ranged",
+        "label": "From Ranged (-1/Rank)",
+        "cost": -1,
+        "type": "per_rank",
+        "desc": "-1 PP/Rank: Ranged -> Close (Move Object or Ranged Mind Reading)."
+      },
+      {
+        "id": "from_perception",
+        "label": "From Perception (-2/Rank)",
+        "cost": -2,
+        "type": "per_rank",
+        "desc": "-2 PP/Rank: Perception -> Close directly (default Mind Reading)."
+      }
+    ]
   },
   {
     "name": "Limited to Sensory Link",
@@ -881,48 +937,5 @@ export const FLAWS = [
       "Insubstantial"
     ],
     "desc": "The effect is permanent and cannot be dismissed voluntarily. Created objects are permanent real matter; Enhanced Traits cannot be turned off; Insubstantial form is permanent."
-  },
-  {
-    "name": "Noticeable",
-    "category": "Limitations",
-    "type": "flat",
-    "cost": -1,
-    "costDisplay": "-1 flat point",
-    "hasRanks": false,
-    "hasConfig": false,
-    "appliesTo": [
-      "Remote Sensing",
-      "Senses"
-    ],
-    "desc": "The power has a noticeable trait that cannot be hidden or disguised (e.g. glowing eyes, a buzzing mystical drone, or visible sensory conduit)."
-  },
-  {
-    "name": "Attitude",
-    "category": "Minions & Summon",
-    "type": "per_rank",
-    "cost": -1,
-    "costDisplay": "-1-2 per rank",
-    "hasRanks": false,
-    "hasConfig": true,
-    "options": [
-      {
-        "id": "indifferent",
-        "label": "Indifferent (-1 PP/Rank)",
-        "cost": -1,
-        "type": "per_rank",
-        "desc": "Summoned minion is indifferent to you (-1 PP/Rank)."
-      },
-      {
-        "id": "unfavorable",
-        "label": "Unfavorable / Hostile (-2 PP/Rank)",
-        "cost": -2,
-        "type": "per_rank",
-        "desc": "Summoned minion is hostile/unfavorable to you (-2 PP/Rank)."
-      }
-    ],
-    "appliesTo": [
-      "Summon"
-    ],
-    "desc": "Summoned minions are less cooperative than normal, requiring social interaction or checks to command."
   }
 ];

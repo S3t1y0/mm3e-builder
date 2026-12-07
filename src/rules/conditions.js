@@ -1,6 +1,8 @@
 // js/rules/conditions.js
+import { formatMeasurementDistance } from './powerCalculator.js';
 
 export const BASIC_CONDITIONS = [
+  { name: 'Normal', desc: 'Unaffected by negative conditions; functioning normally.' },
   { name: 'Compelled', desc: 'Directed by an outside force; limited to free actions and one standard action per turn chosen by the controller.' },
   { name: 'Controlled', desc: 'No free will; all actions dictated by the controller.' },
   { name: 'Dazed', desc: 'Limited to free actions and a single standard action (or move action) per turn.' },
@@ -19,16 +21,16 @@ export const BASIC_CONDITIONS = [
 ];
 
 export const COMBINED_CONDITIONS = [
-  { name: 'Asleep', components: ['Defenseless', 'Stunned', 'Unaware'], desc: 'Defenseless, stunned, and unaware. Hearing check (DC 15) or loud noise/damage wakes character.' },
+  { name: 'Asleep', components: ['Defenseless', 'Stunned', 'Unaware'], desc: 'Defenseless, stunned, and unaware. Hearing Perception check with 3+ degrees of success, sudden movement, or any effect allowing a resistance check wakes character.' },
   { name: 'Blind', components: ['Hindered', 'Unaware', 'Vulnerable'], desc: 'Visual concealment from everything; hindered, visually unaware, and vulnerable.' },
   { name: 'Bound', components: ['Defenseless', 'Immobile', 'Impaired'], desc: 'Defenseless, immobile, and impaired by restraints.' },
   { name: 'Deaf', components: ['Unaware'], desc: 'Total auditory concealment; unaware of sound.' },
-  { name: 'Dying', components: ['Defenseless', 'Stunned', 'Unaware'], desc: 'Incapacitated and near death; Fortitude check DC 15 required each round or suffer death.' },
+  { name: 'Dying', components: ['Defenseless', 'Stunned', 'Unaware'], desc: 'Incapacitated and near death; Fortitude check DC 15 each round (2+ degrees stabilizes; 3+ total degrees of failure causes death).' },
   { name: 'Entranced', components: ['Stunned'], desc: 'Stunned, taking no actions other than paying attention to the entrancing effect.' },
   { name: 'Exhausted', components: ['Impaired', 'Hindered'], desc: 'Near collapse; impaired and hindered. Recovers after 1 hour rest.' },
   { name: 'Incapacitated', components: ['Defenseless', 'Stunned', 'Unaware'], desc: 'Defenseless, stunned, and unaware. Character falls prone.' },
   { name: 'Paralyzed', components: ['Defenseless', 'Immobile', 'Stunned'], desc: 'Defenseless, immobile, and physically stunned, but mentally aware.' },
-  { name: 'Prone', components: ['Hindered'], desc: 'Lying on ground; -5 close attack penalty, +5 close defense bonus, -5 ranged defense penalty.' },
+  { name: 'Prone', components: ['Hindered'], desc: 'Lying on ground; -5 close attack penalty, opponents gain +5 to close attacks and -5 to ranged attacks against you.' },
   { name: 'Restrained', components: ['Hindered', 'Vulnerable'], desc: 'Hindered and vulnerable due to grappling or physical hold.' },
   { name: 'Staggered', components: ['Dazed', 'Hindered'], desc: 'Dazed and hindered; limited to one standard action per turn.' },
   { name: 'Surprised', components: ['Stunned', 'Vulnerable'], desc: 'Stunned and vulnerable until character gets a turn to react.' }
@@ -209,60 +211,52 @@ export function calculateConditionModifiers({
   // Check circumstance penalty (-5 if Disabled, -2 if Impaired)
   const checkPenalty = isDisabled ? -5 : (isImpaired ? -2 : 0);
 
-  // Dodge calculation
-  const baseDodge = Number(defenses.DODGE) || 0;
-  let effectiveDodge = baseDodge;
-  if (isDefenseless) {
-    effectiveDodge = 0;
-  } else if (isVulnerable) {
-    effectiveDodge = Math.ceil(baseDodge / 2);
+  // Dodge calculation (null if Defense is absent due to absent Agility/Awareness)
+  const effectiveDodge = defenses.DODGE === null
+    ? null
+    : (isDefenseless
+      ? 0
+      : (isVulnerable ? Math.ceil((Number(defenses.DODGE) || 0) / 2) : (Number(defenses.DODGE) || 0)));
+
+  // Parry calculation (null if Defense is absent due to absent Awareness)
+  let effectiveParry = defenses.PARRY === null
+    ? null
+    : (isDefenseless
+      ? 0
+      : (isVulnerable ? Math.ceil((Number(defenses.PARRY) || 0) / 2) : (Number(defenses.PARRY) || 0)));
+  if (effectiveParry !== null && isProne && !isDefenseless) {
+    effectiveParry = effectiveParry - 5;
   }
 
-  // Parry calculation
-  const baseParry = Number(defenses.PARRY) || 0;
-  let effectiveParry = baseParry;
-  if (isDefenseless) {
-    effectiveParry = 0;
-  } else if (isVulnerable) {
-    effectiveParry = Math.ceil(baseParry / 2);
-  }
-  if (isProne && !isDefenseless) {
-    effectiveParry = Math.max(0, effectiveParry - 5);
-  }
-
-  // Toughness calculation: -1 per injury bruise; defensive roll bonus is lost when vulnerable or defenseless
+  // Toughness calculation: -1 per injury, loses Defensive Roll if Vulnerable/Defenseless, plus Impaired/Disabled checkPenalty
   const baseToughness = Number(defenses.TOUGHNESS) || 0;
   const defRollLost = (isDefenseless || isVulnerable) ? (Number(defensiveRollBonus) || 0) : 0;
-  const effectiveToughness = baseToughness - (Number(injuries) || 0) - defRollLost;
+  const effectiveToughness = baseToughness - (Number(injuries) || 0) - defRollLost + checkPenalty;
 
-  // Fortitude & Will (circumstance penalty applies to resistance checks)
-  const baseFortitude = Number(defenses.FORTITUDE) || 0;
-  const effectiveFortitude = baseFortitude + checkPenalty;
+  // Fortitude & Will (null if absent; circumstance penalty applies to resistance checks)
+  const effectiveFortitude = defenses.FORTITUDE === null ? null : ((Number(defenses.FORTITUDE) || 0) + checkPenalty);
+  const effectiveWill = defenses.WILL === null ? null : ((Number(defenses.WILL) || 0) + checkPenalty);
 
-  const baseWill = Number(defenses.WILL) || 0;
-  const effectiveWill = baseWill + checkPenalty;
-
-  // Speed calculation
+  // Speed calculation using SRD Measurements Table distances (negative ranks allowed)
   let effectiveSpeedRank = Number(speedRank) || 0;
-  let speedText = '30 ft.';
-  let speedSub = 'Rank 0';
+  let speedText = formatMeasurementDistance(effectiveSpeedRank);
+  let speedSub = `Rank ${effectiveSpeedRank}`;
 
   if (isImmobile) {
     effectiveSpeedRank = -Infinity;
     speedText = '0 ft.';
     speedSub = 'Immobile';
   } else if (isHindered) {
-    effectiveSpeedRank = Math.max(-1, effectiveSpeedRank - 1);
-    if (effectiveSpeedRank <= -1) {
-      speedText = '15 ft.';
-      speedSub = 'Rank -1 (Half Speed)';
-    } else {
-      speedText = `Rank ${effectiveSpeedRank}`;
-      speedSub = `${Math.pow(2, effectiveSpeedRank) * 30} ft. (Half Speed)`;
-    }
-  } else if (effectiveSpeedRank > 0) {
+    effectiveSpeedRank = effectiveSpeedRank - 1;
+    const dist = formatMeasurementDistance(effectiveSpeedRank);
     speedText = `Rank ${effectiveSpeedRank}`;
-    speedSub = `${Math.pow(2, effectiveSpeedRank) * 30} ft.`;
+    speedSub = `${dist}/round (Half Speed)`;
+  } else if (effectiveSpeedRank !== 0) {
+    speedText = `Rank ${effectiveSpeedRank}`;
+    speedSub = `${formatMeasurementDistance(effectiveSpeedRank)}/round`;
+  } else {
+    speedText = '30 ft.';
+    speedSub = 'Rank 0';
   }
 
   // Action economy
@@ -300,7 +294,7 @@ export function calculateConditionModifiers({
   if (isProne) tags.push({ label: 'Prone (-5 Melee Atk/+5 Ranged Def/-5 Parry)', type: 'warning', reason: 'Prone' });
   if (isUnaware) tags.push({ label: 'Unaware', type: 'warning', reason: 'Unaware' });
   const isDying = condSet.has('Dying');
-  if (isDying) tags.push({ label: 'Dying (Fortitude DC 15)', type: 'danger', reason: 'Hero is near death. Fortitude check DC 15 required each round or suffer death.' });
+  if (isDying) tags.push({ label: 'Dying (Fortitude DC 15)', type: 'danger', reason: 'Hero is near death. Fortitude DC 15 each round: 2+ degrees stabilizes, 3+ total degrees of failure causes death.' });
 
   if (isFgtDebilitated) {
     tags.push({ label: 'Debilitated Fighting: No Close Attacks', type: 'danger', reason: 'Fighting is debilitated below -5. Cannot make close attacks.' });

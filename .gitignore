@@ -25,3 +25,6 @@ dist-ssr
 
 # Tooling and analysis output
 graphify-out/
+
+# Local design notes
+DESIGN.md

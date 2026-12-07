@@ -881,23 +881,34 @@ export function calculateDC(eff) {
   if (base === 'damage' || base === 'blast') {
     return `DC ${15 + ranks} vs ${eff.resistance || 'Toughness'}`;
   }
-  if (['affliction', 'weaken', 'nullify', 'mind control'].includes(base)) {
+  if (base === 'nullify') {
+    return `Opposed: Nullify ${ranks} vs Effect/Will`;
+  }
+  if (base === 'mind control' || base === 'mind reading') {
+    return `DC ${10 + ranks} vs ${eff.resistance || 'Will'}`;
+  }
+  if (['affliction', 'weaken'].includes(base)) {
     return `DC ${10 + ranks} vs ${eff.resistance || 'Fortitude'}`;
   }
-  if (base === 'mind reading') {
-    return `DC ${10 + ranks} vs ${eff.resistance || 'Will'}`;
+  if (base === 'illusion') {
+    return `DC ${10 + ranks} vs ${eff.resistance || 'Insight'}`;
   }
   const extras = Array.isArray(eff.extras) ? eff.extras : [];
   const hasAttackExtra = extras.some(x => (x.name || '').trim().toLowerCase() === 'attack');
   if (hasAttackExtra) {
     return `DC ${10 + ranks} vs ${eff.resistance || 'Dodge'}`;
   }
+  const flaws = Array.isArray(eff.flaws) ? eff.flaws : [];
+  const hasResistibleFlaw = flaws.some(f => (f.name || '').trim().toLowerCase() === 'resistible');
+  if (hasResistibleFlaw) {
+    return `DC ${10 + ranks} vs ${eff.resistance || 'Dodge or Will'}`;
+  }
   const nonResistanceEffects = [
     'senses', 'enhanced trait', 'movement', 'immunity', 'flight', 'speed', 'quickness',
     'leaping', 'swimming', 'growth', 'shrinking', 'morph', 'variable', 'comprehend',
     'feature', 'protection', 'regeneration', 'immortality', 'elongation', 'invisibility',
     'insubstantial', 'burrowing', 'teleport', 'deflect', 'healing', 'remote sensing',
-    'create', 'illusion', 'transform', 'communication', 'luck control', 'extra limbs', 'environment', 'summon'
+    'create', 'transform', 'communication', 'luck control', 'extra limbs', 'environment', 'summon'
   ];
   if (nonResistanceEffects.includes(base) || eff.action === 'None' || (!eff.resistance || eff.resistance === 'None' || eff.resistance === 'none')) {
     return '';
@@ -913,11 +924,17 @@ export function calculateCompactDC(eff) {
   if (base === 'damage' || base === 'blast') {
     return `DC ${15 + ranks} ${res || 'Tou'}`;
   }
-  if (['affliction', 'weaken', 'nullify', 'mind control'].includes(base)) {
+  if (base === 'nullify') {
+    return `Nullify ${ranks}`;
+  }
+  if (base === 'mind control' || base === 'mind reading') {
+    return `DC ${10 + ranks} ${res || 'Will'}`;
+  }
+  if (['affliction', 'weaken'].includes(base)) {
     return `DC ${10 + ranks} ${res || 'Fort'}`;
   }
-  if (base === 'mind reading') {
-    return `DC ${10 + ranks} ${res || 'Will'}`;
+  if (base === 'illusion') {
+    return `DC ${10 + ranks} ${res || 'Ins'}`;
   }
   const extras = Array.isArray(eff.extras) ? eff.extras : [];
   const hasAttackExtra = extras.some(x => (x.name || '').trim().toLowerCase() === 'attack');

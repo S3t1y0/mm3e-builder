@@ -159,8 +159,9 @@ export const usePowerBuilderStore = defineStore('powerBuilder', {
         const heroPL = heroStore.character?.powerLevel || 10;
         const abilities = heroStore.effectiveAbilities || heroStore.character?.abilities || {};
         const skills = heroStore.character?.skills || [];
+        const advantages = heroStore.effectiveAdvantages || heroStore.character?.advantages || [];
         const activeEff = this.currentEditingEffect || state.power.mainEffect;
-        return calculatePowerCombatMetrics(state.power, heroPL, abilities, skills, activeEff);
+        return calculatePowerCombatMetrics(state.power, heroPL, abilities, skills, activeEff, advantages);
       } catch (e) {
         console.warn('Error calculating combat metrics:', e);
         return null;

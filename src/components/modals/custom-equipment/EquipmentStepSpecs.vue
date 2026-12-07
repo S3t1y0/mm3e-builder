@@ -73,7 +73,7 @@
       <div class="spec-stepper-box">
         <div class="stepper-box-info">
           <span class="box-title">Accurate / Built-in Attack Bonus</span>
-          <span class="box-desc">Laser sight, balanced grip, or optics (+1 EP per +1 bonus).</span>
+          <span class="box-desc">Laser sight or optics (+1 EP per rank = +2 attack bonus per rank).</span>
         </div>
         <div class="studio-stepper-ctrl">
           <button
@@ -82,7 +82,7 @@
             :disabled="weaponConfig.laserSightRanks <= 0"
             @click="weaponConfig.laserSightRanks = Math.max(0, weaponConfig.laserSightRanks - 1); weaponConfig.laserSight = weaponConfig.laserSightRanks > 0"
           >-</button>
-          <span class="step-display-val">+{{ weaponConfig.laserSightRanks }}</span>
+          <span class="step-display-val">+{{ weaponConfig.laserSightRanks * 2 }}</span>
           <button
             type="button"
             class="btn-step"
@@ -160,7 +160,7 @@
             class="btn-step"
             @click="armorConfig.shieldRank = armorConfig.shieldRank + 1"
           >+</button>
-          <span class="step-cost-subtle">{{ armorConfig.shieldRank }} EP</span>
+          <span class="step-cost-subtle">{{ armorConfig.shieldRank * 2 }} EP</span>
         </div>
       </div>
     </div>
@@ -215,7 +215,7 @@
         <div class="spec-stepper-box speed-box">
           <div class="stepper-box-info">
             <span class="box-title">Speed Rank ({{ getSpeedMph(vehicleConfig.speedRank) }})</span>
-            <span class="box-desc">1 EP per rank of movement.</span>
+            <span class="box-desc">{{ (vehicleConfig.speedType === 'Flight' || vehicleConfig.speedType === 'Space') ? '2 EP per rank (Flight).' : '1 EP per rank.' }}</span>
           </div>
           <div class="studio-stepper-ctrl">
             <button
@@ -230,7 +230,7 @@
               class="btn-step"
               @click="vehicleConfig.speedRank = vehicleConfig.speedRank + 1"
             >+</button>
-            <span class="step-cost-subtle">{{ vehicleConfig.speedRank }} EP</span>
+            <span class="step-cost-subtle">{{ (vehicleConfig.speedType === 'Flight' || vehicleConfig.speedType === 'Space') ? vehicleConfig.speedRank * 2 : vehicleConfig.speedRank }} EP</span>
           </div>
         </div>
       </div>
@@ -275,7 +275,7 @@
       <div class="spec-stepper-box">
         <div class="stepper-box-info">
           <span class="box-title">Structural Toughness</span>
-          <span class="box-desc">Base for {{ hqConfig.size }} is {{ getHQBaseTough(hqConfig.size) }}. +1 EP per Toughness above base.</span>
+          <span class="box-desc">Base for {{ hqConfig.size }} is {{ getHQBaseTough(hqConfig.size) }}. +1 EP per +2 Toughness above base.</span>
         </div>
         <div class="studio-stepper-ctrl">
           <button
@@ -290,7 +290,7 @@
             class="btn-step"
             @click="hqConfig.toughness = hqConfig.toughness + 1"
           >+</button>
-          <span class="step-cost-subtle">+{{ Math.max(0, hqConfig.toughness - getHQBaseTough(hqConfig.size)) }} EP</span>
+          <span class="step-cost-subtle">+{{ Math.ceil(Math.max(0, hqConfig.toughness - getHQBaseTough(hqConfig.size)) / 2) }} EP</span>
         </div>
       </div>
     </div>
@@ -410,7 +410,7 @@ function onVehicleSizeChange() {
   const sz = props.vehicleConfig.size;
   props.vehicleConfig.str = getVehicleBaseStr(sz);
   props.vehicleConfig.toughness = getVehicleBaseTough(sz);
-  props.vehicleConfig.defense = VEHICLE_SIZES.find(s => s.size === sz)?.defMod ?? 1;
+  props.vehicleConfig.defense = VEHICLE_SIZES.find(s => s.size === sz)?.defMod ?? 0;
 }
 
 function onHQSizeChange() {

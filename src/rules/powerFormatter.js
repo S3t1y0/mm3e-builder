@@ -26,11 +26,17 @@ export function calculateDC(effect) {
   if (base === 'damage' || base === 'blast') {
     return `DC ${15 + ranks} vs ${res || 'Toughness'}`;
   }
-  if (['affliction', 'weaken', 'nullify', 'mind control'].includes(base)) {
+  if (base === 'nullify') {
+    return `Opposed: Nullify ${ranks} vs Effect Rank or Will`;
+  }
+  if (base === 'mind control' || base === 'mind reading') {
+    return `DC ${10 + ranks} vs ${res || 'Will'}`;
+  }
+  if (['affliction', 'weaken'].includes(base)) {
     return `DC ${10 + ranks} vs ${res || 'Fortitude'}`;
   }
-  if (base === 'mind reading') {
-    return `DC ${10 + ranks} vs ${res || 'Will'}`;
+  if (base === 'illusion') {
+    return `DC ${10 + ranks} vs ${res || 'Insight'}`;
   }
 
   const extras = Array.isArray(effect.extras) ? effect.extras : [];
@@ -39,12 +45,18 @@ export function calculateDC(effect) {
     return `DC ${10 + ranks} vs ${res || 'Dodge'}`;
   }
 
+  const flaws = Array.isArray(effect.flaws) ? effect.flaws : [];
+  const hasResistibleFlaw = flaws.some(f => (f.name || '').trim().toLowerCase() === 'resistible');
+  if (hasResistibleFlaw) {
+    return `DC ${10 + ranks} vs ${res || 'Dodge or Will'}`;
+  }
+
   const nonResistingEffects = [
     'senses', 'enhanced trait', 'movement', 'immunity', 'flight', 'speed', 'quickness',
     'leaping', 'swimming', 'growth', 'shrinking', 'morph', 'variable', 'comprehend',
     'feature', 'protection', 'regeneration', 'immortality', 'elongation', 'invisibility',
     'insubstantial', 'burrowing', 'teleport', 'deflect', 'healing', 'remote sensing',
-    'create', 'illusion', 'transform', 'communication', 'luck control', 'extra limbs',
+    'create', 'transform', 'communication', 'luck control', 'extra limbs',
     'environment', 'summon'
   ];
 
@@ -73,6 +85,14 @@ export function formatRange(effect) {
     return 'Personal';
   }
   if (range === 'Rank') {
+    const baseName = String(effect.baseEffect || effect.name || '').trim().toLowerCase();
+    if (baseName === 'communication') {
+      const commRanges = { 1: '100 ft', 2: '1 mile', 3: 'Statewide', 4: 'Worldwide' };
+      return `Communication (${ranks >= 5 ? 'Unlimited' : (commRanges[ranks] || '100 ft')})`;
+    }
+    if (baseName === 'environment') {
+      return `Radius (${formatMeasurementDistance(Math.max(0, ranks - 1))})`;
+    }
     return `Rank Range (${formatMeasurementDistance(ranks)})`;
   }
   return 'Close Range';
@@ -93,17 +113,16 @@ export function resolveSpecialConfig(effect) {
     return `Speed Rank ${ranks} (${formatSpeedRank(ranks)})`;
   }
   if (baseKey === 'swimming') {
-    const swRank = Math.max(0, ranks - 2);
+    const swRank = ranks - 2;
     return `Water Speed Rank ${swRank} (${formatSpeedRank(swRank)})`;
   }
   if (baseKey === 'burrowing') {
-    const buRank = Math.max(0, ranks - 5);
+    const buRank = ranks - 5;
     return `Burrowing Speed Rank ${buRank} (${formatSpeedRank(buRank)})`;
   }
   if (baseKey === 'leaping') {
     const standDist = formatDistanceRank(ranks - 2);
-    const runDist = formatDistanceRank(ranks - 1);
-    return `Leap Distance: ${standDist} standing (${runDist} running) • Free action`;
+    return `Leap Distance: ${standDist} • Free action`;
   }
   if (baseKey === 'teleport') {
     const dist = formatDistanceRank(ranks);
@@ -131,7 +150,7 @@ export function resolveSpecialConfig(effect) {
     return `Form: ${formNames[ranks] || `Rank ${ranks}`}`;
   }
   if (baseKey === 'deflect') {
-    return `Deflect Bonus: d20 + ${ranks} (min 10 on die)`;
+    return `Deflect Bonus: d20 + ${ranks} (+10 on rolls 1-10, min 11)`;
   }
   if (baseKey === 'protection') {
     return `Toughness Bonus: +${ranks}`;
@@ -286,9 +305,9 @@ export function formatModifiers(effect, options = {}) {
     if (e.rank && e.rank > 1) name += ` ${e.rank}`;
     if (!options.compact) {
       const cost = e.cost ?? e.costPerRank;
-      const isFlat = e.isFlat || e.type === 'flat';
+      const isFlat = e.isFlat || e.type === 'flat' || e.type === 'flat_per_rank';
       if (cost !== undefined) {
-        name += ` (${cost > 0 ? '+' : ''}${cost}${isFlat ? ' flat' : '/rank'})`;
+        name += ` (${cost > 0 ? '+' : ''}${cost}${e.type === 'flat_per_rank' ? ' flat/rank' : isFlat ? ' flat' : '/rank'})`;
       }
     }
     return name;
@@ -304,9 +323,9 @@ export function formatModifiers(effect, options = {}) {
     if (f.rank && f.rank > 1) name += ` ${f.rank}`;
     if (!options.compact) {
       const cost = f.cost ?? f.costPerRank;
-      const isFlat = f.isFlat || e.type === 'flat';
+      const isFlat = f.isFlat || f.type === 'flat' || f.type === 'flat_per_rank';
       if (cost !== undefined) {
-        name += ` (${cost > 0 ? '+' : ''}${cost}${isFlat ? ' flat' : '/rank'})`;
+        name += ` (${cost > 0 ? '+' : ''}${cost}${f.type === 'flat_per_rank' ? ' flat/rank' : isFlat ? ' flat' : '/rank'})`;
       }
     }
     return name;
@@ -332,7 +351,7 @@ export function formatEffectMechanics(effect, options = {}) {
 
   const act = effect.action || (isPassive ? 'None' : 'Standard');
   const rng = formatRange(effect);
-  const dur = effect.duration || (isPassive ? 'Continuous' : 'Instant');
+  const dur = effect.duration || (isPassive ? 'Permanent' : 'Instant');
 
   // Only show Action if it is not default passive None or standard active
   if (!isPassive && act !== 'Standard') {
@@ -414,10 +433,10 @@ export function formatEffectInlineSummary(effect, options = {}) {
   } else if (baseKey === 'flight') {
     coreDesc = `Flight ${ranks} (${formatSpeedRank(ranks, { compact: true })})`;
   } else if (baseKey === 'swimming') {
-    const swRank = Math.max(0, ranks - 2);
+    const swRank = ranks - 2;
     coreDesc = `Swimming ${ranks} (${formatSpeedRank(swRank, { compact: true })})`;
   } else if (baseKey === 'burrowing') {
-    const buRank = Math.max(0, ranks - 5);
+    const buRank = ranks - 5;
     coreDesc = `Burrowing ${ranks} (${formatSpeedRank(buRank, { compact: true })})`;
   } else if (baseKey === 'damage' || baseKey === 'blast') {
     const dc = 15 + ranks;
@@ -476,11 +495,10 @@ export function formatEffectInlineSummary(effect, options = {}) {
       ? `${rng}Weaken ${trait} ${ranks} (DC ${dc} vs ${res})`
       : `Weaken ${trait} ${ranks}`;
   } else if (baseKey === 'nullify') {
-    const dc = 10 + ranks;
-    const res = eff.resistance || 'Will';
     const target = c.targetEffect || c.theme || 'Effects';
+    const rng = eff.range === 'Perception' ? 'Perception ' : (eff.range === 'Close' ? 'Close ' : '');
     coreDesc = includeMech
-      ? `${rng}Nullify ${target} ${ranks} (DC ${dc} vs ${res})`
+      ? `${rng}Nullify ${target} ${ranks} (Opposed vs Effect Rank or Will)`
       : `Nullify ${target} ${ranks}`;
   } else {
     const parts = [`${rawBase}${rankStr}`];
@@ -580,7 +598,7 @@ export function formatPowerStatblock(power, options = {}) {
     const isEasily = power.deviceConfig?.type === 'easily_removable';
     const discPerFive = isEasily ? 2 : 1;
     const badge = isEasily ? 'EASILY REMOVABLE DEVICE' : 'REMOVABLE DEVICE';
-    const toughness = power.deviceConfig?.toughness || 10;
+    const toughness = power.deviceConfig?.toughness || Math.max(1, Math.floor(cost / 5));
     const deviceDesc = power.deviceConfig?.descriptor || 'Technological Device';
 
     const subEntries = [];

@@ -13,7 +13,7 @@ export const TIME_RANK_TABLE = {
   '-1': '3 seconds',
   '0': '6 seconds (1 round)',
   '1': '12 seconds',
-  '2': '24 seconds',
+  '2': '30 seconds',
   '3': '1 minute',
   '4': '2 minutes',
   '5': '4 minutes',
@@ -70,12 +70,20 @@ export const SPEED_RANK_TABLE = {
   12: '8,000 MPH (Mach 10 • 16 miles/round)',
   13: '16,000 MPH (Mach 20 • 30 miles/round)',
   14: '32,000 MPH (Escape Velocity)',
-  15: '64,000 MPH (120 miles/sec)',
-  16: '125,000 MPH',
-  17: '250,000 MPH',
-  18: '500,000 MPH',
-  19: 'Near Light Speed',
-  20: 'Speed of Light (186,000 miles/sec)'
+  15: '64,000 MPH (120 miles/round)',
+  16: '125,000 MPH (250 miles/round)',
+  17: '250,000 MPH (500 miles/round)',
+  18: '500,000 MPH (1,000 miles/round)',
+  19: '1,000,000 MPH (2,000 miles/round)',
+  20: '2,000,000 MPH (4,000 miles/round)'
+};
+
+const NEGATIVE_SPEED_LABELS = {
+  '-1': '1 MPH (15 ft/round)',
+  '-2': '0.5 MPH (6 ft/round)',
+  '-3': '0.25 MPH (3 ft/round)',
+  '-4': '0.1 MPH (1 ft/round)',
+  '-5': '0.05 MPH (6 inches/round)'
 };
 
 /**
@@ -103,7 +111,11 @@ export function getSpeedMph(rank) {
   if (SPEED_RANK_TABLE[r]) {
     return SPEED_RANK_TABLE[r].replace(/\s*\(.*\)/, '').trim();
   }
-  if (r > 20) return `FTL (Rank ${r})`;
+  if (NEGATIVE_SPEED_LABELS[r]) {
+    return NEGATIVE_SPEED_LABELS[r].replace(/\s*\(.*\)/, '').trim();
+  }
+  if (r === 28) return 'Speed of Light (~186,000 miles/sec)';
+  if (r > 28) return `FTL (Rank ${r})`;
   const mph = Math.round(Math.pow(2, r) * 2);
   return `${mph.toLocaleString()} MPH`;
 }
@@ -120,10 +132,18 @@ export function formatSpeedRank(rank, options = {}) {
     }
     return raw;
   }
-  if (r > 20) return `Faster Than Light (Rank ${r})`;
+  if (NEGATIVE_SPEED_LABELS[r]) {
+    const raw = NEGATIVE_SPEED_LABELS[r];
+    if (options.compact || options.inline) {
+      return raw.replace(/\s*\((.*?)\)\s*/, (match, p1) => ` • ${p1}`);
+    }
+    return raw;
+  }
+  if (r === 28) return 'Speed of Light (~186,000 miles/sec • 1M miles/round)';
+  if (r > 28) return `Faster Than Light (Rank ${r})`;
+  const distStr = formatMeasurementDistance(r);
   const mph = Math.round(Math.pow(2, r) * 2);
-  const ftRound = Math.round((mph * 5280) / 600);
-  return `${mph.toLocaleString()} MPH • ${ftRound.toLocaleString()} ft/round`;
+  return `${mph.toLocaleString()} MPH • ${distStr}/round`;
 }
 
 // Concise d20herosrd rules distillations used as default reference.
@@ -131,26 +151,26 @@ export const EFFECT_RULE_SUMMARIES = {
   'affliction': 'Imposes debilitating conditions (Dazed, Stunned, Incapacitated, etc.) via Fortitude or Will check (DC 10 + rank).',
   'blast': 'Delivers a ranged damaging attack resisted by Toughness defense (DC 15 + rank).',
   'burrowing': 'Tunnels through solid earth, sand, or rock at speed rank equal to rank minus 5.',
-  'communication': 'Transmits speech, radio, or mental messages over distances up to rank range on Measurements Table.',
-  'comprehend': 'Enables understanding, speaking, or reading languages, animals, spirits, or objects.',
-  'concealment': 'Conceals the user from designated sensory types (visual, auditory, scent, etc.).',
+  'communication': 'Transmits speech, radio, or mental messages over Communication Range (100 ft at 1, 1 mi at 2, statewide at 3, worldwide at 4, unlimited at 5).',
+  'comprehend': 'Enables understanding, speaking, or reading languages, animals, plants, spirits, or objects.',
+  'concealment': 'Conceals the user from designated senses, imposing a -5 circumstance penalty to attacks relying on them.',
   'create': 'Manifests solid, three-dimensional objects composed of solid light, force, or matter.',
   'damage': 'Inflicts physical or energy harm with a close attack check, resisted by Toughness (DC 15 + rank).',
-  'deflect': 'Actively defends against ranged attacks targeting yourself or nearby allies (d20 + rank, min 10 on die).',
+  'deflect': 'Actively defends against close or ranged attacks targeting Dodge/Parry for yourself or allies (d20 + rank; +10 on rolls 1-10, min 11).',
   'elongation': 'Elongates limbs and reach up to rank distance, granting extended melee strikes.',
   'enhanced trait': 'Superhumanly increases abilities, skills, or defenses while active (subject to PL caps).',
-  'environment': 'Alters ambient environment (light/dark, cold/heat, precipitation, or movement impediment).',
+  'environment': 'Alters ambient environment (light, cold/heat, precipitation, or movement impediment) within distance rank (rank - 1).',
   'extra limbs': 'Grants additional arms, tentacles, or appendages (+bonus on grab and multi-task checks).',
-  'feature': 'Provides a minor, utilitarian, or cosmetic superhuman trait with negligible combat impact.',
+  'feature': 'Provides a minor utilitarian trait with an actual minor game effect (not merely flavor).',
   'flight': 'Enables airborne flight, hovering, and movement at speed rank on Measurements Table.',
-  'growth': 'Increases physical size and mass, boosting Strength, Stamina, and reach at penalty to stealth.',
+  'growth': 'Increases physical size, mass, Strength, Stamina, and Intimidation at penalty to Dodge/Parry and Stealth.',
   'healing': 'Restores damage conditions (1 condition per degree of success, highest first, stabilizes dying) via DC 10 check.',
-  'illusion': 'Projects holographic, phantom, or sensory impressions into an area (resisted by Insight).',
+  'illusion': 'Projects holographic, phantom, or sensory impressions into an area (resisted by Insight DC 10 + rank).',
   'immortality': 'Recovers from death after time rank 19 - rank (2 weeks at rank 1, 1 day at rank 5, 6 sec at rank 19; hero points reset to 0).',
-  'immunity': 'Grants complete immunity against specific hazards, environments, damage types, or Fortitude checks.',
+  'immunity': 'Grants complete immunity against specific hazards, environments, damage descriptors, or defense checks.',
   'insubstantial': 'Shifts physical state: Rank 1 Fluid, Rank 2 Gaseous, Rank 3 Energy, or Rank 4 Incorporeal (immune to physical harm).',
-  'leaping': 'Propels the user in prodigious jumps covering (rank - 2) distance standing (15 ft at rank 1, 30 ft at rank 2, up to 1,000 miles at rank 20) or (rank - 1) running as a free action without landing damage.',
-  'luck control': 'Manipulates probability, forcing re-rolls, negating enemy criticals, or awarding hero points.',
+  'leaping': 'Propels the user in prodigious leaps covering distance rank (rank - 2) without landing damage (15 ft at rank 1, 30 ft at rank 2, up to 1,000 miles at rank 20) as a free action.',
+  'luck control': 'Spends Victory/Hero Points to force re-rolls, spend/bestow your own points on others, or negate another character\'s Victory/Luck points.',
   'mind reading': 'Probes target thoughts, surface emotions, and subconscious memories vs Will resistance.',
   'morph': 'Alters cosmetic appearance and form (+20 Deception bonus to disguises).',
   'move object': 'Telekinetically moves, lifts, and hurls objects at distance with effective Strength equal to rank.',
@@ -158,7 +178,7 @@ export const EFFECT_RULE_SUMMARIES = {
   'nullify': 'Counters and shuts down active powers matching designated descriptors via opposed check.',
   'protection': 'Adds +1 bonus to Toughness defense per rank against physical and energy harm.',
   'quickness': 'Performs routine physical or mental tasks at superhuman speed in fractions of a second.',
-  'regeneration': 'Recovers automatically from bruises, injuries, and staggered conditions without requiring rest.',
+  'regeneration': 'Automatically removes -1 Toughness damage penalties and staggered/incapacitated conditions at rank per minute (10 rounds).',
   'remote sensing': 'Displaces sensory awareness to perceive distant locations without crossing intervening space.',
   'senses': 'Enhances sensory faculties (Darkvision, Infravision, Acute Scent, Radar, Tremorsense, etc.).',
   'shrinking': 'Decreases physical size, boosting Dodge, Parry, and Stealth bonuses at reduced Strength.',
@@ -213,21 +233,20 @@ export function getDynamicEffectRuleSummary(effect) {
   }
 
   if (baseKey === 'swimming') {
-    const swRank = Math.max(0, ranks - 2);
+    const swRank = ranks - 2;
     const spd = formatSpeedRank(swRank);
     return [`Enables aquatic swimming up to ${spd} as a move action (Water Speed Rank ${swRank}).`];
   }
 
   if (baseKey === 'burrowing') {
-    const buRank = Math.max(0, ranks - 5);
+    const buRank = ranks - 5;
     const spd = formatSpeedRank(buRank);
-    return [`Tunnels through soil and rock up to ${spd} as a move action (Burrowing Rank ${buRank}).`];
+    return [`Tunnels through soil and rock up to ${spd} as a move action (Burrowing Speed Rank ${buRank}).`];
   }
 
   if (baseKey === 'leaping') {
     const standDist = formatDistanceRank(ranks - 2);
-    const runDist = formatDistanceRank(ranks - 1);
-    return [`Propels yourself up to ${standDist} standing (${runDist} running) in a single bound as a free action without landing damage (Leaping Rank ${ranks}).`];
+    return [`Propels yourself up to ${standDist} in a single bound as a free action without landing damage (Leaping Rank ${ranks}).`];
   }
 
   if (baseKey === 'teleport') {
@@ -384,7 +403,8 @@ export function getDynamicEffectRuleSummary(effect) {
   }
 
   if (baseKey === 'regeneration') {
-    return [`Automatically recovers from damage conditions every ${ranks >= 10 ? 'round' : `${Math.max(1, 11 - ranks)} rounds`} without rest.`];
+    const interval = ranks >= 10 ? `every round (${Math.floor(ranks / 10)} condition(s)/round)` : `every ${Number((10 / ranks).toFixed(1))} rounds`;
+    return [`Removes ${ranks} Toughness damage penalty/condition(s) per minute (${interval}) without rest.`];
   }
 
   if (baseKey === 'immortality') {
@@ -408,7 +428,7 @@ export function getDynamicEffectRuleSummary(effect) {
   }
 
   if (baseKey === 'shrinking') {
-    return [`Decreases size, gaining +${Math.floor(ranks / 4) * 2} active defenses and +${ranks * 2} Stealth at -${Math.floor(ranks / 4)} Strength.`];
+    return [`Decreases size, gaining +${Math.floor(ranks / 2)} active defenses and +${ranks} Stealth at -${Math.floor(ranks / 4)} Strength.`];
   }
 
   if (baseKey === 'summon') {
@@ -416,8 +436,10 @@ export function getDynamicEffectRuleSummary(effect) {
   }
 
   if (baseKey === 'environment') {
-    const types = Array.isArray(c.selectedTypes) ? c.selectedTypes.join(', ') : 'ambient climate';
-    return [`Alters ambient environment (${types}) within radius rank ${ranks}.`];
+    const elems = Array.isArray(c.selectedElements) ? c.selectedElements : (Array.isArray(c.selectedTypes) ? c.selectedTypes : []);
+    const types = elems.length ? elems.join(', ') : 'ambient climate';
+    const radiusRank = Math.max(0, ranks - 1);
+    return [`Alters ambient environment (${types}) within ${formatDistanceRank(radiusRank)} radius (Distance Rank ${radiusRank}).`];
   }
 
   if (baseKey === 'create') {
@@ -425,7 +447,7 @@ export function getDynamicEffectRuleSummary(effect) {
   }
 
   if (baseKey === 'deflect') {
-    return [`Actively defends against ranged attacks targeting allies (or self): d20 + ${ranks} active defense check (minimum roll of 10 if d20 is 1-10).`];
+    return [`Actively defends against close or ranged attacks targeting allies (or self): d20 + ${ranks} active defense check (+10 on rolls 1-10, minimum 11).`];
   }
 
   if (baseKey === 'illusion') {

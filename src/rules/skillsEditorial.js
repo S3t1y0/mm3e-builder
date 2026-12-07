@@ -28,23 +28,23 @@ export const SKILL_EDITORIAL = {
     overview: 'Acrobatics covers flips, balancing, contortionism, gymnastics, and aerial maneuvers. Use it to cross narrow footing, stand up quickly from prone, and soften damage when falling.',
     routine: 'Routine checks apply to casual gymnastics or balancing without distractions. Combat, surprise, or hazards prevent routine checks.',
     dcTable: [
-      { dc: '10', label: 'Routine', example: 'Walk across a balance beam or wide roof ledge' },
-      { dc: '15', label: 'Moderate', example: 'Walk across a narrow pipe, slippery wire, or icy surface' },
-      { dc: '20', label: 'Hard', example: 'Swing across a wide gap on a cable, or roll out of a 20-foot fall' },
-      { dc: '25', label: 'Very Hard', example: 'Tumble through a moving security grid or shifting machinery' },
-      { dc: '30+', label: 'Heroic', example: 'Balance on a vibrating wire or narrow cable during heavy crosswinds' }
+      { dc: '5', label: 'Easy', example: 'Walk across a wide ledge (1 to 3 ft wide)' },
+      { dc: '10', label: 'Moderate', example: 'Walk across a narrow ledge (less than 1 ft wide)' },
+      { dc: '15', label: 'Hard', example: 'Cross a balance beam or rail' },
+      { dc: '20', label: 'Very Hard', example: 'Walk along a tightrope or wire; stand from prone as a Free action' },
+      { dc: '25+', label: 'Heroic', example: 'Cross an extremely slick or unstable surface during hazards' }
     ],
     balanceTable: [
-      { surface: 'Mud, snow, or rubble (soft / uneven)', dc: 'DC 10', effect: 'Move at half speed' },
-      { surface: 'Narrow ledge (3 to 6 inches wide)', dc: 'DC 15', effect: 'Vulnerable (active defense halved)' },
-      { surface: 'Narrow pipe or wire (1 to 2 inches wide)', dc: 'DC 20', effect: 'Vulnerable; take -5 check mod to keep defense' },
-      { surface: 'Hairline wire, wet beam, or needlepoint', dc: 'DC 25+', effect: 'Failure by 5+ causes an immediate fall' }
+      { surface: 'Wide ledge (1 to 3 ft wide)', dc: 'DC 5', effect: 'Move at speed rank -1' },
+      { surface: 'Narrow ledge (under 1 ft wide)', dc: 'DC 10', effect: 'Vulnerable while balancing (or -5 check mod)' },
+      { surface: 'Narrow beam or rail', dc: 'DC 15', effect: 'Vulnerable; -5 check mod to keep active defense' },
+      { surface: 'Tightrope, wire, or slick beam', dc: 'DC 20+', effect: 'Failure by 2+ degrees (6+ below DC) causes a fall' }
     ],
     tasks: [
-      { name: 'Balancing Hazard', desc: 'Cross narrow surfaces as a Move action. While balancing you are Vulnerable unless taking a -5 check penalty. Taking damage while balancing forces an immediate reaction check.' },
-      { name: 'Stand from Prone', desc: 'Stand up as a Free action with a successful DC 20 check. If you possess the Instant Up advantage, this requires no roll.' },
-      { name: 'Fall Damage Reduction', desc: 'Make a DC 5 check when falling. Each degree of success reduces falling distance and damage by 1 rank.' },
-      { name: 'Acrobatic Feint', desc: 'Disengage from close combat without penalty, or feint in combat using Acrobatics if you have the Agile Feint advantage.' }
+      { name: 'Balancing Hazard', desc: 'Cross narrow surfaces as a Move action at ground speed rank -1. While balancing you are Vulnerable unless taking a -5 check penalty. Taking damage while balancing forces an immediate Acrobatics check.' },
+      { name: 'Stand from Prone', desc: 'Stand up as a Free action with a successful DC 20 check (normal Move action otherwise). If you possess the Instant Up advantage, this requires no roll.' },
+      { name: 'Fall Damage Reduction', desc: 'Make a DC 5 check when falling. Each degree of success reduces falling damage by 1 rank.' },
+      { name: 'Acrobatic Feint & Escape', desc: 'Use Acrobatics to escape a grab (vs grabber routine check) or feint in combat using Acrobatics if you have the Agile Feint advantage.' }
     ]
   },
 
@@ -56,31 +56,31 @@ export const SKILL_EDITORIAL = {
     overview: 'Athletics covers basic physical exertion: running, swimming, climbing, and jumping. It governs movement over physical obstacles and stamina during sustained activity.',
     routine: 'Routine checks apply when climbing ladders, swimming in calm water, or running on clear ground.',
     dcTable: [
-      { dc: '10', label: 'Routine', example: 'Climb a wall with handholds or tread calm water' },
-      { dc: '15', label: 'Moderate', example: 'Climb a rough brick wall or swim against a steady current' },
-      { dc: '20', label: 'Hard', example: 'Climb an angled overhang or jump across an alleyway' },
-      { dc: '25', label: 'Very Hard', example: 'Climb wet stone or swim against choppy open surf' },
-      { dc: '30+', label: 'Heroic', example: 'Scale a sheer glass surface or vertical concrete wall without equipment' }
+      { dc: '0', label: 'Trivial', example: 'Climb a ladder or steep incline' },
+      { dc: '10', label: 'Routine', example: 'Climb a rope or swim in calm water' },
+      { dc: '15', label: 'Moderate', example: 'Climb an uneven surface like a rock-face' },
+      { dc: '20', label: 'Hard', example: 'Climb a rough brick wall' },
+      { dc: '25+', label: 'Very Hard', example: 'Scale wet rock or swim against heavy rapids (sheer flat glass cannot be climbed without Wall-crawling)' }
     ],
     jumpTable: [
-      { type: 'Running Long-Jump', formula: 'Check Result in feet', example: 'Result 20 = 20 ft horizontal' },
-      { type: 'Standing Long-Jump', formula: 'Check Result / 2 in feet', example: 'Result 20 = 10 ft horizontal' },
-      { type: 'Running Vertical Jump', formula: 'Check Result / 5 in feet', example: 'Result 20 = 4 ft vertical' },
-      { type: 'Standing Vertical Jump', formula: 'Check Result / 10 in feet', example: 'Result 20 = 2 ft vertical' },
-      { type: 'Routine Jumping Distance', formula: 'Strength Mod + 10 in feet', example: 'Guaranteed distance without rolling' }
+      { type: 'Running Long-Jump', formula: 'Athletics Result in feet', example: 'Result 20 = 20 ft horizontal (must move >= 10 ft)' },
+      { type: 'Standing Long-Jump', formula: 'Athletics Result / 2 in feet', example: 'Result 20 = 10 ft horizontal' },
+      { type: 'Running Vertical Jump', formula: 'Athletics Result / 5 in feet', example: 'Result 20 = 4 ft vertical' },
+      { type: 'Standing Vertical Jump', formula: 'Athletics Result / 10 in feet', example: 'Result 20 = 2 ft vertical' },
+      { type: 'Routine Jumping Distance', formula: 'Athletics Bonus + 10 in feet', example: 'Base distance under routine circumstances (half standing)' }
     ],
     climbTable: [
-      { surface: 'Rope with wall or knotted rope', dc: 'DC 0 - 5', speed: 'Normal climbing pace' },
-      { surface: 'Surface with ample ledges / ladder', dc: 'DC 10', speed: 'Half ground speed' },
-      { surface: 'Uneven brick or masonry wall', dc: 'DC 15', speed: 'Half ground speed' },
-      { surface: 'Smooth stone, wet rock, or overhang', dc: 'DC 20 - 25', speed: 'Quarter speed / high risk' },
-      { surface: 'Catch falling character', dc: 'Climb DC + 10', speed: 'Reaction check within reach' }
+      { surface: 'Ladder', dc: 'DC 0', speed: 'Ground speed rank - 2 (quarter speed)' },
+      { surface: 'Knotted rope / Rope', dc: 'DC 5 - 10', speed: 'Ground speed rank - 2 (quarter speed)' },
+      { surface: 'Uneven surface / rock-face', dc: 'DC 15', speed: 'Ground speed rank - 2 (quarter speed)' },
+      { surface: 'Rough surface / brick wall', dc: 'DC 20', speed: 'Ground speed rank - 2 (quarter speed)' },
+      { surface: 'Catch falling character', dc: 'Climb DC + 10', speed: 'Reaction Athletics check within reach' }
     ],
     tasks: [
-      { name: 'Climbing', desc: 'Ascend or descend vertical surfaces at half normal ground speed. A reaction check at DC + 10 can catch a falling ally within reach.' },
-      { name: 'Jumping and Leaping', desc: 'Horizontal and vertical jumps are determined by your check result. Super-powered Leaping ranks supersede check calculations.' },
-      { name: 'Running Sprint', desc: 'A DC 15 check increases your ground speed rank by +1 for 1 round.' },
-      { name: 'Swimming and Holding Breath', desc: 'Swim through water at half ground speed. Hold breath for Stamina rank in rounds before requiring DC 10 checks each round.' }
+      { name: 'Climbing', desc: 'Climb as a Move action at ground speed rank - 2 (quarter speed). Perfectly smooth vertical surfaces cannot be climbed without Movement (Wall-crawling).' },
+      { name: 'Jumping and Leaping', desc: 'Running jumps cover check result in feet (standing jumps cover half). Super-powered Leaping ranks replace mundane checks.' },
+      { name: 'Running Sprint', desc: 'A DC 15 Athletics check increases your ground speed rank by +1 for 1 round.' },
+      { name: 'Swimming and Holding Breath', desc: 'Swim at ground speed rank - 2 (quarter speed) on DC 10. Hold breath for 10 + (2 × Stamina) rounds before making Fortitude DC 10 (+1/previous check) each round.' }
     ]
   },
 
@@ -131,7 +131,7 @@ export const SKILL_EDITORIAL = {
     tasks: [
       { name: 'Bluffing and Misdirection', desc: 'Make a false statement seem believable. Opposed by target Insight check, modified by plausibility.' },
       { name: 'Combat Feint', desc: 'Standard action in combat. Opposed by target Insight or Deception. Success leaves target Vulnerable against your next attack.' },
-      { name: 'Tricking Opponents', desc: 'Opposed check to make an opponent hit an obstacle, hazard, or ally. Failure by 5+ leaves you Vulnerable.' },
+      { name: 'Tricking Opponents', desc: 'Opposed Deception check vs Insight/Deception to fool an opponent into hitting an obstacle or hazard (Redirect advantage allows redirecting missed attacks into an opponent\'s ally). Failure by 2+ degrees (6+ below DC) leaves you Vulnerable.' },
       { name: 'Disguise', desc: 'Takes 10 minutes to 1 hour. Opposed by observer Perception checks with familiarity bonuses.' },
       { name: 'Innuendo', desc: 'Transmit a hidden message to allies: DC 10 (basic), DC 15 (complex), DC 20 (covert). Bystanders miss the real meaning.' }
     ]
@@ -154,7 +154,7 @@ export const SKILL_EDITORIAL = {
     tasks: [
       { name: 'Recall Knowledge', desc: 'Remember facts, scientific formulas, history, or legal statutes.' },
       { name: 'Crafting and Analysis', desc: 'Produce professional work or analyze technical evidence related to your specialization.' },
-      { name: 'Rituals and Inventions', desc: 'Expertise: Magic synergizes with Ritualist; Expertise: Engineering synergizes with Inventor.' }
+      { name: 'Rituals and Artifice', desc: 'Expertise: Magic works with the Ritualist and Artificer advantages to design rituals and temporary magical items.' }
     ]
   },
 
@@ -168,14 +168,14 @@ export const SKILL_EDITORIAL = {
     dcTable: [
       { dc: 'Opp', label: 'Deception Check', example: 'Opposed by speaker Deception check' },
       { dc: '15', label: 'Sense Motive', example: 'Gauge whether someone is acting under external duress or nervous strain' },
-      { dc: '20', label: 'Detect Influence', example: 'Notice subtle signs of mental control, compulsion, or psychic tampering' },
+      { dc: '10+', label: 'Detect Influence', example: 'DC 10 + effect rank to notice signs of mental control, compulsion, or psychic tampering' },
       { dc: '25', label: 'Anticipate Intent', example: 'Notice an ambush or betrayal immediately before it happens' }
     ],
     mentalTable: [
       { detection: 'Sense Motive / Emotion', dc: 'DC 15', note: 'Detect nervous tension or concealed duress' },
       { detection: 'Detect Illusion', dc: 'DC 10 + Rank', note: 'Secret check vs Illusion power rank to spot sensory flaws' },
       { detection: 'Detect Mental Tampering', dc: 'DC 10 + Rank', note: 'Notice hypnotic compulsion, mind control, or psychic puppetry' },
-      { detection: 'Gauge Combat Capabilities', dc: 'Opposed / DC 15', note: 'Synergizes with Assessment advantage to reveal attack & defense' }
+      { detection: 'Gauge Combat Capabilities', dc: 'Opposed Insight vs Deception', note: 'Assessment advantage reveals attack & defense tradeoffs' }
     ],
     tasks: [
       { name: 'Detect Lies', desc: 'Opposed check against Deception to recognize falsehoods, evasions, or exaggerations.' },
@@ -193,27 +193,26 @@ export const SKILL_EDITORIAL = {
     overview: 'Intimidation covers frightening foes in combat, interrogating captives, and forcing cooperation through threats.',
     routine: 'Routine intimidation can cow average bystanders, but does not work against determined heroes or villains.',
     dcTable: [
-      { dc: 'Opp', label: 'Opposed Check', example: 'Opposed by target Will defense or Intimidation check' },
+      { dc: 'Opp', label: 'Opposed Check', example: 'Opposed by the better of target Insight or Will defense' },
       { dc: '15', label: 'Coerce Minion', example: 'Force an unarmed henchman to surrender or reveal guard patrol schedules' },
       { dc: '20', label: 'Threaten Group', example: 'Cow a hostile crowd into backing down' },
       { dc: '25', label: 'Interrogation', example: 'Extract critical information from a captured operative' }
     ],
     demoralizeTable: [
-      { degree: 'Success (1st Degree)', effect: 'Impaired (-2 on all checks)', duration: '1 Round (end of your next turn)' },
-      { degree: '2nd - 3rd Degree', effect: 'Impaired (-2) + Target is shaken', duration: '1 Round' },
-      { degree: 'Exceptional (4th Degree / 15+ diff)', effect: 'Disabled (-5 on all checks)', duration: '1 Round' },
-      { degree: 'Minions Check', effect: 'Squad routed', duration: 'Minions failing by 2+ degrees flee or cower' }
+      { degree: 'Success (1 to 3 Degrees)', effect: 'Impaired (-2 circumstance penalty on checks)', duration: 'Until end of your next round' },
+      { degree: '4+ Degrees (15+ over opp)', effect: 'Disabled (-5 circumstance penalty on checks)', duration: 'Until end of your next round' },
+      { degree: 'Minions Check', effect: 'Single Group Resistance Check', duration: 'Compare check vs one GM resistance roll for the whole group' }
     ],
     tasks: [
-      { name: 'Combat Demoralize', desc: 'Standard action. Opposed by target Will defense or Intimidation check. Inflicts Impaired (-2) or Disabled (-5 on 4th degree).' },
-      { name: 'Intimidating Minions', desc: 'Single check vs an entire squad of minions. Minions failing by 2+ degrees flee, surrender, or panic.' },
-      { name: 'Coercion and Interrogation', desc: 'Force a non-player character to cooperate temporarily. Later their attitude drops to Hostile.' }
+      { name: 'Combat Demoralize', desc: 'Standard action. Opposed by the better of target Insight or Will defense. Inflicts Impaired (-2) or Disabled (-5 on 4+ degrees) until end of your next round.' },
+      { name: 'Intimidating Minions', desc: 'Compare your Intimidation check against a single resistance check for the whole minion group; the result applies to every member.' },
+      { name: 'Coercion and Interrogation', desc: 'Opposed by Insight or Will defense to force temporary cooperation; attitude drops afterward.' }
     ]
   },
 
   'Investigation': {
     action: 'Extended (Area)',
-    traits: ['Trained Only', 'Requires Tools'],
+    traits: ['Trained Only'],
     trainedOnly: true,
     synergyAdvantages: ['Contacts', 'Skill Mastery', 'Well-informed'],
     overview: 'Investigation covers searching crime scenes, analyzing physical evidence, and conducting research in public or private records.',
@@ -225,12 +224,11 @@ export const SKILL_EDITORIAL = {
       { dc: '25', label: 'Cold Case', example: 'Reconstruct a multi-stage crime scene from weeks prior with sparse evidence' }
     ],
     searchTable: [
-      { area: 'Closet / Booth (30 sq ft)', time: '1 Round (6 sec)', dc: 'DC 10' },
-      { area: 'Room / Office (60 - 150 sq ft)', time: '1 Minute (Time Rank 2)', dc: 'DC 15' },
-      { area: 'Large House / Penthouse (1,000 sq ft)', time: '4 Minutes (Time Rank 4)', dc: 'DC 15 - 20' },
-      { area: 'Warehouse (10,000 sq ft)', time: '15 Minutes (Time Rank 6)', dc: 'DC 20' },
-      { area: 'City Block / Docks', time: '1 Hour (Time Rank 9)', dc: 'DC 20 - 25' },
-      { area: '1 Square Mile Region', time: '2 Hours (Time Rank 11)', dc: 'DC 25+' }
+      { area: 'Closet / Booth (~30 ft dimension)', time: '30 Seconds (Time Rank 2)', dc: 'DC 10' },
+      { area: 'Room / Office (60 sq ft)', time: '1 Minute (Time Rank 3)', dc: 'DC 15' },
+      { area: 'Large House / Floor (1,000 sq ft)', time: '30 Minutes (Time Rank 8)', dc: 'DC 15 - 20' },
+      { area: 'Warehouse / Block (2,000 sq ft+)', time: '1 Hour (Time Rank 9)', dc: 'DC 20' },
+      { area: '1 Square Mile Region', time: '2 Hours (Time Rank 10)', dc: 'DC 25+' }
     ],
     evidenceTable: [
       { condition: 'Fresh crime scene (same day)', mod: '+0 DC', note: 'Undisturbed ballistics and physical residue' },
@@ -240,8 +238,8 @@ export const SKILL_EDITORIAL = {
       { condition: 'Deliberately cleaned scene', mod: '+5 DC', note: 'Chemical wash, wiped surfaces, or incinerated files' }
     ],
     tasks: [
-      { name: 'Search Scene', desc: 'Examine an area for physical clues. Search time is determined by Area Distance Rank + 2.' },
-      { name: 'Analyze Evidence', desc: 'Forensic analysis requires forensic tools or crime lab access. Working without tools incurs a -5 penalty.' },
+      { name: 'Search Scene', desc: 'Examine an area for physical clues. Time equals (Distance Rank + 2) on the Measurements Table.' },
+      { name: 'Analyze Evidence', desc: 'Evaluate forensic clues, surveillance, and documentation (no mandatory tool penalty unless specialized lab work requires Technology/crime lab access).' },
       { name: 'Gather Information', desc: 'Spend hours questioning street contacts and combing records to extract intelligence.' }
     ]
   },
@@ -265,7 +263,7 @@ export const SKILL_EDITORIAL = {
       { factor: 'Through Interior Wooden Door', mod: '+5 DC', note: 'Hollow core or residential wood door' },
       { factor: 'Through Solid Brick / Stone Wall', mod: '+15 DC', note: 'Masonry barrier or structural concrete' },
       { factor: 'Through Heavy Steel Vault Door', mod: '+25 DC', note: 'Hermetically sealed bank vault or blast door' },
-      { factor: 'Character is Asleep', mod: '-10 Check Mod', note: 'Loud sudden sound (DC 0) wakes sleeper on DC 10' }
+      { factor: 'Character is Asleep', mod: '+10 DC', note: 'Waking requires 3+ degrees of success on a hearing check (effective DC 20 on DC 0 sound)' }
     ],
     tasks: [
       { name: 'Active Spotting', desc: 'Look or listen closely for hidden opponents, concealed objects, or traps.' },
@@ -275,7 +273,7 @@ export const SKILL_EDITORIAL = {
   },
 
   'Persuasion': {
-    action: '1 Minute+ / Move Rushed',
+    action: 'Standard+ Action',
     traits: ['Interaction'],
     trainedOnly: false,
     synergyAdvantages: ['Attractive', 'Connected', 'Fascinate', 'Inspire', 'Leadership', 'Well-informed'],
@@ -295,8 +293,8 @@ export const SKILL_EDITORIAL = {
       { attitude: 'Helpful', reaction: 'Devoted, willing to take substantial risks to help you', shiftDC: 'Maximum Support' }
     ],
     tasks: [
-      { name: '5-Step Attitude Shift', desc: 'Hostile -> Unfavorable -> Indifferent -> Favorable -> Helpful. Check DC 15 improves attitude 1 step (+2 degrees per extra step). Failing by 5+ worsens attitude.' },
-      { name: 'Rushed Persuasion', desc: 'Normally takes 1 minute minimum. Can be rushed as a Move Action with a -10 circumstance penalty.' },
+      { name: '5-Step Attitude Shift', desc: 'Hostile -> Unfavorable -> Indifferent -> Favorable -> Helpful. Check DC 15 improves attitude 1 step (+1 per 2 degrees over). Failing by 2+ degrees (6+ below DC) worsens attitude.' },
+      { name: 'Action Timing', desc: 'Persuading someone is at least a Standard action and usually takes longer depending on the request and GM discretion.' },
       { name: 'De-escalation and Trust', desc: 'Calm panicked civilians, negotiate hostage releases, and broker agreements.' }
     ]
   },
@@ -315,22 +313,22 @@ export const SKILL_EDITORIAL = {
     tasks: [
       { name: 'Ranged Attack Check', desc: 'Roll d20 + Total Ranged Combat bonus against the target active Dodge defense.' },
       { name: 'Range Penalties', desc: 'Short range: no penalty; Medium range: -2 check penalty; Long range: -5 check penalty.' },
-      { name: 'Cover and Concealment', desc: 'Partial cover gives -2 to hit; total cover blocks direct line of attack (mitigate with Precise Attack).' }
+      { name: 'Cover and Concealment', desc: 'Partial cover gives -2 to hit and Total cover gives -5 (being completely behind cover blocks line of attack, which Precise Attack cannot bypass).' }
     ]
   },
 
   'Sleight of Hand': {
     action: 'Standard Action',
-    traits: ['Trained Only', 'Manipulation', 'Requires Tools'],
+    traits: ['Trained Only', 'Manipulation'],
     trainedOnly: true,
     synergyAdvantages: ['Improvised Tools', 'Quick Draw', 'Skill Mastery'],
     overview: 'Sleight of Hand covers pickpocketing, concealing small objects, escaping bonds, and stage magic.',
     routine: 'Routine checks apply when performing stage magic tricks for willing audiences or palming loose items.',
     dcTable: [
       { dc: 'Opp', label: 'Perception Check', example: 'Opposed by bystander Perception to notice the theft or palmed item' },
-      { dc: '15', label: 'Palm Item', example: 'Conceal a coin, keycard, or thumb drive in your hand smoothly' },
-      { dc: '20', label: 'Pick Pocket', example: 'Lift a wallet, badge, or firearm from a walking target holster' },
-      { dc: '25', label: 'Escape Bonds', example: 'Slip out of high-grade steel handcuffs or industrial ropes' }
+      { dc: '10', label: 'Palm / Legerdemain', example: 'Make a coin or card vanish cleanly' },
+      { dc: '20', label: 'Pick Pocket / Handcuffs', example: 'Lift a wallet or slip out of steel handcuffs' },
+      { dc: '25', label: 'Straightjacket', example: 'Escape from a heavy straightjacket or masterwork restraints' }
     ],
     escapeTable: [
       { restraint: 'Standard Ropes / Twine', dc: 'DC 15', time: '1 Minute' },
@@ -360,9 +358,8 @@ export const SKILL_EDITORIAL = {
       { dc: '25', label: 'Cover Infiltration', example: 'Cross an open, lit area monitored by active guards' }
     ],
     tasks: [
-      { name: 'Hide in Shadows', desc: 'Remain undetected while stationary behind cover or in darkness. Opposed by Perception.' },
-      { name: 'Move Silently', desc: 'Move at up to half speed with no penalty. Moving full speed imposes a -5 check penalty.' },
-      { name: 'Sniper Concealment', desc: 'Maintain concealment after making a ranged attack with a -20 check modifier.' }
+      { name: 'Hide in Shadows', desc: 'Remain undetected behind cover or concealment. Opposed by Perception (if observed, create a diversion first unless you have Hide in Plain Sight).' },
+      { name: 'Move Silently', desc: 'Move at up to half speed (speed rank - 1) with no penalty. Moving full speed imposes a -5 check penalty.' }
     ]
   },
 
@@ -381,7 +378,7 @@ export const SKILL_EDITORIAL = {
       { dc: '30+', label: 'Heroic Tech', example: 'Override an alien mainframe or catastrophic reactor overload' }
     ],
     securityTable: [
-      { level: 'Civilian Lock / Simple Password', dc: 'DC 15', example: 'Home deadbolt, basic router password' },
+      { level: 'Simple Lock / Home Alarm', dc: 'DC 10', example: 'Basic deadbolt, home burglar alarm, simple password' },
       { level: 'Corporate / Commercial Security', dc: 'DC 20', example: 'Office magnetic swipe card, retail alarm' },
       { level: 'High Security / Bank Mainframe', dc: 'DC 25', example: 'Bank vault, encrypted financial database' },
       { level: 'Military / Top Secret Network', dc: 'DC 30', example: 'Defense department grid, orbital missile silo' },
@@ -389,8 +386,8 @@ export const SKILL_EDITORIAL = {
     ],
     tasks: [
       { name: 'Hacking and Systems', desc: 'Infiltrate computer systems, bypass digital authentication, and extract classified data.' },
-      { name: 'Jury-Rigging', desc: 'Temporary combat repair at +5 DC above normal. Repaired device functions for check result in minutes.' },
-      { name: 'Demolitions', desc: 'Disarm explosives: DC 15 (basic), DC 20 (complex), DC 25 (booby-trapped). Failure by 5+ detonates.' },
+      { name: 'Jury-Rigging', desc: 'Temporary combat repair as a Standard action at -5 DC (-10 from build DC). Fixes one problem and lasts until the end of the scene.' },
+      { name: 'Demolitions', desc: 'Disarming an explosive is normally DC 10 (or higher DC chosen by whoever set the detonator). Failing by 2+ degrees (6+ below DC) detonates the explosive.' },
       { name: 'Invention and Devices', desc: 'Design and construct temporary devices using the Inventor advantage.' }
     ]
   },
@@ -403,21 +400,21 @@ export const SKILL_EDITORIAL = {
     overview: 'Treatment covers first aid, stabilizing dying patients, field trauma care, and treating poisons or diseases.',
     routine: 'Routine checks apply to treating minor scrapes, cleaning burns, or administering known antidotes in a clinic.',
     dcTable: [
-      { dc: '15', label: 'First Aid', example: 'Stabilize a dying character; perform basic emergency trauma dressing' },
-      { dc: '20', label: 'Treat Disease / Poison', example: 'Grant the patient a +2 circumstance bonus to resist toxin or pathogen effects' },
-      { dc: '25', label: 'Revive Incapacitated', example: 'Bring an incapacitated ally back to conscious Dazed status in 1 minute' },
-      { dc: '30+', label: 'Emergency Surgery', example: 'Perform field trauma surgery during an emergency or treat engineered bioweapons' }
+      { dc: '15', label: 'First Aid & Provide Care', example: 'Stabilize a dying character or tend an injured patient for 1+ day (-1 recovery time rank)' },
+      { dc: '15', label: 'Treat Disease / Poison', example: 'Grant patient +2 circumstance bonus (+5 on 3+ degrees) to resist toxins or disease' },
+      { dc: '15', label: 'Revive', example: 'Standard action to remove dazed or stunned; wakes damage-incapacitated subject as Staggered' },
+      { dc: '20+', label: 'Complex Surgery / Exotic Ailment', example: 'Perform emergency field surgery or treat unusual alien/engineered pathogens' }
     ],
     treatmentTable: [
-      { procedure: 'First Aid (Stabilize Dying)', dc: 'DC 15', action: 'Standard Action', effect: 'Prevents character from dying; stabilizes health' },
-      { procedure: 'Revive Incapacitated', dc: 'DC 15 + Dmg', action: '1 Minute', effect: 'Awakens unconscious subject to Dazed condition' },
-      { procedure: 'Medical Care (Convalescence)', dc: 'DC 15', action: 'Ongoing (Hours)', effect: 'Grants +2 circumstance bonus on natural recovery checks' },
-      { procedure: 'Treat Poison or Disease', dc: 'Toxin DC', action: 'Standard Action', effect: 'Allows patient to use your Treatment roll for resistance' }
+      { procedure: 'First Aid (Stabilize Dying)', dc: 'DC 15', action: 'Standard Action', effect: 'Prevents dying character from getting worse; stabilizes to Incapacitated' },
+      { procedure: 'Revive', dc: 'DC 15', action: 'Standard Action', effect: 'Removes Dazed or Stunned; awakening an incapacitated ally leaves them Staggered' },
+      { procedure: 'Provide Long-Term Care', dc: 'DC 15', action: '1 Day+', effect: 'Reduces patient recovery time by 1 time rank' },
+      { procedure: 'Treat Poison or Disease', dc: 'DC 15', action: 'Standard Action', effect: 'Grants +2 circumstance bonus (+5 for 3+ degrees) on patient resistance check' }
     ],
     tasks: [
-      { name: 'Stabilize Dying (First Aid)', desc: 'Standard action to stabilize a dying character (DC 15 check). Failure leaves them dying.' },
-      { name: 'Revive Incapacitated', desc: 'Spend 1 minute tending an unconscious character to restore them to conscious Dazed condition.' },
-      { name: 'Treat Venom, Poison & Disease', desc: 'Check equal to toxin DC grants the patient your check result or +2 circumstance bonus.' }
+      { name: 'Stabilize Dying (First Aid)', desc: 'Standard action (DC 15) to stabilize a dying character. Failure leaves them dying.' },
+      { name: 'Revive', desc: 'Standard action (DC 15) removes dazed or stunned; awakening someone incapacitated by damage leaves them Staggered.' },
+      { name: 'Treat Disease & Poison', desc: 'Roll DC 15 alongside the patient resistance check: 1-2 degrees grants +2 bonus, 3+ degrees grants +5 bonus.' }
     ]
   },
 
@@ -440,12 +437,12 @@ export const SKILL_EDITORIAL = {
       { maneuver: 'High-Speed Chase Weaving', dc: 'DC 15', effect: 'Avoid obstacles and pedestrian congestion at speed' },
       { maneuver: 'Tactical Bootlegger / Power Slide', dc: 'DC 20', effect: '180-degree spin into tight alleyway without spinning out' },
       { maneuver: 'Extreme Stunt / Slalom Run', dc: 'DC 25', effect: 'Drive on two wheels through a narrow gate' },
-      { maneuver: 'Crash Mitigation', dc: 'DC 15', effect: 'Reduces collision damage to passengers by 5 DC (+5 per degree)' }
+      { maneuver: 'Control Check (Avoid Crash)', dc: 'DC 15', effect: 'Prevents crash on hazardous turn/hit; on a crash occupants make Dodge DC (Damage + 10) for half damage' }
     ],
     tasks: [
       { name: 'Combat Piloting', desc: 'Control your vehicle in combat while avoiding obstacles and incoming projectile attacks.' },
-      { name: 'Crash Mitigation', desc: 'Emergency Vehicles check reduces collision damage to passengers by 5 DC (10 DC on 2+ degrees).' },
-      { name: 'Tactical Maneuver', desc: 'Perform specialized tactical stunts (PIT maneuver, bootlegger turn, tight evasive roll).' }
+      { name: 'Control Checks & Crashes', desc: 'A DC 15 Vehicles check prevents losing control; if a vehicle crashes, occupants make Dodge checks (DC Damage rank + 10) for half damage.' },
+      { name: 'Tactical Maneuver', desc: 'Perform specialized tactical stunts (bootlegger turn, tight evasive roll, slalom).' }
     ]
   }
 };

@@ -132,56 +132,56 @@ const abilitiesList = [
     name: 'Strength',
     desc: 'Physical prowess, lifting capacity, and close combat damage.',
     affects: 'Damage DC, Athletics',
-    absentDesc: 'Zero lifting capacity (0 kg). Melee attacks cannot deal Strength damage. Athletics checks automatically fail.'
+    absentDesc: 'Incapable of exerting physical force (no physical form or immobile). Automatically fails Strength and Athletics checks.'
   },
   {
     key: 'STA',
     name: 'Stamina',
     desc: 'Physical health, recovery, and resistance to disease, poison, and injury.',
     affects: 'Base Toughness, Fortitude',
-    absentDesc: 'Construct trait. Base Toughness 0, Fortitude defense absent (requires Immunity 30), no natural healing.'
+    absentDesc: 'Non-living or incorporeal. Suffers/recovers damage like an inanimate object, immune to fatigue/exhaustion, cannot use Extra Effort, and has no Fortitude defense (constructs buy Immunity 30 separately).'
   },
   {
     key: 'AGL',
     name: 'Agility',
     desc: 'Agility, balance, quick motor reflexes, and overall body coordination.',
     affects: 'Base Dodge, Initiative, Acrobatics, Stealth',
-    absentDesc: 'No physical evasion or reflexes. Base Dodge 0, Initiative 0, and automatic failure on Acrobatics and Stealth checks.'
+    absentDesc: 'Unable to move its body under own power and has no Dodge defense. Automatically fails Agility, Acrobatics, and Stealth checks.'
   },
   {
     key: 'DEX',
     name: 'Dexterity',
     desc: 'Hand-eye coordination, aim, tool manipulation, and ranged combat.',
     affects: 'Ranged attack bonus, Sleight of Hand, Vehicles',
-    absentDesc: 'No manual dexterity. Base Ranged Attack 0, and cannot operate vehicles, tools, or make Sleight of Hand checks.'
+    absentDesc: 'Cannot manipulate objects and cannot make physical attacks. Automatically fails Dexterity, Sleight of Hand, and Vehicles checks.'
   },
   {
     key: 'FGT',
     name: 'Fighting',
     desc: 'Close combat competence and active hand-to-hand defense maneuvers.',
     affects: 'Close attack bonus, Base Parry',
-    absentDesc: 'No close combat competence. Base Parry 0, Base Close Attack 0, and unable to actively parry melee attacks.'
+    absentDesc: 'Incapable of making any close attacks (may still make ranged attacks if Dexterity is present).'
   },
   {
     key: 'INT',
     name: 'Intellect',
     desc: 'Reasoning, logic, memory, technical aptitude, and general education.',
     affects: 'Expertise, Technology, Investigation, Treatment',
-    absentDesc: 'Mindless automaton. Acts solely on rigid programming or outside commands. Fails all intellect and technical checks.'
+    absentDesc: 'Mindless automaton lacking free will. Immune to mental effects and interaction skills, has no Will defense, and fails Intellect checks.'
   },
   {
     key: 'AWE',
     name: 'Awareness',
     desc: 'Intuition, sensory perception, common sense, and mental resolve.',
     affects: 'Base Will, Perception, Insight',
-    absentDesc: 'Blind and deaf without sensory powers. Base Will 0, and fails all Perception and Insight checks.'
+    absentDesc: 'Inanimate object: completely unaware and also has no Presence. Immune to mental effects and interaction skills, with no defenses apart from Toughness (and Fortitude if alive).'
   },
   {
     key: 'PRE',
     name: 'Presence',
     desc: 'Charisma, leadership, force of personality, and social influence.',
     affects: 'Deception, Intimidation, Persuasion',
-    absentDesc: 'No personality, ego, or social presence. Fails all Deception, Intimidation, and Persuasion checks.'
+    absentDesc: 'Unable to interact socially, immune to interaction skills, has no Will defense, and fails Deception, Intimidation, and Persuasion checks.'
   }
 ];
 

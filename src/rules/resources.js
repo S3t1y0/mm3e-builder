@@ -24,14 +24,12 @@ export const WEAPON_TRAITS = [
 ];
 
 export const VEHICLE_SIZES = [
-  { size: 'Diminutive', strBase: -4, defMod: 4, toughBase: 2, epCost: -2, desc: 'RC car, miniature drone' },
-  { size: 'Tiny', strBase: -2, defMod: 3, toughBase: 3, epCost: -1, desc: 'Bicycle, small scooter' },
-  { size: 'Small', strBase: 0, defMod: 2, toughBase: 4, epCost: 0, desc: 'Motorcycle, jet ski' },
-  { size: 'Medium', strBase: 2, defMod: 1, toughBase: 6, epCost: 1, desc: 'Compact car, ATV' },
-  { size: 'Large', strBase: 5, defMod: 0, toughBase: 8, epCost: 2, desc: 'Sedan, SUV, pickup, light helicopter' },
-  { size: 'Huge', strBase: 7, defMod: -2, toughBase: 10, epCost: 3, desc: 'Armored SWAT van, limousine, tactical chopper' },
-  { size: 'Gargantuan', strBase: 10, defMod: -4, toughBase: 12, epCost: 4, desc: 'Fighter jet, submarine, cargo transport, battle tank' },
-  { size: 'Colossal', strBase: 13, defMod: -6, toughBase: 14, epCost: 5, desc: 'Aircraft carrier, space cruiser, bullet train' }
+  { size: 'Medium', strBase: 0, defMod: 0, toughBase: 5, epCost: 0, desc: 'Motorcycle, compact car, ATV' },
+  { size: 'Large', strBase: 4, defMod: -1, toughBase: 7, epCost: 1, desc: 'Sedan, SUV, pickup, speedboat' },
+  { size: 'Huge', strBase: 8, defMod: -2, toughBase: 9, epCost: 2, desc: 'Armored SWAT van, helicopter, limousine' },
+  { size: 'Gargantuan', strBase: 12, defMod: -4, toughBase: 11, epCost: 3, desc: 'Fighter jet, battle tank, yacht' },
+  { size: 'Colossal', strBase: 16, defMod: -8, toughBase: 13, epCost: 4, desc: 'Jumbo jet, space shuttle, cargo ship' },
+  { size: 'Awesome', strBase: 20, defMod: -12, toughBase: 15, epCost: 5, desc: 'Aircraft carrier, space cruiser, mecha carrier' }
 ];
 
 export const VEHICLE_FEATURES = [
@@ -53,28 +51,28 @@ export const VEHICLE_FEATURES = [
 ];
 
 export const HQ_FEATURES = [
-  { name: 'Combat Simulator / Danger Room', desc: '+2 circumstance bonus for combat training' },
+  { name: 'Combat Simulator / Danger Room', desc: 'Tactical training arena for combat practice and drills' },
   { name: 'Communications System', desc: 'Global & satellite secure communication relay' },
-  { name: 'Computer Mainframe', desc: 'Supercomputer AI database (+2 to Technology & Investigation checks)' },
-  { name: 'Concealed', desc: 'Disguised entrance (Investigation/Perception DC 20+ to notice)' },
-  { name: 'Defense System', desc: 'Automated turret defenses and security blasters' },
-  { name: 'Deathtraps', desc: 'Lethal traps for intruders' },
-  { name: 'Fire Prevention System', desc: 'Automatic halogen/foam extinguisher suppression' },
-  { name: 'Garage / Vehicle Bay', desc: 'Spacious maintenance dock for land vehicles' },
-  { name: 'Gym / Training Facility', desc: 'Physical conditioning center (+2 circumstance to Athletics)' },
-  { name: 'Hangar / Helipad', desc: 'Aviation launch pad for aircraft & vertical lift' },
-  { name: 'Holding Cells', desc: 'Toughness 14 reinforced holding cells for prisoners' },
-  { name: 'Holding Cells (Power Nullifying)', desc: 'Cells that suppress mutant/superhuman powers' },
-  { name: 'Infirmary / Med-Bay', desc: 'Equipped medical bay (+2 to Treatment, stabilized care)' },
+  { name: 'Computer Mainframe', desc: 'Dedicated computer database and network access' },
+  { name: 'Concealed', desc: 'Disguised or hidden location requiring Investigation/Perception to find' },
+  { name: 'Defense System', desc: 'Automated defensive weaponry (e.g. turret blasters)' },
+  { name: 'Deathtraps', desc: 'Hazardous traps installed for intruders' },
+  { name: 'Fire Prevention System', desc: 'Automatic fire suppression system' },
+  { name: 'Garage / Vehicle Bay', desc: 'Maintenance dock for ground vehicles' },
+  { name: 'Gym / Training Facility', desc: 'Physical conditioning and athletics equipment' },
+  { name: 'Hangar / Helipad', desc: 'Docking or landing pad for aircraft' },
+  { name: 'Holding Cells', desc: 'Secure confinement cells for prisoners' },
+  { name: 'Holding Cells (Power Nullifying)', desc: 'Custom cells designed to restrain superhuman powers' },
+  { name: 'Infirmary / Med-Bay', desc: 'Medical bay equipped with treatment facilities (functions like Treatment tools)' },
   { name: 'Isolated', desc: 'Located far from civilization (Arctic, ocean, mountain, desert)' },
-  { name: 'Laboratory', desc: 'Science and forensics analysis lab (+2 to Technology checks)' },
-  { name: 'Library', desc: 'Extensive archives (+2 to Expertise research checks)' },
-  { name: 'Living Space', desc: 'Comfortable bedrooms, kitchen, and living quarters' },
-  { name: 'Power System (Backup)', desc: 'Self-sufficient nuclear or fusion generator' },
-  { name: 'Sealed (NBC Protection)', desc: 'Airtight with independent oxygen filtering' },
-  { name: 'Security System', desc: 'Biometric locks, motion sensors, laser tripwires (DC 25)' },
-  { name: 'Self-Destruct System', desc: 'Controlled explosive demolition sequence' },
-  { name: 'Teleportation Chamber', desc: 'Point-to-point teleportation portal relay' },
+  { name: 'Laboratory', desc: 'Science and forensics analysis lab (provides Technology tools)' },
+  { name: 'Library', desc: 'Extensive reference archives for research' },
+  { name: 'Living Space', desc: 'Bedrooms, kitchen, and living quarters' },
+  { name: 'Power System (Backup)', desc: 'Independent generator or backup power supply' },
+  { name: 'Sealed (NBC Protection)', desc: 'Sealed off from outside entry with no exterior doors or windows' },
+  { name: 'Security System', desc: 'Locks, alarms, and sensors (Technology DC 20; +5 per additional EP)' },
+  { name: 'Self-Destruct System', desc: 'Controlled demolition sequence' },
+  { name: 'Teleportation Chamber', desc: 'Portal relay for teleportation' },
   { name: 'Workshop', desc: 'Heavy manufacturing and inventing workshop' }
 ];
 
@@ -88,7 +86,7 @@ export const RESOURCE_PRESETS = [
     subtype: 'weapon_melee',
     epCost: 2,
     status: 'equipped',
-    desc: 'Strength-based Damage 1, Critical 19-20, Piercing/Slashing. Easily concealed.',
+    desc: 'Strength-based Damage 1, Critical 19-20, Piercing.',
     weapon: {
       isStrengthBased: true,
       damageRank: 1,
@@ -96,7 +94,7 @@ export const RESOURCE_PRESETS = [
       range: 'Close',
       crit: '19-20',
       resistance: 'Toughness',
-      traits: ['Subtle']
+      traits: []
     }
   },
   {
@@ -137,7 +135,7 @@ export const RESOURCE_PRESETS = [
     name: 'Battleaxe',
     type: 'Gear',
     subtype: 'weapon_melee',
-    epCost: 4,
+    epCost: 3,
     status: 'equipped',
     desc: 'Strength-based Damage 3, Critical 20, Slashing. Cleaving martial axe.',
     weapon: {
@@ -147,14 +145,14 @@ export const RESOURCE_PRESETS = [
       range: 'Close',
       crit: '20',
       resistance: 'Toughness',
-      traits: ['Penetrating']
+      traits: []
     }
   },
   {
     name: 'Warhammer / Maul',
     type: 'Gear',
     subtype: 'weapon_melee',
-    epCost: 4,
+    epCost: 3,
     status: 'equipped',
     desc: 'Strength-based Damage 3, Critical 20, Bludgeoning. Crushing heavy impact.',
     weapon: {
@@ -164,7 +162,7 @@ export const RESOURCE_PRESETS = [
       range: 'Close',
       crit: '20',
       resistance: 'Toughness',
-      traits: ['Penetrating']
+      traits: []
     }
   },
   {
@@ -241,7 +239,7 @@ export const RESOURCE_PRESETS = [
     subtype: 'weapon_melee',
     epCost: 1,
     status: 'equipped',
-    desc: 'Strength-based Damage 1, Critical 20, Bludgeoning. Subtle concealment.',
+    desc: 'Strength-based Damage 1, Critical 20, Bludgeoning.',
     weapon: {
       isStrengthBased: true,
       damageRank: 1,
@@ -249,16 +247,16 @@ export const RESOURCE_PRESETS = [
       range: 'Close',
       crit: '20',
       resistance: 'Toughness',
-      traits: ['Subtle']
+      traits: []
     }
   },
   {
     name: 'Chain / Whip',
     type: 'Gear',
     subtype: 'weapon_melee',
-    epCost: 4,
+    epCost: 5,
     status: 'equipped',
-    desc: 'Strength-based Damage 2, Critical 20, Reach 10 ft, Improved Trip.',
+    desc: 'Strength-based Damage 2, Critical 20, Reach 10 ft (Reach 2), Improved Trip (Feature).',
     weapon: {
       isStrengthBased: true,
       damageRank: 2,
@@ -266,7 +264,7 @@ export const RESOURCE_PRESETS = [
       range: 'Close',
       crit: '20',
       resistance: 'Toughness',
-      traits: ['Reach']
+      traits: ['Reach 2']
     }
   },
   {
@@ -290,17 +288,17 @@ export const RESOURCE_PRESETS = [
     name: 'Chainsaw',
     type: 'Gear',
     subtype: 'weapon_melee',
-    epCost: 8,
+    epCost: 6,
     status: 'equipped',
-    desc: 'Damage 6, Penetrating 6, Slashing, Critical 20. Inaccurate -1, Unreliable.',
+    desc: 'Damage 6, Slashing, Critical 20.',
     weapon: {
       isStrengthBased: false,
       damageRank: 6,
-      attackBonus: -1,
+      attackBonus: 0,
       range: 'Close',
       crit: '20',
       resistance: 'Toughness',
-      traits: ['Penetrating']
+      traits: []
     }
   },
 
@@ -413,15 +411,15 @@ export const RESOURCE_PRESETS = [
     subtype: 'weapon_ranged',
     epCost: 11,
     status: 'equipped',
-    desc: 'Ranged Damage 5, Critical 19-20, Range: 250/500/1000 ft. Telescopic scope included.',
+    desc: 'Ranged Damage 5, Critical 19-20, Range: 125/250/500 ft.',
     weapon: {
       isStrengthBased: false,
       damageRank: 5,
       attackBonus: 0,
       range: 'Ranged',
-      shortRange: 250,
-      mediumRange: 500,
-      longRange: 1000,
+      shortRange: 125,
+      mediumRange: 250,
+      longRange: 500,
       crit: '19-20',
       resistance: 'Toughness',
       traits: []
@@ -433,15 +431,15 @@ export const RESOURCE_PRESETS = [
     subtype: 'weapon_ranged',
     epCost: 10,
     status: 'equipped',
-    desc: 'Ranged Damage 5, Range: 50/100/200 ft. High close-range lethality.',
+    desc: 'Ranged Damage 5, Range: 125/250/500 ft.',
     weapon: {
       isStrengthBased: false,
       damageRank: 5,
       attackBonus: 0,
       range: 'Ranged',
-      shortRange: 50,
-      mediumRange: 100,
-      longRange: 200,
+      shortRange: 125,
+      mediumRange: 250,
+      longRange: 500,
       crit: '20',
       resistance: 'Toughness',
       traits: []
@@ -451,9 +449,9 @@ export const RESOURCE_PRESETS = [
     name: 'Anti-Materiel Rifle (.50 BMG)',
     type: 'Gear',
     subtype: 'weapon_ranged',
-    epCost: 14,
+    epCost: 19,
     status: 'equipped',
-    desc: 'Ranged Damage 7, Critical 19-20, Penetrating 3, Range: 350/700/1400 ft.',
+    desc: 'Ranged Damage 7, Critical 19-20, Penetrating 3, Extended Range 1, Range: 350/700/1400 ft.',
     weapon: {
       isStrengthBased: false,
       damageRank: 7,
@@ -464,7 +462,7 @@ export const RESOURCE_PRESETS = [
       longRange: 1400,
       crit: '19-20',
       resistance: 'Toughness',
-      traits: ['Penetrating']
+      traits: ['Penetrating 3', 'Extended Range']
     }
   },
   {
@@ -511,9 +509,9 @@ export const RESOURCE_PRESETS = [
     name: 'Rocket Launcher / RPG',
     type: 'Gear',
     subtype: 'weapon_ranged',
-    epCost: 20,
+    epCost: 27,
     status: 'equipped',
-    desc: 'Ranged Damage 10, Area (Burst 30 ft), Penetrating 5, Range: 250/500/1000 ft.',
+    desc: 'Ranged Damage 10, Burst Area 7 (30 ft radius, DC 17 Dodge for half), Range: 250/500/1000 ft.',
     weapon: {
       isStrengthBased: false,
       damageRank: 10,
@@ -524,16 +522,16 @@ export const RESOURCE_PRESETS = [
       longRange: 1000,
       crit: '20',
       resistance: 'Toughness',
-      traits: ['Area Burst', 'Penetrating']
+      traits: ['Area Burst 7']
     }
   },
   {
     name: 'Flamethrower',
     type: 'Gear',
     subtype: 'weapon_ranged',
-    epCost: 12,
+    epCost: 13,
     status: 'equipped',
-    desc: 'Damage 6, Area (Cone 60 ft), Secondary Effect (burns on subsequent round).',
+    desc: 'Damage 6, Area (Cone 60 ft or Line 30 ft).',
     weapon: {
       isStrengthBased: false,
       damageRank: 6,
@@ -550,9 +548,9 @@ export const RESOURCE_PRESETS = [
     subtype: 'weapon_ranged',
     epCost: 6,
     status: 'equipped',
-    desc: 'Ranged Strength-based Damage 3, Critical 20, Silent (Subtle), Range: 75/150/300 ft.',
+    desc: 'Ranged Damage 3, Critical 20, Range: 75/150/300 ft.',
     weapon: {
-      isStrengthBased: true,
+      isStrengthBased: false,
       damageRank: 3,
       attackBonus: 0,
       range: 'Ranged',
@@ -561,24 +559,24 @@ export const RESOURCE_PRESETS = [
       longRange: 300,
       crit: '20',
       resistance: 'Toughness',
-      traits: ['Subtle']
+      traits: []
     }
   },
   {
     name: 'Heavy Crossbow',
     type: 'Gear',
     subtype: 'weapon_ranged',
-    epCost: 8,
+    epCost: 7,
     status: 'equipped',
-    desc: 'Ranged Damage 4, Critical 19-20, Range: 100/200/400 ft.',
+    desc: 'Ranged Damage 3, Critical 19-20, Range: 75/150/300 ft.',
     weapon: {
       isStrengthBased: false,
-      damageRank: 4,
+      damageRank: 3,
       attackBonus: 0,
       range: 'Ranged',
-      shortRange: 100,
-      mediumRange: 200,
-      longRange: 400,
+      shortRange: 75,
+      mediumRange: 150,
+      longRange: 300,
       crit: '19-20',
       resistance: 'Toughness',
       traits: []
@@ -610,15 +608,15 @@ export const RESOURCE_PRESETS = [
     subtype: 'weapon_ranged',
     epCost: 15,
     status: 'equipped',
-    desc: 'Ranged Damage 5, Area (Burst 30 ft), Thrown (Range: STR x 10 ft). DC 15 Toughness.',
+    desc: 'Ranged Damage 5, Burst Area (30 ft radius, Dodge DC 15 for half), Toughness DC 20. Throwing distance rank = STR - Mass.',
     weapon: {
       isStrengthBased: false,
       damageRank: 5,
       attackBonus: 0,
       range: 'Ranged',
-      shortRange: 30,
-      mediumRange: 60,
-      longRange: 120,
+      shortRange: 125,
+      mediumRange: 250,
+      longRange: 500,
       crit: '20',
       resistance: 'Toughness',
       traits: ['Area Burst']
@@ -628,40 +626,40 @@ export const RESOURCE_PRESETS = [
     name: 'Flashbang Grenades (Box of 5)',
     type: 'Gear',
     subtype: 'weapon_ranged',
-    epCost: 12,
+    epCost: 16,
     status: 'equipped',
-    desc: 'Ranged Affliction 4 (Visually & Auditory Impaired, Disabled, Unaware), Area Burst 30 ft.',
+    desc: 'Ranged Burst Area Affliction 4 (Impaired, Disabled, Unaware; Visual & Auditory, Dodge/Fortitude DC 14), Burst Area 30 ft.',
     weapon: {
       isStrengthBased: false,
       damageRank: 4,
       attackBonus: 0,
       range: 'Ranged',
-      shortRange: 30,
-      mediumRange: 60,
-      longRange: 120,
+      shortRange: 125,
+      mediumRange: 250,
+      longRange: 500,
       crit: '20',
-      resistance: 'Fortitude',
-      traits: ['Area Burst', 'Affliction']
+      resistance: 'Dodge or Fortitude',
+      traits: ['Area Burst', 'Affliction', 'Extra Condition']
     }
   },
   {
     name: 'Smoke Grenades (Box of 5)',
     type: 'Gear',
     subtype: 'weapon_ranged',
-    epCost: 8,
+    epCost: 12,
     status: 'equipped',
-    desc: 'Concealment 4 (All Visual Senses), Cloud Area (30 ft radius), Duration: Sustained 5 rounds.',
+    desc: 'Ranged Cloud Area Concealment Attack 4 (All Visual Senses, 15 ft radius, lingers 1 round after expiring).',
     weapon: {
       isStrengthBased: false,
       damageRank: 4,
       attackBonus: 0,
       range: 'Ranged',
-      shortRange: 30,
-      mediumRange: 60,
-      longRange: 120,
+      shortRange: 100,
+      mediumRange: 200,
+      longRange: 400,
       crit: '20',
       resistance: 'Dodge',
-      traits: ['Area Burst']
+      traits: ['Area Cloud']
     }
   },
 
@@ -674,10 +672,10 @@ export const RESOURCE_PRESETS = [
     subtype: 'armor',
     epCost: 1,
     status: 'equipped',
-    desc: 'Protection 1, Subtle (Regular leather jacket). Negates minor scrapes and cuts.',
+    desc: 'Protection 1. Heavy leather jacket or reinforced clothing.',
     armor: {
       protectionRank: 1,
-      isSubtle: true,
+      isSubtle: false,
       activeDefenseBonus: 0,
       imperviousRank: 0
     }
@@ -688,7 +686,7 @@ export const RESOURCE_PRESETS = [
     subtype: 'armor',
     epCost: 2,
     status: 'equipped',
-    desc: 'Protection 2, Subtle (Concealable under regular clothes without detection).',
+    desc: 'Protection 2, Subtle, Limited to Ballistic (concealable vest under normal clothes).',
     armor: {
       protectionRank: 2,
       isSubtle: true,
@@ -728,7 +726,7 @@ export const RESOURCE_PRESETS = [
     name: 'SWAT Ballistic Suit',
     type: 'Gear',
     subtype: 'armor',
-    epCost: 10,
+    epCost: 12,
     status: 'equipped',
     desc: 'Protection 8, Impervious Toughness 4. High-threat military assault armor.',
     armor: {
@@ -744,7 +742,7 @@ export const RESOURCE_PRESETS = [
     subtype: 'shield',
     epCost: 4,
     status: 'equipped',
-    desc: 'Enhanced Active Defense: +2 Dodge, +2 Parry. Cover bonus against ranged attacks.',
+    desc: 'Enhanced Active Defense: +2 Dodge, +2 Parry (2 EP per rank).',
     armor: {
       protectionRank: 0,
       isSubtle: false,
@@ -756,9 +754,9 @@ export const RESOURCE_PRESETS = [
     name: 'Hazmat / Radiation Suit',
     type: 'Gear',
     subtype: 'armor',
-    epCost: 5,
+    epCost: 6,
     status: 'equipped',
-    desc: 'Immunity 5 (Radiation, Chemical Toxins, Biological Pathogens, Suffocation).',
+    desc: 'Protection 1, Immunity 5 (Radiation, Chemical Toxins, Biological Pathogens, Suffocation).',
     armor: {
       protectionRank: 1,
       isSubtle: false,
@@ -792,7 +790,7 @@ export const RESOURCE_PRESETS = [
     subtype: 'gadget',
     epCost: 1,
     status: 'equipped',
-    desc: 'Senses: Darkvision (Negates all visual penalties from darkness).'
+    desc: 'Senses 1: Darkvision with -2 circumstance penalty on Perception checks.'
   },
   {
     name: 'Flash Goggles',
@@ -800,7 +798,7 @@ export const RESOURCE_PRESETS = [
     subtype: 'gadget',
     epCost: 1,
     status: 'equipped',
-    desc: 'Immunity to Visual Dazzle / Flashbang disorientation effects.'
+    desc: 'Grants a +5 equipment bonus to resistance checks against visual Dazzle attacks.'
   },
   {
     name: 'Binoculars (Telescopic)',
@@ -808,7 +806,7 @@ export const RESOURCE_PRESETS = [
     subtype: 'gadget',
     epCost: 1,
     status: 'equipped',
-    desc: 'Senses: Extended Vision (Removes -2 range penalty per 100 ft).'
+    desc: '+5 equipment bonus on visual Perception checks to notice distant details (normal range penalty is -1 per 10 ft).'
   },
   {
     name: 'Audio Bug & Micro-Receiver',
@@ -832,7 +830,7 @@ export const RESOURCE_PRESETS = [
     subtype: 'gadget',
     epCost: 1,
     status: 'equipped',
-    desc: 'Removes the -2 circumstance penalty for lacking tools on Technology checks.'
+    desc: 'Improvised tool kit: reduces the -5 circumstance penalty for lacking tools to -2.'
   },
   {
     name: 'Restraints (Steel Handcuffs)',
@@ -840,15 +838,15 @@ export const RESOURCE_PRESETS = [
     subtype: 'gadget',
     epCost: 1,
     status: 'equipped',
-    desc: 'Toughness 9, Sleight of Hand or Athletics check DC 20 to break/escape.'
+    desc: 'Toughness 9 steel handcuffs; Sleight of Hand DC 20 to escape or Technology to pick.'
   },
   {
     name: 'Gas Mask / Rebreather',
     type: 'Gadget',
     subtype: 'gadget',
-    epCost: 2,
+    epCost: 1,
     status: 'equipped',
-    desc: 'Immunity to airborne pathogens, tear gas, and suffocation (1 hour oxygen supply).'
+    desc: 'Provides clean breathable air and gas filtering for up to 20 rounds.'
   },
   {
     name: 'Grapple Gun',
@@ -859,12 +857,12 @@ export const RESOURCE_PRESETS = [
     desc: 'Movement 1 (Swinging), Range 60 ft line with high-speed motorized reel.'
   },
   {
-    name: 'Lock Release Gun / Electronic Pick',
+    name: 'Lock Release Gun',
     type: 'Gadget',
     subtype: 'gadget',
-    epCost: 2,
+    epCost: 1,
     status: 'equipped',
-    desc: '+2 circumstance bonus on Technology checks to bypass mechanical and digital locks.'
+    desc: 'Opens cheap or average mechanical key locks as a routine check; does not affect other locks.'
   },
 
   // ==========================================
@@ -876,14 +874,14 @@ export const RESOURCE_PRESETS = [
     subtype: 'vehicle',
     epCost: 10,
     status: 'equipped',
-    desc: 'Agile two-wheeled street vehicle. Size: Small, Str: 1, Speed: 6 (120 MPH), Defense: 10, Toughness: 8.',
+    desc: 'Agile two-wheeled street vehicle. Size: Medium, Str: 0, Speed: 6 (120 MPH), Def: 0, Toughness: 8.',
     vehicle: {
-      size: 'Small',
-      str: 1,
+      size: 'Medium',
+      str: 0,
       speedRank: 6,
       speedType: 'Ground',
       speedMph: '120 MPH',
-      defense: 10,
+      defense: 0,
       toughness: 8,
       impervious: 0,
       features: ['Navigation System (GPS)']
@@ -893,16 +891,16 @@ export const RESOURCE_PRESETS = [
     name: 'Sports Car',
     type: 'Vehicle',
     subtype: 'vehicle',
-    epCost: 11,
+    epCost: 10,
     status: 'equipped',
-    desc: 'High-speed performance automobile. Size: Large, Str: 5, Speed: 6 (120 MPH), Defense: 8, Toughness: 8.',
+    desc: 'High-speed performance automobile. Size: Large, Str: 4, Speed: 6 (120 MPH), Def: -1, Toughness: 8.',
     vehicle: {
       size: 'Large',
-      str: 5,
+      str: 4,
       speedRank: 6,
       speedType: 'Ground',
       speedMph: '120 MPH',
-      defense: 8,
+      defense: -1,
       toughness: 8,
       impervious: 0,
       features: ['Alarm & Anti-Theft System', 'Navigation System (GPS)']
@@ -914,14 +912,14 @@ export const RESOURCE_PRESETS = [
     subtype: 'vehicle',
     epCost: 12,
     status: 'equipped',
-    desc: 'Enforced sedan with sirens, radio cage, and ram bumper. Size: Large, Str: 5, Speed: 5 (60 MPH), Defense: 8, Toughness: 9.',
+    desc: 'Enforced sedan with sirens, radio cage, and ram bumper. Size: Large, Str: 4, Speed: 5 (60 MPH), Def: -1, Toughness: 9, Impervious 2.',
     vehicle: {
       size: 'Large',
-      str: 5,
+      str: 4,
       speedRank: 5,
       speedType: 'Ground',
       speedMph: '60 MPH',
-      defense: 8,
+      defense: -1,
       toughness: 9,
       impervious: 2,
       features: ['Communications (Radio/Satellite)', 'Navigation System (GPS)']
@@ -931,16 +929,16 @@ export const RESOURCE_PRESETS = [
     name: 'Armored SWAT Van / APC',
     type: 'Vehicle',
     subtype: 'vehicle',
-    epCost: 16,
+    epCost: 17,
     status: 'equipped',
-    desc: 'Heavily reinforced assault van. Size: Huge, Str: 7, Speed: 5 (60 MPH), Defense: 6, Toughness: 11, Impervious 6.',
+    desc: 'Heavily reinforced assault van. Size: Huge, Str: 8, Speed: 5 (60 MPH), Def: -2, Toughness: 11, Impervious 6.',
     vehicle: {
       size: 'Huge',
-      str: 7,
+      str: 8,
       speedRank: 5,
       speedType: 'Ground',
       speedMph: '60 MPH',
-      defense: 6,
+      defense: -2,
       toughness: 11,
       impervious: 6,
       features: ['Armor Plating (Impervious)', 'Communications (Radio/Satellite)', 'Hidden Cargo Compartments']
@@ -950,16 +948,16 @@ export const RESOURCE_PRESETS = [
     name: 'Tactical Helicopter',
     type: 'Vehicle',
     subtype: 'vehicle',
-    epCost: 18,
+    epCost: 21,
     status: 'equipped',
-    desc: 'Military utility helicopter with searchlight and radar. Size: Huge, Str: 6, Flight: 7 (250 MPH), Defense: 6, Toughness: 9.',
+    desc: 'Military utility helicopter with searchlight and radar. Size: Huge, Str: 8, Flight: 7 (250 MPH), Def: -2, Toughness: 9, Impervious 2.',
     vehicle: {
       size: 'Huge',
-      str: 6,
+      str: 8,
       speedRank: 7,
       speedType: 'Flight',
       speedMph: '250 MPH',
-      defense: 6,
+      defense: -2,
       toughness: 9,
       impervious: 2,
       features: ['Communications (Radio/Satellite)', 'Navigation System (GPS)', 'Searchlight']
@@ -969,16 +967,16 @@ export const RESOURCE_PRESETS = [
     name: 'Supersonic Fighter Jet',
     type: 'Vehicle',
     subtype: 'vehicle',
-    epCost: 26,
+    epCost: 34,
     status: 'equipped',
-    desc: 'Advanced twin-engine stealth interceptor. Size: Gargantuan, Str: 8, Flight: 10 (2,000 MPH), Defense: 4, Toughness: 11.',
+    desc: 'Advanced twin-engine stealth interceptor. Size: Gargantuan, Str: 12, Flight: 10 (2,000 MPH), Def: -4, Toughness: 11, Impervious 4.',
     vehicle: {
       size: 'Gargantuan',
-      str: 8,
+      str: 12,
       speedRank: 10,
       speedType: 'Flight',
       speedMph: '2,000 MPH',
-      defense: 4,
+      defense: -4,
       toughness: 11,
       impervious: 4,
       features: ['Stealth Radar / ECM', 'Autopilot / Autonomous (AI)', 'Ejection Seats', 'Navigation System (GPS)']
@@ -988,16 +986,16 @@ export const RESOURCE_PRESETS = [
     name: 'Speedboat / Coast Guard Cutter',
     type: 'Vehicle',
     subtype: 'vehicle',
-    epCost: 12,
+    epCost: 9,
     status: 'equipped',
-    desc: 'High-speed marine craft. Size: Large, Str: 5, Swimming: 5 (60 MPH), Defense: 8, Toughness: 8.',
+    desc: 'High-speed marine craft. Size: Large, Str: 4, Swimming: 5 (60 MPH), Def: -1, Toughness: 8.',
     vehicle: {
       size: 'Large',
-      str: 5,
+      str: 4,
       speedRank: 5,
       speedType: 'Swimming',
       speedMph: '60 MPH',
-      defense: 8,
+      defense: -1,
       toughness: 8,
       impervious: 0,
       features: ['Navigation System (GPS)', 'Communications (Radio/Satellite)']
@@ -1007,16 +1005,16 @@ export const RESOURCE_PRESETS = [
     name: 'Main Battle Tank',
     type: 'Vehicle',
     subtype: 'vehicle',
-    epCost: 28,
+    epCost: 31,
     status: 'equipped',
-    desc: 'Treaded combat behemoth with heavy cannon. Size: Gargantuan, Str: 10, Speed: 4 (30 MPH), Defense: 4, Toughness: 14, Impervious 10.',
+    desc: 'Treaded combat behemoth with heavy cannon. Size: Gargantuan, Str: 12, Speed: 4 (30 MPH), Def: -4, Toughness: 14, Impervious 10.',
     vehicle: {
       size: 'Gargantuan',
-      str: 10,
+      str: 12,
       speedRank: 4,
       speedType: 'Ground',
       speedMph: '30 MPH',
-      defense: 4,
+      defense: -4,
       toughness: 14,
       impervious: 10,
       features: ['Mounted Heavy Weapon', 'Armor Plating (Impervious)', 'Communications (Radio/Satellite)']
@@ -1030,9 +1028,9 @@ export const RESOURCE_PRESETS = [
     name: 'Secret Warehouse Lair',
     type: 'Headquarters',
     subtype: 'headquarters',
-    epCost: 10,
+    epCost: 8,
     status: 'equipped',
-    desc: 'Disguised industrial warehouse base. Size: Large, Toughness: 8, Features: Concealed, Security System, Workshop, Living Space.',
+    desc: 'Disguised industrial warehouse base. Size: Large (2), Toughness: 8 (1), Features (5).',
     hq: {
       size: 'Large',
       toughness: 8,
@@ -1043,9 +1041,9 @@ export const RESOURCE_PRESETS = [
     name: 'Skyscraper Penthouse',
     type: 'Headquarters',
     subtype: 'headquarters',
-    epCost: 15,
+    epCost: 8,
     status: 'equipped',
-    desc: 'High-tech downtown penthouse sanctuary. Size: Medium, Toughness: 10, Features: Computer Mainframe, Gym, Living Space, Security System, Helipad.',
+    desc: 'High-tech downtown penthouse sanctuary. Size: Medium (1), Toughness: 10 (2), Features (5).',
     hq: {
       size: 'Medium',
       toughness: 10,
@@ -1056,9 +1054,9 @@ export const RESOURCE_PRESETS = [
     name: 'Underground Fortified Bunker',
     type: 'Headquarters',
     subtype: 'headquarters',
-    epCost: 18,
+    epCost: 12,
     status: 'equipped',
-    desc: 'Deep subterranean shelter with blast doors. Size: Huge, Toughness: 12, Features: Sealed, Isolated, Power System, Holding Cells, Defense System.',
+    desc: 'Deep subterranean shelter with blast doors. Size: Huge (3), Toughness: 12 (3), Features (6).',
     hq: {
       size: 'Huge',
       toughness: 12,
@@ -1069,9 +1067,9 @@ export const RESOURCE_PRESETS = [
     name: 'Orbital Satellite Station',
     type: 'Headquarters',
     subtype: 'headquarters',
-    epCost: 26,
+    epCost: 15,
     status: 'equipped',
-    desc: 'Station stationed in low Earth orbit. Size: Huge, Toughness: 14, Features: Sealed, Isolated, Teleportation Chamber, Supercomputer, Laboratory, Defense System.',
+    desc: 'Station in low Earth orbit. Size: Huge (3), Toughness: 14 (4), Features (8).',
     hq: {
       size: 'Huge',
       toughness: 14,
@@ -1082,9 +1080,9 @@ export const RESOURCE_PRESETS = [
     name: 'Suburban Manor & Cave Complex',
     type: 'Headquarters',
     subtype: 'headquarters',
-    epCost: 22,
+    epCost: 15,
     status: 'equipped',
-    desc: 'Historic mansion sitting above an enormous high-tech cavern. Size: Huge, Toughness: 10, Features: Concealed, Computer, Gym, Hangar, Holding Cells, Infirmary, Lab, Workshop.',
+    desc: 'Historic mansion sitting above a high-tech cavern. Size: Huge (3), Toughness: 10 (2), Features (10).',
     hq: {
       size: 'Huge',
       toughness: 10,
@@ -1095,9 +1093,9 @@ export const RESOURCE_PRESETS = [
     name: 'Island Mountaintop Fortress',
     type: 'Headquarters',
     subtype: 'headquarters',
-    epCost: 24,
+    epCost: 17,
     status: 'equipped',
-    desc: 'Volcanic island redoubt with submarine pens. Size: Gargantuan, Toughness: 12, Features: Isolated, Concealed, Dock, Defense System, Holding Cells, Sealed, Power System.',
+    desc: 'Volcanic island redoubt with submarine pens. Size: Gargantuan (4), Toughness: 12 (3), Features (10).',
     hq: {
       size: 'Gargantuan',
       toughness: 12,

@@ -1,5 +1,5 @@
 // js/rules/complications.js
-// Standard Mutants & Masterminds 3rd Edition Motivations & Complications Reference Catalog
+// Standard Mutants & Masterminds 3rd Edition Motivations & Complications Reference Catalog (plus common campaign options)
 
 export const MOTIVATIONS_CATALOG = [
   {
@@ -252,6 +252,14 @@ export const COMPLICATIONS_CATALOG = [
     icon: 'ri-temp-hot-line',
     summary: 'Easily angered or provoked.',
     defaultDesc: 'Has a short temper and can lose control when insulted, provoked, or confronted with cruelty.'
+  },
+  {
+    id: 'quirk',
+    name: 'Quirk',
+    type: 'Complication',
+    icon: 'ri-sparkling-line',
+    summary: 'Distinctive personality quirk, habit, or calling card.',
+    defaultDesc: 'Follows a personal habit, neurosis, or signature calling card that can complicate situations or tip off rivals.'
   },
   {
     id: 'custom_complication',

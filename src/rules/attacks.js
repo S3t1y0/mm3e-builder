@@ -14,7 +14,7 @@ export function getConditionExplanation(name) {
   const clean = name.trim();
   const explanations = {
     Dazed: 'Limited to free actions and 1 standard action per turn (no move action)',
-    Stunned: 'Cannot take any actions; active defense (Dodge/Parry) is 0',
+    Stunned: 'Cannot take any actions, including free actions',
     Incapacitated: 'Defenseless, stunned, and unaware; character falls prone',
     Paralyzed: 'Speed 0, defenseless, and physically stunned, but mentally aware',
     Compelled: 'Actions directed by attacker (free actions + 1 standard action of attacker choice)',
@@ -33,9 +33,9 @@ export function getConditionExplanation(name) {
     Entranced: 'Fascinated; takes no actions other than paying attention to effect',
     Transformed: 'Some or all traits altered by outside agency',
     Unaware: 'Completely unaware of surroundings; cannot make interaction or Perception checks',
-    Prone: 'Lying on ground (-5 close attack, +5 close defense, -5 ranged defense)',
+    Prone: 'Lying on ground (-5 close attack; opponents +5 close / -5 ranged attack)',
     Bruised: '-1 cumulative penalty to subsequent Toughness checks against damage',
-    Weakened: 'Temporarily lost power points/ranks in targeted trait (1 rank per point of failure)'
+    Weakened: 'Temporarily lost character points in targeted trait (1 point per point of failure)'
   };
   return explanations[clean] || getConditionBriefEffect(clean) || 'Combat tactical condition';
 }
@@ -64,7 +64,7 @@ export function buildEffectBreakdown(baseEffect, effect = {}, dc = 15, res = 'To
     tacticalModifiers.push({
       name: 'Multiattack',
       badge: 'Multiattack',
-      desc: 'Attack multiple targets (-2 check) or gain bonus single-target damage (+2/+5)'
+      desc: 'Attack multiple targets (-1 penalty per target) or gain single-target DC bonus (+2/+5)'
     });
   }
   if (extras.some(e => e.name === 'Penetrating')) {
@@ -96,7 +96,7 @@ export function buildEffectBreakdown(baseEffect, effect = {}, dc = 15, res = 'To
     tacticalModifiers.push({
       name: 'Instant Recovery',
       badge: 'Instant Recovery',
-      desc: 'Target recovers automatically at start of next turn without a check'
+      desc: 'Target recovers automatically at end of round in which duration expires without a check'
     });
   }
   const areaExtra = extras.find(e => e.name === 'Area');
@@ -341,9 +341,27 @@ export function compileTargetedAttacks(character, effectiveAbilities = {}, getAd
   const closeAttackBonus = typeof getAdvantageRanks === 'function' ? (Number(getAdvantageRanks('Close Attack')) || 0) : 0;
   const rangedAttackBonus = typeof getAdvantageRanks === 'function' ? (Number(getAdvantageRanks('Ranged Attack')) || 0) : 0;
   const throwingMasteryBonus = typeof getAdvantageRanks === 'function' ? (Number(getAdvantageRanks('Throwing Mastery')) || 0) : 0;
-  const improvedCritBonus = typeof getAdvantageRanks === 'function' ? (Number(getAdvantageRanks('Improved Critical')) || 0) : 0;
+  const improvedCritEntries = Array.isArray(character.advantages)
+    ? character.advantages.filter(a => (a.name || '').trim().toLowerCase() === 'improved critical')
+    : [];
 
-  const defaultCrit = improvedCritBonus > 0 ? `${Math.max(1, 20 - improvedCritBonus)}-20` : '20';
+  function resolveAttackCrit(atkName, powerName, baseEff, isAutoHit) {
+    if (isAutoHit) return '-';
+    const haystack = `${atkName || ''} ${powerName || ''} ${baseEff || ''}`.toLowerCase();
+    let matchedRanks = 0;
+    let fallbackRanks = 0;
+    for (const adv of improvedCritEntries) {
+      const spec = (adv.specification || '').trim().toLowerCase();
+      const rk = Number(adv.ranks) || 1;
+      if (!spec) {
+        fallbackRanks += rk;
+      } else if (haystack.includes(spec)) {
+        matchedRanks += rk;
+      }
+    }
+    const effectiveRanks = Math.min(4, matchedRanks > 0 ? matchedRanks : fallbackRanks);
+    return effectiveRanks > 0 ? `${Math.max(16, 20 - effectiveRanks)}-20` : '20';
+  }
 
   // PRIORITY 1: If character explicitly defines an `attacks` array (e.g. from Heros.json or JSON standard)
   if (Array.isArray(character.attacks) && character.attacks.length > 0) {
@@ -361,7 +379,7 @@ export function compileTargetedAttacks(character, effectiveAbilities = {}, getAd
       }
 
       const rollBonus = atk.bonus !== undefined ? Number(atk.bonus) : (atk.rollBonus !== undefined ? Number(atk.rollBonus) : null);
-      const isArea = Boolean(atk.isArea || rollBonus === 0 || /area/i.test(atk.name || '') || (atk.descriptors || []).some(d => /area/i.test(d)));
+      const isArea = Boolean(atk.isArea || /area/i.test(atk.name || '') || (atk.descriptors || []).some(d => /area/i.test(d)));
       const isPerception = atk.range === 'Perception';
 
       const effectType = atk.effectType || (res === 'Toughness' ? 'Damage' : 'Affliction');
@@ -387,7 +405,7 @@ export function compileTargetedAttacks(character, effectiveAbilities = {}, getAd
         dc: dcNum,
         dcDescription: typeof atk.dc === 'string' ? atk.dc : `DC ${dcNum} vs ${res}`,
         resistance: res,
-        crit: atk.crit || (isArea ? '-' : defaultCrit),
+        crit: (isArea || isPerception) ? '-' : (atk.crit || resolveAttackCrit(atk.name, atk.source, effectType, false)),
         isArea,
         isPerception,
         isStandby: false,
@@ -425,7 +443,7 @@ export function compileTargetedAttacks(character, effectiveAbilities = {}, getAd
     dc: 15 + str,
     dcDescription: `DC ${15 + str} vs Toughness`,
     resistance: 'Toughness',
-    crit: defaultCrit,
+    crit: resolveAttackCrit('Unarmed Strike', 'Basic', 'Damage', false),
     isStandby: false,
     isActive: true,
     effectBreakdown: unarmedBreakdown,
@@ -536,7 +554,7 @@ export function compileTargetedAttacks(character, effectiveAbilities = {}, getAd
         ? `DC ${dc} vs ${res} (STR ${strBonus >= 0 ? '+' : ''}${strBonus} + Rk ${effect.ranks})`
         : `DC ${dc} vs ${res}`,
       resistance: res,
-      crit: defaultCrit,
+      crit: resolveAttackCrit(opt.slotName || effect.name || power.name, power.name, baseEffect, isArea || isPerception),
       isArea,
       isPerception,
       isStandby: Boolean(opt.isStandby),
@@ -1001,17 +1019,20 @@ export function compileTargetedAttacks(character, effectiveAbilities = {}, getAd
       const m = (r.desc || '').match(/Damage\s+(\d+)/i) || (r.desc || '').match(/Affliction\s+(\d+)/i);
       dmgRank = m ? parseInt(m[1], 10) : 1;
     }
-    const effectiveDmg = isStrengthBased ? (str + dmgRank) : dmgRank;
+    const appliedStr = isStrengthBased ? (isRanged ? Math.floor(str / 2) : str) : 0;
+    const effectiveDmg = dmgRank + appliedStr + (isThrown ? throwingMasteryBonus : 0);
     const dc = (isAffliction ? 10 : 15) + effectiveDmg;
     const resistance = w.resistance || (isAffliction ? 'Fortitude' : 'Toughness');
 
     // Weapon Critical
-    let weaponCrit = defaultCrit;
-    if (w.crit) {
-      weaponCrit = w.crit;
-    } else {
-      const mCrit = (r.desc || '').match(/Critical\s+([0-9-]+)/i);
-      if (mCrit) weaponCrit = mCrit[1];
+    let weaponCrit = resolveAttackCrit(r.name, 'Equipment', isAffliction ? 'Affliction' : 'Damage', isArea);
+    if (!isArea) {
+      if (w.crit) {
+        weaponCrit = w.crit;
+      } else {
+        const mCrit = (r.desc || '').match(/Critical\s+([0-9-]+)/i);
+        if (mCrit) weaponCrit = mCrit[1];
+      }
     }
 
     const weaponBreakdown = buildEffectBreakdown(

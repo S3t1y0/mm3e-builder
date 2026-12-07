@@ -42,7 +42,7 @@ export const ABILITY_EDITORIAL = {
   STA: {
     overview: 'Stamina measures health, endurance, and physical durability. It determines how well you absorb damage and resist hazards like poison or exhaustion.',
     checksHeading: 'Stamina Checks',
-    checks: 'Roll a Stamina check when enduring extreme conditions over time, such as holding your breath, resisting starvation, surviving exposure to harsh weather, or pushing through exhaustion on a forced march.',
+    checks: 'Roll a Stamina check to resist or recover from conditions affecting health when a specific defense does not apply (things like holding breath, starvation, and harsh weather use Fortitude resistance checks).',
     skills: [],
     defenses: [
       {
@@ -62,7 +62,7 @@ export const ABILITY_EDITORIAL = {
     skills: [
       {
         name: 'Acrobatics',
-        desc: 'Flipping, balancing on wires, escaping restraints, and standing up from prone as a free action (DC 20).'
+        desc: 'Flipping, balancing on wires, escaping grabs, and standing up from prone as a free action (DC 20).'
       },
       {
         name: 'Stealth',
@@ -79,7 +79,7 @@ export const ABILITY_EDITORIAL = {
   DEX: {
     overview: 'Dexterity measures hand-eye coordination, manual precision, and accuracy with ranged weapons and vehicles.',
     checksHeading: 'Dexterity Checks',
-    checks: 'Roll a Dexterity check when performing delicate manual tasks that require steady hands, like disarming a hair-trigger fuse or picking a physical lock.',
+    checks: 'Roll a Dexterity check for feats of fine manual control and precision when a specific skill (such as Sleight of Hand, Technology, or Vehicles) does not apply.',
     skills: [
       {
         name: 'Ranged Combat',
@@ -99,7 +99,7 @@ export const ABILITY_EDITORIAL = {
   FGT: {
     overview: 'Fighting measures close-quarters combat skill and hand-to-hand proficiency. It sets your base melee accuracy and your ability to parry incoming strikes.',
     checksHeading: 'Fighting Checks',
-    checks: 'Roll a Fighting check to evaluate an opponent\'s combat stance, feint against a defender in melee, or resolve an improvised close-combat maneuver.',
+    checks: 'Fighting applies directly to your close attack checks and Parry defense (feinting uses Deception, and evaluating combat traits uses the Assessment advantage with Insight).',
     skills: [
       {
         name: 'Close Combat',
@@ -169,7 +169,7 @@ export const ABILITY_EDITORIAL = {
       },
       {
         name: 'Intimidation',
-        desc: 'Frightening opponents, extracting information during an interrogation, and imposing a -2 defense penalty by demoralizing in combat.'
+        desc: 'Frightening opponents, coercing cooperation, and demoralizing targets in combat (inflicting Impaired -2 on checks, or Disabled -5 on 4+ degrees).'
       },
       {
         name: 'Persuasion',

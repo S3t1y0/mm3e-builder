@@ -41,25 +41,20 @@ export function calculateEffectCost(effect, activationCost = 0) {
   let basePointCost = 0;
   let divisor = null;
 
-  // Enhanced Trait (Skills) rule: 1 PP per 2 ranks (0.5 PP/Rank per skill)
+  // Enhanced Trait (Skills) rule: 1 PP per 2 ranks (ratio 1:2, step 0 on PP:R ladder per skill)
   if (norm.baseEffect === 'Enhanced Trait' && norm.config?.traitCategory === 'skills') {
     const targets = Array.isArray(norm.config?.selectedTraits) && norm.config.selectedTraits.length > 0
       ? norm.config.selectedTraits
       : [norm.config?.traitName || 'Acrobatics'];
     const skillCount = targets.length;
-    const basePerRank = 0.5 * skillCount;
-    const effectivePerRank = basePerRank + perRankModifier;
-    if (perRankModifier === 0) {
-      basePointCost = Math.ceil(basePerRank * norm.ranks);
+    const totalRanks = skillCount * norm.ranks;
+    const step = Math.round(perRankModifier);
+    if (step >= 1) {
+      basePointCost = step * totalRanks;
+      divisor = null;
     } else {
-      if (effectivePerRank >= 1) {
-        basePointCost = Math.ceil(effectivePerRank * norm.ranks);
-      } else if (effectivePerRank > 0) {
-        basePointCost = Math.ceil(effectivePerRank * norm.ranks);
-      } else {
-        divisor = Math.max(2, Math.round(2 - effectivePerRank));
-        basePointCost = Math.ceil(norm.ranks / divisor);
-      }
+      divisor = 2 - step;
+      basePointCost = Math.ceil(totalRanks / divisor);
     }
   } else if (netPerRank >= 1) {
     basePointCost = netPerRank * norm.ranks;
@@ -68,11 +63,15 @@ export function calculateEffectCost(effect, activationCost = 0) {
     basePointCost = Math.ceil(norm.ranks / divisor);
   }
 
+  const effectiveNetPerRank = (norm.baseEffect === 'Enhanced Trait' && norm.config?.traitCategory === 'skills')
+    ? (divisor ? 0 : Math.round(perRankModifier) * (Array.isArray(norm.config?.selectedTraits) && norm.config.selectedTraits.length > 0 ? norm.config.selectedTraits.length : 1))
+    : netPerRank;
+
   const calculatedTotal = basePointCost + flatTotal;
   const finalTotal = Math.max(1, calculatedTotal);
 
   return {
-    netPerRank,
+    netPerRank: effectiveNetPerRank,
     basePointCost,
     flatTotal,
     totalCost: finalTotal,
@@ -102,10 +101,10 @@ export function calculateComponentCost(baseCostOrEffect, ranks = 1, extras = [],
  */
 export function calculateDeviceDiscount(subtotalPP, deviceType = 'none') {
   if (deviceType === 'removable') {
-    return Math.floor(subtotalPP / 5) * 1;
+    return Math.round(subtotalPP / 5) * 1;
   }
   if (deviceType === 'easily_removable') {
-    return Math.floor(subtotalPP / 5) * 2;
+    return Math.round(subtotalPP / 5) * 2;
   }
   return 0;
 }
@@ -129,9 +128,12 @@ export function calculatePowerTotalCost(rawPower) {
         subLinkedCost += calculateEffectCost(linked, 0).totalCost;
       }
       let subAltCost = 0;
+      let hasDynamicSlot = false;
       for (const alt of (sub.alternateEffects || [])) {
+        if (alt.isDynamic) hasDynamicSlot = true;
         subAltCost += alt.isDynamic ? 2 : 1;
       }
+      if (hasDynamicSlot) subAltCost += 1; // +1 PP to make base effect Dynamic
       subPowersSum += subMainCost + subLinkedCost + subAltCost;
     }
 
@@ -154,9 +156,12 @@ export function calculatePowerTotalCost(rawPower) {
         itemLinkedCost += calculateEffectCost(linked, 0).totalCost;
       }
       let itemAltCost = 0;
+      let hasDynamicSlot = false;
       for (const alt of (item.alternateEffects || [])) {
+        if (alt.isDynamic) hasDynamicSlot = true;
         itemAltCost += alt.isDynamic ? 2 : 1;
       }
+      if (hasDynamicSlot) itemAltCost += 1; // +1 PP to make base effect Dynamic
       compoundSum += itemMainCost + itemLinkedCost + itemAltCost;
     }
     let sharedFlatTotal = Number(power.activationCost) || 0;
@@ -175,11 +180,14 @@ export function calculatePowerTotalCost(rawPower) {
     linkedCost += calculateEffectCost(linked, 0).totalCost;
   }
 
-  // Alternate effects: +1 PP each for standard, +2 PP for dynamic
+  // Alternate effects: +1 PP each for standard, +2 PP for dynamic (+1 PP for base effect if array is dynamic)
   let alternateCost = 0;
+  let hasDynamicSlot = false;
   for (const alt of power.alternateEffects) {
+    if (alt.isDynamic) hasDynamicSlot = true;
     alternateCost += alt.isDynamic ? 2 : 1;
   }
+  if (hasDynamicSlot) alternateCost += 1;
 
   let subtotalRaw = mainCost + linkedCost + alternateCost;
   if (power.activationCost) {
@@ -230,7 +238,9 @@ export function calculatePowerDetailedBreakdown(rawPower) {
         };
       }) : [];
 
-      const subAlternateCost = subAlternateBreakdowns.reduce((sum, item) => sum + item.slotCost, 0);
+      const subHasDynamic = subAlternateBreakdowns.some(item => item.isDynamic);
+      const subDynamicBaseCost = subHasDynamic ? 1 : 0;
+      const subAlternateCost = subAlternateBreakdowns.reduce((sum, item) => sum + item.slotCost, 0) + subDynamicBaseCost;
       const subArrayCapacity = subMainCost + subLinkedCost;
       const highestSlotCost = subAlternateBreakdowns.reduce((max, s) => Math.max(max, s.effectCost), 0);
       const isArrayOverflow = isSubArray && highestSlotCost > subArrayCapacity;
@@ -332,7 +342,9 @@ export function calculatePowerDetailedBreakdown(rawPower) {
         };
       }) : [];
 
-      const subAlternateCost = subAlternateBreakdowns.reduce((sum, item) => sum + item.slotCost, 0);
+      const subHasDynamic = subAlternateBreakdowns.some(item => item.isDynamic);
+      const subDynamicBaseCost = subHasDynamic ? 1 : 0;
+      const subAlternateCost = subAlternateBreakdowns.reduce((sum, item) => sum + item.slotCost, 0) + subDynamicBaseCost;
       const subArrayCapacity = subMainCost + subLinkedCost;
       const highestSlotCost = subAlternateBreakdowns.reduce((max, s) => Math.max(max, s.effectCost), 0);
       const isArrayOverflow = isSubArray && highestSlotCost > subArrayCapacity;
@@ -454,7 +466,9 @@ export function calculatePowerDetailedBreakdown(rawPower) {
       effectCost: combinedSlotValue
     };
   });
-  const alternateCost = alternateBreakdowns.reduce((sum, item) => sum + item.slotCost, 0);
+  const hasDynamic = alternateBreakdowns.some(item => item.isDynamic);
+  const dynamicBaseCost = hasDynamic ? 1 : 0;
+  const alternateCost = alternateBreakdowns.reduce((sum, item) => sum + item.slotCost, 0) + dynamicBaseCost;
 
   const subtotalBeforeActivation = mainCost + linkedCost + alternateCost;
   const rawSubtotal = Math.max(1, subtotalBeforeActivation + (power.activationCost || 0));
@@ -465,9 +479,9 @@ export function calculatePowerDetailedBreakdown(rawPower) {
   // In M&M 3e, the primary power suite budget capacity is the full value of the primary power
   // (Main Effect + its Linked Effects)
   const primarySuiteCapacity = mainCost + linkedCost;
-  const netLabel = mainBreakdown.netPerRank >= 1
+  const netLabel = (!mainBreakdown.divisor && mainBreakdown.netPerRank >= 1)
     ? `${mainBreakdown.netPerRank} PP/Rank × ${power.mainEffect.ranks} Ranks`
-    : `1 PP / ${mainBreakdown.divisor} Ranks (${mainBreakdown.basePointCost} PP)`;
+    : `1 PP / ${mainBreakdown.divisor || 2} Ranks (${mainBreakdown.basePointCost} PP)`;
 
   let formulaString = `Main: [${netLabel}`;
   if (mainBreakdown.flatTotal !== 0) {
@@ -867,7 +881,16 @@ export function resolveEffectRangeDetails(rawEffect) {
   } else if (currentRange === 'Personal') {
     distanceDisplay = 'Personal (Self)';
   } else if (currentRange === 'Rank') {
-    distanceDisplay = `Rank Range: ${formatMeasurementDistance(effectRanks)}`;
+    const baseName = String(rawEffect.baseEffect || rawEffect.name || '').trim().toLowerCase();
+    if (baseName === 'communication') {
+      const commRanges = { 1: '100 feet', 2: '1 mile', 3: 'Statewide / small nation', 4: 'Worldwide' };
+      distanceDisplay = `Communication Range: ${effectRanks >= 5 ? 'Unlimited' : (commRanges[effectRanks] || '100 feet')}`;
+    } else if (baseName === 'environment') {
+      const envRank = Math.max(0, effectRanks - 1);
+      distanceDisplay = `Radius: ${formatMeasurementDistance(envRank)} (Distance Rank ${envRank})`;
+    } else {
+      distanceDisplay = `Rank Range: ${formatMeasurementDistance(effectRanks)}`;
+    }
   } else {
     distanceDisplay = currentRange;
   }
@@ -929,7 +952,7 @@ export function resolveEffectRangeDetails(rawEffect) {
  * Area or Perception attacks have NO attack check, so:
  *   Effect Rank <= Power Level
  */
-export function calculatePowerCombatMetrics(rawPower, heroPL = 10, abilities = {}, skills = [], targetEffect = null) {
+export function calculatePowerCombatMetrics(rawPower, heroPL = 10, abilities = {}, skills = [], targetEffect = null, advantages = []) {
   const power = normalizePower(rawPower);
 
   // Resolve effective target effect:
@@ -961,7 +984,7 @@ export function calculatePowerCombatMetrics(rawPower, heroPL = 10, abilities = {
 
   const isMoveObjectDamaging = effect.baseEffect === 'Move Object' && effect.extras.some(e => e.name === 'Damaging');
   const hasAttackExtra = effect.extras.some(e => (e.name || '').toLowerCase() === 'attack');
-  const isOffensive = ['Damage', 'Blast', 'Affliction', 'Weaken', 'Nullify', 'Mind Reading', 'Mind Control'].includes(effect.baseEffect) || isMoveObjectDamaging || hasAttackExtra;
+  const isOffensive = ['Damage', 'Blast', 'Affliction', 'Weaken', 'Nullify', 'Mind Reading', 'Mind Control', 'Move Object'].includes(effect.baseEffect) || isMoveObjectDamaging || hasAttackExtra;
   const isArea = effect.extras.some(e => e.name === 'Area');
   const isPerception = rangeDetails.isPerception;
   const isClose = rangeDetails.isClose;
@@ -975,6 +998,11 @@ export function calculatePowerCombatMetrics(rawPower, heroPL = 10, abilities = {
 
   const modAttackBonus = (accurateRanks * 2) - (inaccurateRanks * 2);
 
+  const advList = Array.isArray(advantages) ? advantages : [];
+  const getAdvRanks = (advName) => advList
+    .filter(a => (a.name || '').trim().toLowerCase() === advName.toLowerCase())
+    .reduce((sum, a) => sum + (Number(a.ranks) || 1), 0);
+
   let baseBonus = 0;
   let attackType = 'Close Attack';
 
@@ -984,7 +1012,7 @@ export function calculatePowerCombatMetrics(rawPower, heroPL = 10, abilities = {
     attackType = 'Perception (Automatic hit, no attack roll)';
   } else if (isClose) {
     attackType = 'Close Attack';
-    baseBonus = Number(abilities.FGT) || 0;
+    baseBonus = (Number(abilities.FGT) || 0) + getAdvRanks('Close Attack');
     const isThrown = /thrown/i.test(power.name || '') || /thrown/i.test(effect.name || '') || effect.extras.some(e => /thrown/i.test(e.name || ''));
     const attackContext = {
       name: effect.name || power.name,
@@ -999,7 +1027,7 @@ export function calculatePowerCombatMetrics(rawPower, heroPL = 10, abilities = {
     baseBonus += getCombatSkillBonus(skills, attackContext, false);
   } else {
     attackType = 'Ranged Attack';
-    baseBonus = Number(abilities.DEX) || 0;
+    baseBonus = (Number(abilities.DEX) || 0) + getAdvRanks('Ranged Attack');
     const isThrown = /thrown/i.test(power.name || '') || /thrown/i.test(effect.name || '') || effect.extras.some(e => /thrown/i.test(e.name || ''));
     const attackContext = {
       name: effect.name || power.name,
@@ -1034,8 +1062,8 @@ export function calculatePowerCombatMetrics(rawPower, heroPL = 10, abilities = {
     const resDefense = effect.config?.resistance || effect.resistance || 'Fortitude';
     dcDescription = `DC ${dc} vs ${resDefense}`;
   } else if (effect.baseEffect === 'Nullify') {
-    dc = 10 + effect.ranks;
-    dcDescription = `DC ${dc} vs Will`;
+    dc = null;
+    dcDescription = `Opposed: Nullify ${effect.ranks} vs Effect Rank or Will`;
   } else if (isOffensive || hasAttackExtra || (effect.resistance && effect.resistance.toLowerCase() !== 'none' && effect.resistance !== '-')) {
     dc = 10 + effect.ranks;
     const resDefense = effect.resistance || 'Dodge or Will';
@@ -1055,13 +1083,13 @@ export function calculatePowerCombatMetrics(rawPower, heroPL = 10, abilities = {
 
   if (isOffensive) {
     if (isArea || isPerception) {
-      // Area / Perception attacks cannot trade off; max rank is PL
+      // Area / Perception attacks cannot trade off; max rank is PL (including Strength for Strength-based Damage)
       maxAllowed = heroPL;
-      currentTotal = effect.ranks;
+      currentTotal = effectiveRank;
       if (currentTotal > maxAllowed) {
         isCompliant = false;
         exceededBy = currentTotal - maxAllowed;
-        warningMessage = `Rank ${effect.ranks} exceeds PL ${heroPL} limit (Max Rank ${maxAllowed} for Area/Perception attacks)`;
+        warningMessage = `Rank ${effectiveRank} exceeds PL ${heroPL} limit (Max Rank ${maxAllowed} for Area/Perception attacks)`;
       }
     } else {
       // Standard attack roll: Attack Bonus + Effect Rank <= 2 * PL
@@ -1070,7 +1098,7 @@ export function calculatePowerCombatMetrics(rawPower, heroPL = 10, abilities = {
       if (currentTotal > maxAllowed) {
         isCompliant = false;
         exceededBy = currentTotal - maxAllowed;
-        warningMessage = `Attack (+${finalAttackBonus}) + Rank (${effect.ranks}) = ${currentTotal}, exceeding PL ${heroPL} cap of ${maxAllowed} by ${exceededBy}!`;
+        warningMessage = `Attack (+${finalAttackBonus}) + Rank (${effectiveRank}) = ${currentTotal}, exceeding PL ${heroPL} cap of ${maxAllowed} by ${exceededBy}!`;
       }
     }
   }

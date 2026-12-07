@@ -1,7 +1,7 @@
 <template>
       <div  class="config-body config-illusion">
       <div class="illusion-intro">
-        <span>Select sensory impressions affected. Base cost is <strong>1 PP per Rank per sense type</strong> (1 to 5 PP/Rank).</span>
+        <span>Select sensory impressions affected (<strong>1 PP/Rank</strong> per sense type; <strong>Visual counts as 2 sense types</strong>; max 5 PP/Rank for all senses).</span>
       </div>
       <div class="illusion-senses-grid">
         <div
@@ -17,7 +17,7 @@
           <div class="sense-text-col">
             <div class="sense-name-row">
               <span class="sense-name">{{ s.name }}</span>
-              <span class="sense-badge">+1 PP/R</span>
+              <span class="sense-badge">+{{ s.cost || 1 }} PP/R</span>
             </div>
             <p class="sense-desc">{{ s.desc }}</p>
           </div>

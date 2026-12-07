@@ -64,7 +64,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 
 const props = defineProps({
   effect: { type: Object, required: true },
@@ -76,26 +76,41 @@ const emit = defineEmits(['update']);
 function updateConfig() {
   emit('update');
 }
-  
-const currentWeakenCategory = ref('abilities');
+
+const initialIsBroad = (props.effect?.extras || []).some(e => (e.name || '').toLowerCase() === 'broad');
+const currentWeakenCategory = ref(initialIsBroad ? 'broad' : 'abilities');
 
 function formatWeakenCatLabel(key) {
   switch (key) {
     case 'abilities': return 'Abilities';
     case 'defenses': return 'Defenses';
-    case 'broad': return 'Broad Descriptor';
+    case 'broad': return 'Broad (+1 PP/R)';
     default: return key;
   }
 }
 
 function selectWeakenCategory(catKey) {
   currentWeakenCategory.value = catKey;
+  props.effect.extras = Array.isArray(props.effect.extras) ? props.effect.extras : [];
+  if (catKey === 'broad') {
+    if (!props.effect.extras.some(e => (e.name || '').toLowerCase() === 'broad')) {
+      props.effect.extras.push({
+        name: 'Broad',
+        type: 'per_rank',
+        cost: 1,
+        hasRanks: false,
+        _autoAddedByWeaken: true
+      });
+    }
+  } else {
+    props.effect.extras = props.effect.extras.filter(e => !(e._autoAddedByWeaken && (e.name || '').toLowerCase() === 'broad'));
+  }
   const list = cfg.value.traitCategories?.[catKey] || [];
   if (list.length > 0 && !list.includes(props.effect.config?.traitName)) {
     props.effect.config = props.effect.config || {};
     props.effect.config.traitName = list[0];
-    updateConfig();
   }
+  updateConfig();
 }
 
 function selectWeakenTrait(trait) {

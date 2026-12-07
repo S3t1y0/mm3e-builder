@@ -158,7 +158,7 @@
         </div>
         <div v-if="isStaAbsent" class="def-absent-notice">
           <i class="ri-shield-check-line"></i>
-          <span>Absent Stamina: Immune to Fortitude effects. Cannot buy ranks.</span>
+          <span>Absent Stamina: No Fortitude defense. Cannot buy ranks (Constructs buy Immunity 30 separately).</span>
         </div>
         <div v-else class="def-stepper-row">
           <label class="def-label">Bought Ranks (1 PP/ea):</label>
@@ -217,7 +217,7 @@
             </div>
             <div class="tabular-nums" style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.2rem;">
               Base STA: <strong style="color: #fff;">{{ isStaAbsent ? '- (0)' : (heroStore.effectiveAbilities?.STA ?? 0) }}</strong> &bull;
-              <span style="white-space: nowrap;">Powers/Armor: <strong style="color: #fff;">+{{ heroStore.protectionBonus || 0 }}</strong></span>
+              <span style="white-space: nowrap;">Powers/Armor (Highest): <strong style="color: #fff;">+{{ Math.max(heroStore.protectionBonus || 0, heroStore.equipmentArmorBonus || 0) }}</strong></span>
             </div>
           </div>
         </div>
@@ -244,24 +244,24 @@ const singleWillCap = computed(() => heroStore.character.powerLevel || 10);
 const maxCap = computed(() => (heroStore.character.powerLevel || 10) * 2);
 
 const dodgeTotal = computed(() => {
-  return heroStore.defenseTotals?.DODGE ?? ((heroStore.effectiveAbilities?.AGL || 0) + (heroStore.character.defensesBought?.DODGE || 0));
+  return heroStore.defenseTotals?.DODGE ?? 0;
 });
 
 const parryTotal = computed(() => {
-  return heroStore.defenseTotals?.PARRY ?? ((heroStore.effectiveAbilities?.FGT || 0) + (heroStore.character.defensesBought?.PARRY || 0));
+  return heroStore.defenseTotals?.PARRY ?? 0;
 });
 
 const fortitudeTotal = computed(() => {
   if (isStaAbsent.value) return null;
-  return heroStore.defenseTotals?.FORTITUDE ?? ((heroStore.effectiveAbilities?.STA || 0) + (heroStore.character.defensesBought?.FORTITUDE || 0));
+  return heroStore.defenseTotals?.FORTITUDE ?? 0;
 });
 
 const willTotal = computed(() => {
-  return heroStore.defenseTotals?.WILL ?? ((heroStore.effectiveAbilities?.AWE || 0) + (heroStore.character.defensesBought?.WILL || 0));
+  return heroStore.defenseTotals?.WILL ?? 0;
 });
 
 const toughnessTotal = computed(() => {
-  return heroStore.defenseTotals?.TOUGHNESS ?? ((heroStore.effectiveAbilities?.STA || 0) + (heroStore.protectionBonus || 0));
+  return heroStore.defenseTotals?.TOUGHNESS ?? 0;
 });
 
 function isCapExceeded(val) {

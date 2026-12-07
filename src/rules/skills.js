@@ -73,7 +73,7 @@ export const SKILLS = [
     category: 'Mental',
     trainedOnly: true,
     actionType: 'Extended (Area)',
-    traits: ['Trained Only', 'Requires Tools'],
+    traits: ['Trained Only'],
     desc: 'Gathering clues, research, and deductive reasoning.'
   },
   {
@@ -90,7 +90,7 @@ export const SKILLS = [
     ability: 'PRE',
     category: 'Interaction',
     trainedOnly: false,
-    actionType: '1 Minute+',
+    actionType: 'Standard+',
     traits: ['Interaction'],
     desc: 'Diplomacy, negotiation, and inspiring trust.'
   },
@@ -111,7 +111,7 @@ export const SKILLS = [
     category: 'Physical',
     trainedOnly: true,
     actionType: 'Standard',
-    traits: ['Trained Only', 'Manipulation', 'Requires Tools'],
+    traits: ['Trained Only', 'Manipulation'],
     desc: 'Pickpocketing, card tricks, and concealing objects.'
   },
   {
