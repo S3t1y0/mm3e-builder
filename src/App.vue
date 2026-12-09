@@ -132,7 +132,7 @@
             <div class="dropdown-section-label">Roll20 VTT Extension</div>
 
             <a
-              href="https://drive.google.com/drive/folders/1tflkEmJ_PO4pA3uryxj_2uIo3ROJYfQ4?usp=drive_link"
+              href="https://github.com/S3t1y0/mm3e-builder/releases/download/extension-v2.1.0/mm3e-extension-vue.rar"
               target="_blank"
               rel="noopener noreferrer"
               class="dropdown-item"

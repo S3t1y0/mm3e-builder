@@ -264,13 +264,13 @@ The compiled output in `dist/` contains static HTML, CSS, and JavaScript files s
 The companion Chrome extension forwards dice rolls, power checks, and damage routines from this builder directly into Roll20 campaign chat.
 
 Download link:
-- [MM3e Roll20 Companion Extension (Google Drive)](https://drive.google.com/drive/folders/1tflkEmJ_PO4pA3uryxj_2uIo3ROJYfQ4?usp=sharing)
+- [MM3e Roll20 Companion Extension v2.1.0 (GitHub Release)](https://github.com/S3t1y0/mm3e-builder/releases/download/extension-v2.1.0/mm3e-extension-vue.rar) ([Release Notes](https://github.com/S3t1y0/mm3e-builder/releases/tag/extension-v2.1.0))
 
 ### Installation Guide
 
 1. **Download and Extract**:
-   - Download the extension files from the Google Drive link.
-   - Extract the `.zip` archive into a folder on your drive (e.g., `Documents/mm3e-extension`). Do not delete this folder after installation, as Chrome loads extension files directly from this directory.
+   - Download `mm3e-extension-vue.rar` from the GitHub Release link above.
+   - Extract the `.rar` archive into a folder on your drive (e.g., `Documents/mm3e-extension`). Do not delete this folder after installation, as Chrome loads extension files directly from this directory.
 
 2. **Open Extensions Manager**:
    - In Google Chrome, navigate to `chrome://extensions/` in the address bar.
