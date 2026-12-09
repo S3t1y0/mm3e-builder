@@ -80,10 +80,6 @@
             <div>Effect: <strong>{{ power.mainEffect?.name }} (Rank {{ power.mainEffect?.ranks }})</strong></div>
             <div style="margin-top: 0.2rem;">Range: {{ power.mainEffect?.range }} • Action: {{ power.mainEffect?.action }}</div>
           </div>
-
-          <div v-if="power.activation && power.activation !== 'none'" style="margin-top: 0.35rem; font-size: 0.74rem; color: #fbbf24;">
-            <i class="ri-timer-flash-line"></i> Activation: <strong>{{ power.activation === 'move' ? 'Move Action (-1 PP)' : 'Standard Action (-2 PP)' }}</strong>
-          </div>
         </div>
 
         <div class="power-card-actions">

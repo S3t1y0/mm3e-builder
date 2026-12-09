@@ -56,22 +56,6 @@
               <span class="atk-title">{{ atk.name }}</span>
               <span v-if="atk.source && atk.source !== atk.name" class="atk-source-tag">({{ atk.source }})</span>
             </div>
-            <div
-              v-if="((atk.isCompoundLinked || atk.isLinkedCombo) && atk.linkedTargets?.length > 1) || atk.isPowerDisabled || atk.isStandby"
-              class="atk-meta-row"
-            >
-              <span v-if="(atk.isCompoundLinked || atk.isLinkedCombo) && atk.linkedTargets?.length > 1" class="atk-linked-badge">
-                <i class="ri-git-merge-line"></i> LINKED COMBO
-              </span>
-              <span
-                v-if="atk.isPowerDisabled || atk.isStandby"
-                class="atk-status-pill"
-                :class="atk.isPowerDisabled ? 'status-disabled' : 'status-standby'"
-              >
-                <i :class="atk.isPowerDisabled ? 'ri-shut-down-line' : 'ri-time-line'"></i>
-                <span>{{ atk.isPowerDisabled ? 'OFFLINE' : 'STANDBY' }}</span>
-              </span>
-            </div>
           </div>
 
           <!-- Roll Action Buttons -->
@@ -122,18 +106,6 @@
               <span class="spec-val bonus">
                 {{ atk.rollBonus !== null ? (getEffectiveAttackBonus(atk) >= 0 ? `+${getEffectiveAttackBonus(atk)}` : getEffectiveAttackBonus(atk)) : 'Auto / Area' }}
               </span>
-              <span
-                v-if="getAttackPenaltyTag(atk) !== null"
-                class="atk-penalty-tag"
-              >
-                {{ getAttackPenaltyTag(atk) }} Cond
-              </span>
-              <span
-                v-if="atk.rollBonus !== null && getAttackAdvBonus(atk) > 0"
-                class="atk-adv-tag"
-              >
-                +{{ getAttackAdvBonus(atk) }} Adv
-              </span>
             </div>
           </div>
 
@@ -173,16 +145,6 @@
               <div class="summary-text-wrap">
                 <span class="summary-label">Effect:</span>
                 <span class="summary-value">{{ atk.summaryText || `${atk.effectName} (DC ${atk.dc} vs ${atk.resistance})` }}</span>
-              </div>
-              <!-- Tactical Modifiers Badges -->
-              <div v-if="atk.tacticalModifiers?.length" class="summary-tag-chips">
-                <span
-                  v-for="mod in atk.tacticalModifiers"
-                  :key="mod.name"
-                  class="summary-tactical-chip"
-                >
-                  {{ mod.badge || mod.name }}
-                </span>
               </div>
             </div>
           </div>
@@ -434,15 +396,6 @@ function getEffectiveAttackBonus(atk) {
     }
   }
   return bonus;
-}
-
-function getAttackPenaltyTag(atk) {
-  if (atk.rollBonus === null || atk.rollBonus === undefined) return null;
-  const cond = heroStore.conditionModifiers;
-  if (!cond) return null;
-  const pen = atk.range === 'Close' ? cond.closeAttackPenalty : cond.rangedAttackPenalty;
-  if (pen === 0) return null;
-  return pen;
 }
 
 function isAttackDisabled(atk) {
@@ -723,47 +676,6 @@ function handleTurnOnAndRoll(atk) {
   color: #ddd6fe;
 }
 
-.atk-linked-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  font-size: 0.62rem;
-  font-weight: 800;
-  color: #2dd4bf;
-  background: rgba(20, 184, 166, 0.12);
-  border: 1px solid rgba(20, 184, 166, 0.35);
-  padding: 0.08rem 0.42rem;
-  border-radius: var(--radius-xs);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.atk-status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  font-size: 0.65rem;
-  font-weight: 800;
-  padding: 0.1rem 0.45rem;
-  border-radius: var(--radius-pill);
-}
-
-.status-active {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
-}
-
-.status-standby {
-  background: rgba(245, 158, 11, 0.15);
-  color: #fbbf24;
-}
-
-.status-disabled {
-  background: rgba(100, 116, 139, 0.15);
-  color: #94a3b8;
-  border: 1px solid rgba(148, 163, 184, 0.25);
-}
-
 .atk-roll-actions {
   display: flex;
   align-items: center;
@@ -1013,17 +925,6 @@ function handleTurnOnAndRoll(atk) {
   gap: 0.35rem;
 }
 
-.atk-adv-tag {
-  font-size: 0.6rem;
-  font-weight: 800;
-  color: #fbbf24;
-  background: rgba(245, 158, 11, 0.15);
-  border: 1px solid rgba(245, 158, 11, 0.35);
-  padding: 0.05rem 0.32rem;
-  border-radius: 3px;
-  letter-spacing: 0.02em;
-}
-
 .atk-action-warning {
   display: flex;
   align-items: center;
@@ -1045,19 +946,6 @@ function handleTurnOnAndRoll(atk) {
   background: rgba(245, 158, 11, 0.12);
   border: 1px solid rgba(245, 158, 11, 0.3);
   color: #fcd34d;
-}
-
-.atk-penalty-tag {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 800;
-  color: #f87171;
-  background: rgba(239, 68, 68, 0.14);
-  border: 1px solid rgba(239, 68, 68, 0.32);
-  padding: 0.05rem 0.32rem;
-  border-radius: 3px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
 }
 
 /* Effect Summary Strip */
@@ -1148,23 +1036,6 @@ function handleTurnOnAndRoll(atk) {
 .summary-value {
   color: var(--text-primary);
   font-weight: 600;
-}
-
-.summary-tag-chips {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  flex-wrap: wrap;
-}
-
-.summary-tactical-chip {
-  font-size: 0.62rem;
-  font-weight: 700;
-  padding: 0.08rem 0.38rem;
-  border-radius: 3px;
-  background: rgba(0, 111, 184, 0.12);
-  color: #93c5fd;
-  border: 1px solid rgba(0, 111, 184, 0.28);
 }
 
 /* Button Toggle Effects (Touch Target 44px via ::after) */

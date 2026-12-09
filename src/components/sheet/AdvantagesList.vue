@@ -135,8 +135,11 @@
           </div>
         </div>
 
-        <!-- Meta Bar: Category, Cost & Compact Rank Stepper -->
-        <div class="adv-card-meta">
+        <!-- Meta Bar: Show only for Power-granted, Custom, or Ranked traits -->
+        <div
+          v-if="adv.isCustom || adv.isPowerGranted || adv.hasPowerBonus || isAdvRanked(adv.name)"
+          class="adv-card-meta"
+        >
           <div class="adv-meta-tags">
             <span v-if="adv.isCustom" class="adv-cat-tag custom">
               <i class="ri-medal-line"></i> Custom
@@ -144,10 +147,7 @@
             <span v-else-if="adv.isPowerGranted" class="adv-cat-tag power">
               <i class="ri-flashlight-line"></i> Enhanced Trait
             </span>
-            <span v-else class="adv-cat-tag" :class="getAdvCategory(adv).toLowerCase()">
-              {{ getAdvCategory(adv) }}
-            </span>
-            <span class="adv-cost-tag">
+            <span v-if="adv.naturalRanks > 1 || adv.hasPowerBonus" class="adv-cost-note">
               {{ adv.naturalRanks }} PP{{ adv.hasPowerBonus ? ` (+${adv.enhancedRanks}p)` : '' }}
             </span>
           </div>
@@ -814,13 +814,9 @@ function broadcastAdvantage(adv) {
   border: 1px solid rgba(56, 189, 248, 0.35);
 }
 
-.adv-cost-tag {
-  font-size: 0.64rem;
-  font-weight: 800;
-  padding: 0.08rem 0.38rem;
-  border-radius: var(--radius-xs);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+.adv-cost-note {
+  font-size: 0.68rem;
+  font-weight: 700;
   color: var(--text-secondary);
   font-family: var(--font-mono, monospace);
 }

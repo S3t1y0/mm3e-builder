@@ -148,32 +148,20 @@
           </div>
         </div>
 
-        <!-- TACTICAL SUMMARY CHIPS -->
-        <div v-if="isWeapon(item)" class="tactical-chips-row">
-          <span class="tactical-chip atk-chip tabular-nums">
-            <i class="ri-dice-line"></i> Atk +{{ getWeaponAttackBonus(item) }}
-          </span>
-          <span class="tactical-chip dc-chip tabular-nums">
-            DC {{ getWeaponDC(item) }} {{ getWeaponResistance(item) }}
-          </span>
-          <span class="tactical-chip range-chip">
-            {{ getWeaponRange(item) }}
-          </span>
-          <span v-if="item.weapon?.crit" class="tactical-chip crit-chip tabular-nums">
-            Crit {{ item.weapon.crit }}
-          </span>
+        <!-- TACTICAL SUMMARY SPECS -->
+        <div v-if="isWeapon(item)" class="tactical-specs-line tabular-nums">
+          <span class="spec-atk"><i class="ri-dice-line"></i> Atk +{{ getWeaponAttackBonus(item) }}</span>
+          <span>&bull; DC {{ getWeaponDC(item) }} {{ getWeaponResistance(item) }}</span>
+          <span>&bull; {{ getWeaponRange(item) }}</span>
+          <span v-if="item.weapon?.crit">&bull; Crit {{ item.weapon.crit }}</span>
         </div>
 
-        <div v-else-if="isShield(item)" class="tactical-chips-row">
-          <span class="tactical-chip shield-chip tabular-nums">
-            <i class="ri-shield-line"></i> +{{ getShieldBonus(item) }} Active Defense (Dodge & Parry)
-          </span>
+        <div v-else-if="isShield(item)" class="tactical-specs-line tabular-nums">
+          <i class="ri-shield-line"></i> +{{ getShieldBonus(item) }} Active Defense (Dodge &amp; Parry)
         </div>
 
-        <div v-else-if="isArmor(item)" class="tactical-chips-row">
-          <span class="tactical-chip armor-chip tabular-nums">
-            <i class="ri-shield-check-line"></i> +{{ getArmorProtection(item) }} Protection
-          </span>
+        <div v-else-if="isArmor(item)" class="tactical-specs-line tabular-nums">
+          <i class="ri-shield-check-line"></i> +{{ getArmorProtection(item) }} Protection
         </div>
 
         <!-- ITEM DESCRIPTION -->
@@ -547,48 +535,23 @@ const {
   padding: 0.2rem 0.5rem;
 }
 
-/* Tactical Chips */
-.tactical-chips-row {
+/* Tactical Specs Line */
+.tactical-specs-line {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 0.35rem;
-}
-
-.tactical-chip {
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 0.2rem 0.5rem;
-  border-radius: var(--radius-xs);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-color);
+  font-size: 0.74rem;
+  font-weight: 600;
   color: var(--text-secondary);
 }
 
-.atk-chip {
-  background: rgba(239, 68, 68, 0.12);
-  border-color: rgba(239, 68, 68, 0.3);
-  color: #f87171;
-}
-
-.dc-chip {
-  background: rgba(245, 158, 11, 0.12);
-  border-color: rgba(245, 158, 11, 0.3);
-  color: #fbbf24;
-}
-
-.armor-chip {
-  background: rgba(16, 185, 129, 0.12);
-  border-color: rgba(16, 185, 129, 0.3);
-  color: #34d399;
-}
-
-.shield-chip {
-  background: rgba(14, 165, 233, 0.12);
-  border-color: rgba(56, 189, 248, 0.3);
-  color: #38bdf8;
+.spec-atk {
+  color: #fca5a5;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
 }
 
 .item-desc {

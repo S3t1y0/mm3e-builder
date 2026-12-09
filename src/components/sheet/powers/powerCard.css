@@ -762,18 +762,6 @@
   letter-spacing: 0.01em;
 }
 
-.glance-rank-pill {
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: #7dd3fc;
-  background: rgba(56, 189, 248, 0.16);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  padding: 0.04rem 0.32rem;
-  border-radius: 3px;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.2;
-}
-
 .glance-spec-item i {
   color: #94a3b8;
   font-size: 0.82rem;
@@ -1763,15 +1751,6 @@
 
 .dossier-cost-tag.extra { color: #34d399; }
 .dossier-cost-tag.flaw { color: #f87171; }
-
-.dossier-rank-badge {
-  font-size: 0.65rem;
-  font-weight: 800;
-  background: rgba(255, 255, 255, 0.08);
-  padding: 0.1rem 0.35rem;
-  border-radius: var(--radius-xs);
-  color: var(--text-secondary);
-}
 
 .dossier-mod-desc {
   font-size: 0.8rem;

@@ -131,7 +131,6 @@
               </div>
               <strong class="res-card-name">
                 {{ item.name }}
-                <span v-if="item.isArray" class="array-tag-pill">Array</span>
               </strong>
             </div>
           </div>
@@ -188,7 +187,7 @@
           </button>
         </div>
 
-        <!-- Tactical Chips Row -->
+        <!-- Tactical Specs Summary -->
         <div v-if="isWeapon(item)" class="res-tactical-chips">
           <button
             type="button"
@@ -197,45 +196,24 @@
           >
             <i class="ri-dice-line"></i> Atk +{{ getWeaponAttackBonus(item) }}
           </button>
-          <span class="res-chip chip-dc">
-            DC {{ getWeaponDC(item) }} {{ getWeaponResistance(item) }}
-          </span>
-          <span class="res-chip chip-range">
-            {{ getWeaponRange(item) }}
-          </span>
-          <span v-if="getActiveItem(item).weapon?.crit" class="res-chip chip-crit">
-            Crit {{ getActiveItem(item).weapon.crit }}
-          </span>
-          <span v-for="tr in (getActiveItem(item).weapon?.traits || [])" :key="tr" class="res-chip chip-trait">
-            {{ tr }}
+          <span class="res-specs-line">
+            <span>DC {{ getWeaponDC(item) }} {{ getWeaponResistance(item) }}</span>
+            <span>&bull; {{ getWeaponRange(item) }}</span>
+            <span v-if="getActiveItem(item).weapon?.crit">&bull; Crit {{ getActiveItem(item).weapon.crit }}</span>
+            <span v-if="(getActiveItem(item).weapon?.traits || []).length">&bull; {{ getActiveItem(item).weapon.traits.join(', ') }}</span>
           </span>
         </div>
 
-        <div v-else-if="isShield(item)" class="res-tactical-chips">
-          <span class="res-chip chip-shield">
-            <i class="ri-shield-line"></i> +{{ getShieldBonus(item) }} Active Defense (Dodge & Parry)
-          </span>
+        <div v-else-if="isShield(item)" class="res-specs-line">
+          <i class="ri-shield-line"></i> +{{ getShieldBonus(item) }} Active Defense (Dodge &amp; Parry)
         </div>
 
-        <div v-else-if="isArmor(item)" class="res-tactical-chips">
-          <span class="res-chip chip-armor">
-            <i class="ri-shield-check-line"></i> +{{ getArmorProtection(item) }} Protection
-          </span>
-          <span v-if="getActiveItem(item).armor?.imperviousRank" class="res-chip chip-imperv">
-            Impervious {{ getActiveItem(item).armor.imperviousRank }}
-          </span>
+        <div v-else-if="isArmor(item)" class="res-specs-line">
+          <i class="ri-shield-check-line"></i> +{{ getArmorProtection(item) }} Protection<template v-if="getActiveItem(item).armor?.imperviousRank"> &bull; Impervious {{ getActiveItem(item).armor.imperviousRank }}</template>
         </div>
 
-        <div v-else-if="getActiveItem(item).vehicle || getActiveItem(item).type === 'Vehicle'" class="res-tactical-chips">
-          <span v-if="getActiveItem(item).vehicle?.size" class="res-chip chip-vehicle">Size: {{ getActiveItem(item).vehicle.size }}</span>
-          <span v-if="getActiveItem(item).vehicle?.speedMph" class="res-chip chip-vehicle">Speed: {{ getActiveItem(item).vehicle.speedMph }}</span>
-          <span v-if="getActiveItem(item).vehicle?.toughness" class="res-chip chip-vehicle">Tough: {{ getActiveItem(item).vehicle.toughness }}</span>
-        </div>
-
-        <div v-else-if="getActiveItem(item).hq || getActiveItem(item).type === 'Headquarters'" class="res-tactical-chips">
-          <span v-if="getActiveItem(item).hq?.size" class="res-chip chip-hq">Size: {{ getActiveItem(item).hq.size }}</span>
-          <span v-if="getActiveItem(item).hq?.toughness" class="res-chip chip-hq">Tough: {{ getActiveItem(item).hq.toughness }}</span>
-          <span v-if="getActiveItem(item).hq?.features?.length" class="res-chip chip-hq">{{ getActiveItem(item).hq.features.length }} Features</span>
+        <div v-else-if="(getActiveItem(item).hq || getActiveItem(item).type === 'Headquarters') && getActiveItem(item).hq?.features?.length" class="res-specs-line">
+          {{ getActiveItem(item).hq.features.length }} Features installed
         </div>
 
         <!-- Description -->
@@ -731,19 +709,16 @@ function exportRoll20(item) {
 .badge-subtle {
   font-size: 0.62rem;
   font-weight: 800;
-  padding: 0.08rem 0.4rem;
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 3px;
   color: #94a3b8;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
 }
 
-.badge-weapon { color: #f87171; background: rgba(248, 113, 113, 0.08); }
-.badge-armor { color: #60a5fa; background: rgba(96, 165, 250, 0.08); }
-.badge-gadget { color: #34d399; background: rgba(52, 211, 153, 0.08); }
-.badge-vehicle { color: #38bdf8; background: rgba(56, 189, 248, 0.08); }
-.badge-hq { color: #c084fc; background: rgba(192, 132, 252, 0.08); }
+.badge-weapon { color: #f87171; }
+.badge-armor { color: #60a5fa; }
+.badge-gadget { color: #34d399; }
+.badge-vehicle { color: #38bdf8; }
+.badge-hq { color: #c084fc; }
 
 .res-status-pill {
   font-size: 0.62rem;
@@ -883,40 +858,14 @@ function exportRoll20(item) {
   border-color: #ef4444;
 }
 
-.res-chip.chip-dc {
-  background: rgba(56, 189, 248, 0.1);
-  border-color: rgba(56, 189, 248, 0.25);
-  color: #7dd3fc;
-}
-
-.res-chip.chip-range {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.12);
-  color: #94a3b8;
-}
-
-.res-chip.chip-crit {
-  background: rgba(245, 158, 11, 0.1);
-  border-color: rgba(245, 158, 11, 0.3);
-  color: #fbbf24;
-}
-
-.res-chip.chip-trait {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.08);
-  color: #94a3b8;
-}
-
-.res-chip.chip-shield {
-  background: rgba(56, 189, 248, 0.12);
-  border-color: rgba(56, 189, 248, 0.3);
-  color: #38bdf8;
-}
-
-.res-chip.chip-armor {
-  background: rgba(52, 211, 153, 0.12);
-  border-color: rgba(52, 211, 153, 0.3);
-  color: #34d399;
+.res-specs-line {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #cbd5e1;
 }
 
 .res-chip.chip-imperv {
@@ -1208,20 +1157,6 @@ function exportRoll20(item) {
   background: rgba(14, 165, 233, 0.12);
   border-color: rgba(56, 189, 248, 0.3);
   color: #38bdf8;
-}
-
-.array-tag-pill {
-  font-size: 0.65rem;
-  font-weight: 800;
-  padding: 0.15rem 0.4rem;
-  border-radius: 4px;
-  background: rgba(192, 132, 252, 0.18);
-  border: 1px solid rgba(192, 132, 252, 0.4);
-  color: #d8b4fe;
-  font-family: var(--font-mono, monospace);
-  letter-spacing: 0.05em;
-  margin-left: 0.35rem;
-  vertical-align: middle;
 }
 
 .eq-array-mode-bar {

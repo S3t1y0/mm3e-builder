@@ -81,10 +81,6 @@
           <div class="dndb-conditions-row" role="region" aria-label="Combat Conditions">
             <!-- When healthy / no conditions active -->
             <div v-if="activeConditionItems.length === 0" class="cond-healthy-wrap">
-              <span class="cond-healthy-pill">
-                <i class="ri-shield-check-fill"></i>
-                <span>Unhindered</span>
-              </span>
               <button
                 type="button"
                 class="btn-cond-quick-add"

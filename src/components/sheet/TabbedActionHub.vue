@@ -10,7 +10,7 @@
       >
         <i class="ri-sword-line"></i>
         <span>Actions</span>
-        <span class="hub-tab-badge">{{ attacksCount }}</span>
+        <span v-if="attacksCount > 0" class="hub-tab-badge">{{ attacksCount }}</span>
       </button>
 
       <button
@@ -21,7 +21,7 @@
       >
         <i class="ri-fire-line"></i>
         <span>Powers</span>
-        <span class="hub-tab-badge">{{ powersCount }}</span>
+        <span v-if="powersCount > 0" class="hub-tab-badge">{{ powersCount }}</span>
       </button>
 
       <button
@@ -32,7 +32,7 @@
       >
         <i class="ri-medal-line"></i>
         <span>Advantages</span>
-        <span class="hub-tab-badge">{{ advantagesCount }}</span>
+        <span v-if="advantagesCount > 0" class="hub-tab-badge">{{ advantagesCount }}</span>
       </button>
 
       <button
@@ -43,7 +43,7 @@
       >
         <i class="ri-archive-line"></i>
         <span>Equipment</span>
-        <span class="hub-tab-badge">{{ equipmentCount }}</span>
+        <span v-if="equipmentCount > 0" class="hub-tab-badge">{{ equipmentCount }}</span>
       </button>
 
       <button

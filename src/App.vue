@@ -187,12 +187,10 @@
             </div>
             <div>
               <div class="hub-name-row">
-                <span>{{ heroStore.character.name || 'Hero Registry' }}</span>
-                <span class="badge badge-primary hub-badge">PL {{ heroStore.character.powerLevel }}</span>
-                <span v-if="heroStore.character.concept?.archetype" class="badge badge-secondary hub-badge">{{ heroStore.character.concept.archetype }}</span>
+                <span>{{ uiStore.activeTab === 'wizard' ? 'Character Builder' : 'SRD Rules Reference' }}</span>
               </div>
               <div class="hub-meta-desc">
-                {{ heroStore.character.identity || 'Secret Identity' }} &bull; {{ heroStore.character.player || 'Player' }} &bull; {{ heroStore.character.concept?.origin || 'Origin Unspecified' }}
+                <template v-if="heroStore.character.concept?.archetype">{{ heroStore.character.concept.archetype }} &bull; </template>{{ heroStore.character.identity || 'Secret Identity' }} &bull; {{ heroStore.character.player || 'Player' }} &bull; {{ heroStore.character.concept?.origin || 'Origin Unspecified' }}
               </div>
             </div>
           </div>
@@ -1021,9 +1019,6 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-}
-.hub-badge {
-  font-size: 0.7rem;
 }
 .hub-meta-desc {
   font-size: 0.78rem;

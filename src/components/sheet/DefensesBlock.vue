@@ -30,7 +30,11 @@
     <!-- Tactical Row Ledger (Modular, Zero Nested Cards) -->
     <div class="def-row-ledger" role="list">
       <!-- 1. DODGE (AGL) -->
-      <div class="def-ledger-row" role="listitem">
+      <div
+        class="def-ledger-row"
+        :class="{ 'is-enhanced-row': enhDefenses.DODGE > 0 || equipmentShieldBonus > 0 }"
+        role="listitem"
+      >
         <div class="def-row-main">
           <div
             class="def-name-group is-clickable"
@@ -41,7 +45,6 @@
             @keydown.enter="openDefenseInspector('DODGE')"
             @keydown.space.prevent="openDefenseInspector('DODGE')"
           >
-            <span class="def-ab-badge ab-agl">AGL</span>
             <span class="def-name">Dodge</span>
           </div>
 
@@ -68,27 +71,22 @@
             <button
               type="button"
               class="def-roll-btn"
+              :aria-label="getDefenseTooltip('DODGE')"
               @click="rollDefense('Dodge', combatDefenses.DODGE)"
-              aria-label="Roll Dodge Resistance Check"
             >
               <i class="ri-dice-line"></i>
               <span class="def-roll-val font-mono">{{ formatBonus(combatDefenses.DODGE) }}</span>
             </button>
           </div>
         </div>
-
-        <!-- Badges Subrow (Conditional) -->
-        <div v-if="hasDodgeBadges" class="def-badges-subrow">
-          <span v-if="condMods.isDefenseless" class="def-badge danger">Defenseless (0)</span>
-          <span v-else-if="condMods.isVulnerable" class="def-badge warn">Halved</span>
-          <span v-if="condMods.isProne" class="def-badge bonus">+5 Ranged</span>
-          <span v-if="enhDefenses.DODGE > 0" class="def-badge enh">+{{ enhDefenses.DODGE }} Enh</span>
-          <span v-if="equipmentShieldBonus > 0" class="def-badge shield">+{{ equipmentShieldBonus }} Shield</span>
-        </div>
       </div>
 
       <!-- 2. PARRY (FGT) -->
-      <div class="def-ledger-row" role="listitem">
+      <div
+        class="def-ledger-row"
+        :class="{ 'is-enhanced-row': enhDefenses.PARRY > 0 || equipmentShieldBonus > 0 }"
+        role="listitem"
+      >
         <div class="def-row-main">
           <div
             class="def-name-group is-clickable"
@@ -99,7 +97,6 @@
             @keydown.enter="openDefenseInspector('PARRY')"
             @keydown.space.prevent="openDefenseInspector('PARRY')"
           >
-            <span class="def-ab-badge ab-fgt">FGT</span>
             <span class="def-name">Parry</span>
           </div>
 
@@ -126,29 +123,20 @@
             <button
               type="button"
               class="def-roll-btn"
+              :aria-label="getDefenseTooltip('PARRY')"
               @click="rollDefense('Parry', combatDefenses.PARRY)"
-              aria-label="Roll Parry Resistance Check"
             >
               <i class="ri-dice-line"></i>
               <span class="def-roll-val font-mono">{{ formatBonus(combatDefenses.PARRY) }}</span>
             </button>
           </div>
         </div>
-
-        <!-- Badges Subrow (Conditional) -->
-        <div v-if="hasParryBadges" class="def-badges-subrow">
-          <span v-if="condMods.isDefenseless" class="def-badge danger">Defenseless (0)</span>
-          <span v-else-if="condMods.isVulnerable" class="def-badge warn">Halved</span>
-          <span v-if="condMods.isProne && !condMods.isDefenseless" class="def-badge danger">-5 Close</span>
-          <span v-if="enhDefenses.PARRY > 0" class="def-badge enh">+{{ enhDefenses.PARRY }} Enh</span>
-          <span v-if="equipmentShieldBonus > 0" class="def-badge shield">+{{ equipmentShieldBonus }} Shield</span>
-        </div>
       </div>
 
       <!-- 3. FORTITUDE (STA) -->
       <div
         class="def-ledger-row"
-        :class="{ 'is-dying-row': heroStore.isDying, 'is-absent-row': isStaAbsent }"
+        :class="{ 'is-dying-row': heroStore.isDying, 'is-absent-row': isStaAbsent, 'is-enhanced-row': !isStaAbsent && enhDefenses.FORTITUDE > 0 }"
         role="listitem"
       >
         <div class="def-row-main">
@@ -161,7 +149,6 @@
             @keydown.enter="openDefenseInspector('FORTITUDE')"
             @keydown.space.prevent="openDefenseInspector('FORTITUDE')"
           >
-            <span class="def-ab-badge ab-sta">STA</span>
             <span class="def-name">Fortitude</span>
           </div>
 
@@ -191,29 +178,22 @@
               class="def-roll-btn"
               :class="{ 'is-immune-btn': isStaAbsent, 'is-dying-btn': heroStore.isDying }"
               :disabled="isStaAbsent"
+              :aria-label="getDefenseTooltip('FORTITUDE')"
               @click="!isStaAbsent && rollDefense('Fortitude', combatDefenses.FORTITUDE)"
-              :aria-label="isStaAbsent ? 'Fortitude Immune' : 'Roll Fortitude Resistance Check'"
             >
               <i :class="isStaAbsent ? 'ri-shield-check-line' : (heroStore.isDying ? 'ri-alarm-warning-line' : 'ri-dice-line')"></i>
               <span class="def-roll-val font-mono">{{ isStaAbsent ? 'Immune' : formatBonus(combatDefenses.FORTITUDE) }}</span>
             </button>
           </div>
         </div>
-
-        <!-- Badges Subrow (Conditional) -->
-        <div v-if="hasFortitudeBadges" class="def-badges-subrow">
-          <span v-if="heroStore.isDying" class="def-badge danger pulse">Dying (DC 15 Check)</span>
-          <span v-if="condMods.checkPenalty !== 0" class="def-badge danger">
-            {{ condMods.checkPenalty }} {{ condMods.isDisabled ? 'Disabled' : 'Impaired' }}
-          </span>
-          <span v-if="enhDefenses.FORTITUDE > 0" class="def-badge enh">
-            +{{ enhDefenses.FORTITUDE }} Enh
-          </span>
-        </div>
       </div>
 
       <!-- 4. WILL (AWE) -->
-      <div class="def-ledger-row" role="listitem">
+      <div
+        class="def-ledger-row"
+        :class="{ 'is-enhanced-row': enhDefenses.WILL > 0 }"
+        role="listitem"
+      >
         <div class="def-row-main">
           <div
             class="def-name-group is-clickable"
@@ -224,7 +204,6 @@
             @keydown.enter="openDefenseInspector('WILL')"
             @keydown.space.prevent="openDefenseInspector('WILL')"
           >
-            <span class="def-ab-badge ab-awe">AWE</span>
             <span class="def-name">Will</span>
           </div>
 
@@ -251,28 +230,20 @@
             <button
               type="button"
               class="def-roll-btn"
+              :aria-label="getDefenseTooltip('WILL')"
               @click="rollDefense('Will', combatDefenses.WILL)"
-              aria-label="Roll Will Resistance Check"
             >
               <i class="ri-dice-line"></i>
               <span class="def-roll-val font-mono">{{ formatBonus(combatDefenses.WILL) }}</span>
             </button>
           </div>
         </div>
-
-        <!-- Badges Subrow (Conditional) -->
-        <div v-if="hasWillBadges" class="def-badges-subrow">
-          <span v-if="condMods.checkPenalty !== 0" class="def-badge danger">
-            {{ condMods.checkPenalty }} {{ condMods.isDisabled ? 'Disabled' : 'Impaired' }}
-          </span>
-          <span v-if="enhDefenses.WILL > 0" class="def-badge enh">+{{ enhDefenses.WILL }} Enh</span>
-        </div>
       </div>
 
       <!-- 5. TOUGHNESS (Anchored Flagship Row - Non-Purchasable Derived Stat) -->
       <div
         class="def-ledger-row is-toughness"
-        :class="{ 'is-injured': heroStore.character.injuries > 0 }"
+        :class="{ 'is-injured': heroStore.character.injuries > 0, 'is-enhanced-row': enhDefenses.TOUGHNESS > 0 }"
         role="listitem"
       >
         <div class="def-row-main">
@@ -285,7 +256,6 @@
             @keydown.enter="openDefenseInspector('TOUGHNESS')"
             @keydown.space.prevent="openDefenseInspector('TOUGHNESS')"
           >
-            <span class="def-ab-badge ab-sta">STA</span>
             <span class="def-name text-cyan">Toughness</span>
           </div>
 
@@ -298,26 +268,13 @@
               type="button"
               class="def-roll-btn toughness-roll-btn"
               :class="{ 'is-injured-roll': heroStore.character.injuries > 0 }"
+              :aria-label="getDefenseTooltip('TOUGHNESS')"
               @click="rollDefense('Toughness', combatDefenses.TOUGHNESS)"
-              aria-label="Roll Toughness Damage Resistance Check"
             >
               <i class="ri-dice-line"></i>
               <span class="def-roll-val font-mono">{{ formatBonus(combatDefenses.TOUGHNESS) }}</span>
             </button>
           </div>
-        </div>
-
-        <!-- Badges Subrow (Conditional) -->
-        <div v-if="hasToughnessBadges" class="def-badges-subrow">
-          <span v-if="heroStore.character.injuries > 0" class="def-badge danger">
-            -{{ heroStore.character.injuries }} Bruised
-          </span>
-          <span v-if="condMods.defRollLost > 0" class="def-badge danger">
-            -{{ condMods.defRollLost }} Def Roll Lost
-          </span>
-          <span v-if="enhDefenses.TOUGHNESS > 0" class="def-badge enh">
-            +{{ enhDefenses.TOUGHNESS }} Enh
-          </span>
         </div>
       </div>
     </div>
@@ -361,47 +318,52 @@ const enhDefenses = computed(() => {
   return heroStore.activeEnhancedTraits?.defenses || { DODGE: 0, PARRY: 0, FORTITUDE: 0, TOUGHNESS: 0, WILL: 0 };
 });
 
-const protectionBonus = computed(() => {
-  let bonus = 0;
-  for (const effect of heroStore.activeEffects) {
-    const b = (effect.baseEffect || effect.name || '').toLowerCase();
-    if (b === 'protection') {
-      bonus += (parseInt(effect.ranks, 10) || 0);
-    }
-  }
-  return bonus;
-});
-
-const equipmentArmorBonus = computed(() => heroStore.equipmentArmorBonus || 0);
 const equipmentShieldBonus = computed(() => heroStore.equipmentShieldBonus || 0);
-const defensiveRollBonus = computed(() => heroStore.getAdvantageRanks('Defensive Roll'));
 
 const totalDefensePP = computed(() => {
   const b = boughtDefenses.value;
   return (b.DODGE || 0) + (b.PARRY || 0) + (b.FORTITUDE || 0) + (b.WILL || 0);
 });
 
-// Condition badge visibility flags
-const hasDodgeBadges = computed(() => {
-  return condMods.value.isDefenseless || condMods.value.isVulnerable || condMods.value.isProne || enhDefenses.value.DODGE > 0 || equipmentShieldBonus.value > 0;
-});
-
-const hasParryBadges = computed(() => {
-  return condMods.value.isDefenseless || condMods.value.isVulnerable || (condMods.value.isProne && !condMods.value.isDefenseless) || enhDefenses.value.PARRY > 0 || equipmentShieldBonus.value > 0;
-});
-
-const hasFortitudeBadges = computed(() => {
-  if (isStaAbsent.value) return false;
-  return heroStore.isDying || condMods.value.checkPenalty !== 0 || enhDefenses.value.FORTITUDE > 0;
-});
-
-const hasWillBadges = computed(() => {
-  return condMods.value.checkPenalty !== 0 || enhDefenses.value.WILL > 0;
-});
-
-const hasToughnessBadges = computed(() => {
-  return heroStore.character.injuries > 0 || condMods.value.defRollLost > 0 || enhDefenses.value.TOUGHNESS > 0;
-});
+function getDefenseTooltip(key) {
+  const meta = DEFENSE_EDITORIAL[key];
+  const abKey = meta?.baseAbility || 'STA';
+  if (key === 'FORTITUDE' && isStaAbsent.value) {
+    return 'Fortitude: Immune (Absent Stamina)';
+  }
+  const baseVal = Number(heroStore.effectiveAbilities?.[abKey]) || 0;
+  const parts = [`${abKey} ${formatBonus(baseVal)}`];
+  if (key !== 'TOUGHNESS') {
+    const bought = boughtDefenses.value[key] || 0;
+    if (bought > 0) parts.push(`Bought ${formatBonus(bought)}`);
+  } else {
+    let prot = 0;
+    for (const effect of heroStore.activeEffects) {
+      if ((effect.baseEffect || effect.name || '').toLowerCase() === 'protection') {
+        prot += (parseInt(effect.ranks, 10) || 0);
+      }
+    }
+    const armor = heroStore.equipmentArmorBonus || 0;
+    const maxArmorProt = Math.max(prot, armor);
+    if (maxArmorProt > 0) parts.push(`${armor > prot ? 'Armor' : 'Protection'} +${maxArmorProt}`);
+    const defRoll = heroStore.getAdvantageRanks('Defensive Roll');
+    if (defRoll > 0) parts.push(`Defensive Roll +${defRoll}`);
+    if ((heroStore.character.injuries || 0) > 0) parts.push(`Bruised -${heroStore.character.injuries}`);
+    if (condMods.value.defRollLost > 0) parts.push(`Def Roll Lost -${condMods.value.defRollLost}`);
+  }
+  const enh = enhDefenses.value[key] || 0;
+  if (enh > 0) parts.push(`Enh +${enh}`);
+  if ((key === 'DODGE' || key === 'PARRY') && equipmentShieldBonus.value > 0) {
+    parts.push(`Shield +${equipmentShieldBonus.value}`);
+  }
+  if ((key === 'FORTITUDE' || key === 'WILL') && condMods.value.checkPenalty !== 0) {
+    parts.push(`Condition ${condMods.value.checkPenalty}`);
+  }
+  if ((key === 'DODGE' || key === 'PARRY') && condMods.value.isDefenseless) parts.push('Defenseless (0)');
+  else if ((key === 'DODGE' || key === 'PARRY') && condMods.value.isVulnerable) parts.push('Vulnerable (Halved)');
+  const total = combatDefenses.value[key];
+  return `${meta?.name || key} (${formatBonus(total)}): ${parts.join(', ')}`;
+}
 
 // PL Cap Defense Trade-Off Breaches Audit
 const plCapBreaches = computed(() => {
@@ -561,9 +523,10 @@ function rollDefense(name, bonus) {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  padding: 0.5rem 0.35rem;
+  padding: 0.5rem 0.35rem 0.5rem 0.55rem;
+  border-left: 2px solid transparent;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  transition: background 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .def-ledger-row:last-child {
@@ -618,30 +581,20 @@ function rollDefense(name, bonus) {
   outline-offset: 2px;
 }
 
-.def-ab-badge {
-  font-size: 0.65rem;
-  font-weight: 800;
-  padding: 0.12rem 0.35rem;
-  border-radius: 3px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #94a3b8;
-  flex-shrink: 0;
-}
-
-.def-ab-badge.ab-agl { color: #38bdf8; border-color: rgba(56, 189, 248, 0.25); background: rgba(56, 189, 248, 0.08); }
-.def-ab-badge.ab-fgt { color: #f43f5e; border-color: rgba(244, 63, 94, 0.25); background: rgba(244, 63, 94, 0.08); }
-.def-ab-badge.ab-sta { color: #10b981; border-color: rgba(16, 185, 129, 0.25); background: rgba(16, 185, 129, 0.08); }
-.def-ab-badge.ab-awe { color: #a78bfa; border-color: rgba(167, 139, 250, 0.25); background: rgba(167, 139, 250, 0.08); }
-
 .def-name {
   font-size: 0.88rem;
   font-weight: 800;
   color: #f1f5f9;
   letter-spacing: 0.01em;
   white-space: nowrap;
+}
+
+.def-ledger-row.is-enhanced-row:not(.is-toughness) {
+  border-left-color: rgba(56, 189, 248, 0.55);
+}
+
+.def-ledger-row.is-enhanced-row .def-roll-btn {
+  border-color: rgba(56, 189, 248, 0.45);
 }
 
 /* Center Group: Stepper or Derived Chips */
@@ -768,66 +721,6 @@ function rollDefense(name, bonus) {
   letter-spacing: -0.01em;
 }
 
-/* Badges Sub-row */
-.def-badges-subrow {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  padding-left: 2rem;
-  margin-top: 0.1rem;
-}
-
-.def-badge {
-  font-size: 0.6rem;
-  font-weight: 800;
-  padding: 0.06rem 0.3rem;
-  border-radius: 3px;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  line-height: 1.25;
-}
-
-.def-badge.danger {
-  color: #f87171;
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid rgba(239, 68, 68, 0.35);
-}
-
-.def-badge.danger.pulse {
-  animation: pulse-danger 1.8s infinite;
-}
-
-@keyframes pulse-danger {
-  0%, 100% { opacity: 1; border-color: rgba(239, 68, 68, 0.5); }
-  50% { opacity: 0.65; border-color: rgba(239, 68, 68, 0.2); }
-}
-
-.def-badge.warn {
-  color: #fbbf24;
-  background: rgba(245, 158, 11, 0.15);
-  border: 1px solid rgba(245, 158, 11, 0.35);
-}
-
-.def-badge.bonus {
-  color: #34d399;
-  background: rgba(16, 185, 129, 0.15);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-}
-
-.def-badge.enh,
-.def-badge.shield {
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-}
-
-.def-badge.immune {
-  color: #a78bfa;
-  background: rgba(167, 139, 250, 0.12);
-  border: 1px solid rgba(167, 139, 250, 0.3);
-}
-
 /* Special Row Modifiers */
 .is-dying-row {
   background: rgba(239, 68, 68, 0.06);
@@ -848,9 +741,7 @@ function rollDefense(name, bonus) {
 
 /* Flagship Toughness Row Styling */
 .is-toughness {
-  border-left: 3px solid #0284c7;
-  padding-left: 0.55rem;
-  margin-left: -0.35rem;
+  border-left: 2px solid #0284c7;
   background: rgba(2, 132, 199, 0.03);
 }
 

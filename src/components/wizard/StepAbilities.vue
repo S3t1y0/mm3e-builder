@@ -26,30 +26,30 @@
         class="card wizard-ability-card"
         :class="{ 'is-absent': heroStore.isAbilityAbsent(ability.key) }"
       >
-        <!-- Card Header: Code, Full Name, Absent Toggle, and PP Cost Tag -->
+        <!-- Card Header: Code, Full Name, Cost Tag & Absent Toggle -->
         <div class="ability-card-header">
           <div class="ability-title-group">
             <span class="ability-code">{{ ability.key }}</span>
             <span class="ability-name">{{ ability.name }}</span>
+          </div>
 
-            <!-- Modular Absent Ability Toggle placed under the full name -->
+          <div class="ability-header-right">
             <button
               type="button"
-              class="absent-toggle-pill"
+              class="absent-toggle-btn"
               :class="{ 'is-absent': heroStore.isAbilityAbsent(ability.key) }"
+              :title="`Toggle Absent ${ability.name} (-)`"
               @click="heroStore.toggleAbsentAbility(ability.key)"
             >
               <i :class="heroStore.isAbilityAbsent(ability.key) ? 'ri-close-circle-fill' : 'ri-indeterminate-circle-line'"></i>
-              <span>Absent (-)</span>
+              <span>Absent</span>
             </button>
-          </div>
-
-          <!-- Cost Tag: Displays -10 PP refund when absent -->
-          <div
-            class="ability-cost-tag tabular-nums"
-            :class="{ 'is-refund': heroStore.isAbilityAbsent(ability.key) }"
-          >
-            {{ heroStore.isAbilityAbsent(ability.key) ? '-10 PP' : `${(heroStore.character.abilities[ability.key] || 0) * 2} PP` }}
+            <div
+              class="ability-cost-tag tabular-nums"
+              :class="{ 'is-refund': heroStore.isAbilityAbsent(ability.key) }"
+            >
+              {{ heroStore.isAbilityAbsent(ability.key) ? '-10 PP' : `${(heroStore.character.abilities[ability.key] || 0) * 2} PP` }}
+            </div>
           </div>
         </div>
 
@@ -289,30 +289,36 @@ function setAbilityRank(key, val) {
   gap: 0.2rem;
 }
 
-.absent-toggle-pill {
+.ability-header-right {
   display: inline-flex;
   align-items: center;
-  gap: 0.28rem;
-  padding: 0.18rem 0.5rem;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.absent-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.16rem 0.42rem;
   font-size: 0.68rem;
   font-weight: 600;
   border-radius: var(--radius-xs);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   color: var(--text-muted);
   cursor: pointer;
   transition: all var(--trans-fast);
   white-space: nowrap;
-  margin-top: 0.15rem;
 }
 
-.absent-toggle-pill:hover {
-  background: rgba(239, 68, 68, 0.12);
+.absent-toggle-btn:hover {
+  background: rgba(239, 68, 68, 0.1);
   border-color: rgba(239, 68, 68, 0.35);
   color: #fca5a5;
 }
 
-.absent-toggle-pill.is-absent {
+.absent-toggle-btn.is-absent {
   background: rgba(239, 68, 68, 0.18);
   border-color: rgba(239, 68, 68, 0.5);
   color: #fca5a5;

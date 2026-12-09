@@ -43,7 +43,6 @@
         >
           <span class="calc-lbl">Improved Init</span>
           <span class="calc-num font-mono">+{{ improvedInitBonus }}</span>
-          <span v-if="improvedInitRanks > 0" class="calc-rank-tag font-mono">R{{ improvedInitRanks }}</span>
         </div>
         <template v-if="heroStore.circumstancePenalty !== 0">
           <span class="calc-operator">-</span>
@@ -285,17 +284,6 @@ function handleSeizeInitiative() {
 
 .init-calc-pill.has-penalty .calc-num {
   color: #f87171;
-}
-
-.calc-rank-tag {
-  font-size: 0.6rem;
-  font-weight: 800;
-  background: rgba(245, 158, 11, 0.18);
-  border: 1px solid rgba(245, 158, 11, 0.3);
-  color: #fbbf24;
-  padding: 0.05rem 0.3rem;
-  border-radius: 3px;
-  margin-left: 0.25rem;
 }
 
 .calc-operator {

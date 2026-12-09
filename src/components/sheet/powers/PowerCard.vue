@@ -194,8 +194,7 @@
           <div v-if="!isExpanded(pow.id || idx)" class="glance-combat-flow">
             <div class="glance-specs-flow">
               <span class="glance-spec-item effect-main">
-                <strong class="glance-effect-name">{{ getActiveEffect(pow).baseEffect }}</strong>
-                <span class="glance-rank-pill">{{ getActiveEffect(pow).ranks }}R</span>
+                <strong class="glance-effect-name">{{ getActiveEffect(pow).baseEffect }} {{ getActiveEffect(pow).ranks }}</strong>
                 <small v-if="getEffectConfigDetails(getActiveEffect(pow))?.quickText" class="glance-config-text">
                   ({{ getEffectConfigDetails(getActiveEffect(pow)).quickText }})
                 </small>
@@ -469,9 +468,8 @@
                       <span v-if="extra.customText" class="dossier-mod-custom-text">: {{ extra.customText }}</span>
                     </strong>
                     <span class="dossier-cost-tag extra">
-                      {{ extra.cost >= 0 ? `+${extra.cost}` : extra.cost }} {{ extra.type === 'per_rank' ? 'PP/R' : 'Flat' }}
+                      {{ extra.cost >= 0 ? `+${extra.cost}` : extra.cost }} {{ extra.type === 'per_rank' ? 'PP/R' : 'Flat' }}<template v-if="(extra.ranks || 1) > 1"> &bull; Rank {{ extra.ranks }}</template>
                     </span>
-                    <span v-if="(extra.ranks || 1) > 1" class="dossier-rank-badge">Rank {{ extra.ranks }}</span>
                     <button
                       type="button"
                       class="btn-mod-vtt extra"
@@ -504,9 +502,8 @@
                       <span v-if="flaw.customText" class="dossier-mod-custom-text">: {{ flaw.customText }}</span>
                     </strong>
                     <span class="dossier-cost-tag flaw">
-                      {{ flaw.cost }} {{ flaw.type === 'per_rank' ? 'PP/R' : 'Flat' }}
+                      {{ flaw.cost }} {{ flaw.type === 'per_rank' ? 'PP/R' : 'Flat' }}<template v-if="(flaw.ranks || 1) > 1"> &bull; Rank {{ flaw.ranks }}</template>
                     </span>
-                    <span v-if="(flaw.ranks || 1) > 1" class="dossier-rank-badge">Rank {{ flaw.ranks }}</span>
                     <button
                       type="button"
                       class="btn-mod-vtt flaw"
@@ -688,9 +685,8 @@
                               <span v-if="extra.customText" class="dossier-mod-custom-text">: {{ extra.customText }}</span>
                             </strong>
                             <span class="dossier-cost-tag extra">
-                              +{{ extra.cost }} {{ extra.type === 'per_rank' ? 'PP/R' : 'Flat' }}
+                              +{{ extra.cost }} {{ extra.type === 'per_rank' ? 'PP/R' : 'Flat' }}<template v-if="(extra.ranks || 1) > 1"> &bull; Rank {{ extra.ranks }}</template>
                             </span>
-                            <span v-if="(extra.ranks || 1) > 1" class="dossier-rank-badge">Rank {{ extra.ranks }}</span>
                             <button
                               type="button"
                               class="btn-mod-vtt extra"
@@ -714,9 +710,8 @@
                               <span v-if="flaw.customText" class="dossier-mod-custom-text">: {{ flaw.customText }}</span>
                             </strong>
                             <span class="dossier-cost-tag flaw">
-                              {{ flaw.cost }} {{ flaw.type === 'per_rank' ? 'PP/R' : 'Flat' }}
+                              {{ flaw.cost }} {{ flaw.type === 'per_rank' ? 'PP/R' : 'Flat' }}<template v-if="(flaw.ranks || 1) > 1"> &bull; Rank {{ flaw.ranks }}</template>
                             </span>
-                            <span v-if="(flaw.ranks || 1) > 1" class="dossier-rank-badge">Rank {{ flaw.ranks }}</span>
                             <button
                               type="button"
                               class="btn-mod-vtt flaw"
@@ -942,9 +937,8 @@
                           <span v-if="extra.customText" class="dossier-mod-custom-text">: {{ extra.customText }}</span>
                         </strong>
                         <span class="dossier-cost-tag extra">
-                          +{{ extra.cost }} {{ extra.type === 'per_rank' ? 'PP/R' : 'Flat' }}
+                          +{{ extra.cost }} {{ extra.type === 'per_rank' ? 'PP/R' : 'Flat' }}<template v-if="(extra.ranks || 1) > 1"> &bull; Rank {{ extra.ranks }}</template>
                         </span>
-                        <span v-if="(extra.ranks || 1) > 1" class="dossier-rank-badge">Rank {{ extra.ranks }}</span>
                         <button
                           type="button"
                           class="btn-mod-vtt extra"
@@ -968,9 +962,8 @@
                           <span v-if="flaw.customText" class="dossier-mod-custom-text">: {{ flaw.customText }}</span>
                         </strong>
                         <span class="dossier-cost-tag flaw">
-                          {{ flaw.cost }} {{ flaw.type === 'per_rank' ? 'PP/R' : 'Flat' }}
+                          {{ flaw.cost }} {{ flaw.type === 'per_rank' ? 'PP/R' : 'Flat' }}<template v-if="(flaw.ranks || 1) > 1"> &bull; Rank {{ flaw.ranks }}</template>
                         </span>
-                        <span v-if="(flaw.ranks || 1) > 1" class="dossier-rank-badge">Rank {{ flaw.ranks }}</span>
                         <button
                           type="button"
                           class="btn-mod-vtt flaw"
@@ -1152,9 +1145,8 @@
                               <span v-if="extra.customText" class="dossier-mod-custom-text">: {{ extra.customText }}</span>
                             </strong>
                             <span class="dossier-cost-tag extra">
-                              +{{ extra.cost }} {{ extra.type === 'per_rank' ? 'PP/R' : 'Flat' }}
+                              +{{ extra.cost }} {{ extra.type === 'per_rank' ? 'PP/R' : 'Flat' }}<template v-if="(extra.ranks || 1) > 1"> &bull; Rank {{ extra.ranks }}</template>
                             </span>
-                            <span v-if="(extra.ranks || 1) > 1" class="dossier-rank-badge">Rank {{ extra.ranks }}</span>
                             <button
                               type="button"
                               class="btn-mod-vtt extra"
@@ -1178,9 +1170,8 @@
                               <span v-if="flaw.customText" class="dossier-mod-custom-text">: {{ flaw.customText }}</span>
                             </strong>
                             <span class="dossier-cost-tag flaw">
-                              {{ flaw.cost }} {{ flaw.type === 'per_rank' ? 'PP/R' : 'Flat' }}
+                              {{ flaw.cost }} {{ flaw.type === 'per_rank' ? 'PP/R' : 'Flat' }}<template v-if="(flaw.ranks || 1) > 1"> &bull; Rank {{ flaw.ranks }}</template>
                             </span>
-                            <span v-if="(flaw.ranks || 1) > 1" class="dossier-rank-badge">Rank {{ flaw.ranks }}</span>
                             <button
                               type="button"
                               class="btn-mod-vtt flaw"
@@ -1579,9 +1570,8 @@
                         <span v-if="extra.customText" class="dossier-mod-custom-text">: {{ extra.customText }}</span>
                       </strong>
                       <span class="dossier-cost-tag extra">
-                        +{{ extra.cost }} {{ extra.type === 'per_rank' ? 'PP/R' : 'Flat' }}
+                        +{{ extra.cost }} {{ extra.type === 'per_rank' ? 'PP/R' : 'Flat' }}<template v-if="(extra.ranks || 1) > 1"> &bull; Rank {{ extra.ranks }}</template>
                       </span>
-                      <span v-if="(extra.ranks || 1) > 1" class="dossier-rank-badge">Rank {{ extra.ranks }}</span>
                       <button
                         type="button"
                         class="btn-mod-vtt extra"
@@ -1605,9 +1595,8 @@
                         <span v-if="flaw.customText" class="dossier-mod-custom-text">: {{ flaw.customText }}</span>
                       </strong>
                       <span class="dossier-cost-tag flaw">
-                        {{ flaw.cost }} {{ flaw.type === 'per_rank' ? 'PP/R' : 'Flat' }}
+                        {{ flaw.cost }} {{ flaw.type === 'per_rank' ? 'PP/R' : 'Flat' }}<template v-if="(flaw.ranks || 1) > 1"> &bull; Rank {{ flaw.ranks }}</template>
                       </span>
-                      <span v-if="(flaw.ranks || 1) > 1" class="dossier-rank-badge">Rank {{ flaw.ranks }}</span>
                       <button
                         type="button"
                         class="btn-mod-vtt flaw"

@@ -259,7 +259,14 @@
 
               <!-- Rank Stepper Column -->
               <div class="sheet-skill-stepper-col">
-                <div class="stepper-compact" :class="{ 'has-ranks': (inst.ranks || 0) > 0, 'is-disabled-stepper': heroStore.isAbilityAbsent(ruleSkill.ability) }">
+                <div
+                  class="stepper-compact"
+                  :class="{
+                    'has-ranks': (inst.ranks || 0) > 0,
+                    'has-enhanced': !heroStore.isAbilityAbsent(ruleSkill.ability) && getEnhancedRanks(ruleSkill.name, inst.subtype) > 0,
+                    'is-disabled-stepper': heroStore.isAbilityAbsent(ruleSkill.ability)
+                  }"
+                >
                   <button
                     type="button"
                     class="step-btn-xs"
@@ -268,10 +275,6 @@
                   >-</button>
                   <span class="step-val-xs">
                     {{ heroStore.isAbilityAbsent(ruleSkill.ability) ? '-' : (inst.ranks || 0) }}
-                    <span
-                      v-if="!heroStore.isAbilityAbsent(ruleSkill.ability) && getEnhancedRanks(ruleSkill.name, inst.subtype) > 0"
-                      class="enh-pip-tag"
-                    >+{{ getEnhancedRanks(ruleSkill.name, inst.subtype) }}p</span>
                   </span>
                   <button
                     type="button"
@@ -347,7 +350,14 @@
 
               <!-- Rank Stepper Column -->
               <div class="sheet-skill-stepper-col">
-                <div class="stepper-compact" :class="{ 'has-ranks': getStandardRanks(ruleSkill.name) > 0, 'is-disabled-stepper': heroStore.isAbilityAbsent(ruleSkill.ability) }">
+                <div
+                  class="stepper-compact"
+                  :class="{
+                    'has-ranks': getStandardRanks(ruleSkill.name) > 0,
+                    'has-enhanced': !heroStore.isAbilityAbsent(ruleSkill.ability) && getEnhancedRanks(ruleSkill.name) > 0,
+                    'is-disabled-stepper': heroStore.isAbilityAbsent(ruleSkill.ability)
+                  }"
+                >
                   <button
                     type="button"
                     class="step-btn-xs"
@@ -356,10 +366,6 @@
                   >-</button>
                   <span class="step-val-xs">
                     {{ heroStore.isAbilityAbsent(ruleSkill.ability) ? '-' : getStandardRanks(ruleSkill.name) }}
-                    <span
-                      v-if="!heroStore.isAbilityAbsent(ruleSkill.ability) && getEnhancedRanks(ruleSkill.name) > 0"
-                      class="enh-pip-tag"
-                    >+{{ getEnhancedRanks(ruleSkill.name) }}p</span>
                   </span>
                   <button
                     type="button"
@@ -1030,14 +1036,14 @@ function openSkillInspector(ruleSkill, inst = null) {
 
 
 
-.stepper-compact.has-ranks .step-val-xs {
+.stepper-compact.has-ranks .step-val-xs,
+.stepper-compact.has-enhanced .step-val-xs {
   color: #38bdf8;
   font-weight: 900;
 }
 
-.enh-pip-tag {
-  font-size: 0.6rem;
-  color: #38bdf8;
+.stepper-compact.has-enhanced {
+  border-color: rgba(56, 189, 248, 0.4);
 }
 
 /* Roll Button (Tactile Monospace D20) */

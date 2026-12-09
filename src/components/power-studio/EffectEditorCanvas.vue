@@ -24,10 +24,6 @@
         </span>
       </div>
       <div class="linked-context-right">
-        <span class="sync-lock-pill">
-          <i class="ri-lock-line"></i>
-          <span>Action & Range Locked</span>
-        </span>
         <button
           type="button"
           class="btn-unlink-current"
@@ -152,8 +148,9 @@
           <div class="base-identity-info">
             <div class="base-title-row">
               <span class="base-effect-title">{{ effect.baseEffect || 'Damage' }}</span>
-              <span class="badge-cat-tag">{{ currentBaseInfo?.category || 'Effect' }}</span>
-              <span class="base-cost-tag">{{ currentBaseInfo?.cost || 1 }} PP / Rank</span>
+              <span class="base-effect-meta">
+                {{ currentBaseInfo?.category || 'Effect' }} &bull; {{ currentBaseInfo?.cost || 1 }} PP / Rank
+              </span>
             </div>
           </div>
           <button
@@ -862,21 +859,10 @@ function calculateModSubtotal(mod, isFlaw = false) {
   color: var(--text-primary);
 }
 
-.badge-cat-tag {
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  background: rgba(255, 255, 255, 0.08);
+.base-effect-meta {
+  font-size: 0.72rem;
+  font-weight: 600;
   color: var(--text-secondary);
-  padding: 0.15rem 0.4rem;
-  border-radius: var(--radius-xs);
-}
-
-.base-cost-tag {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--accent-secondary);
   font-family: var(--font-mono);
 }
 
@@ -1969,19 +1955,6 @@ function calculateModSubtotal(mod, isFlaw = false) {
   display: flex;
   align-items: center;
   gap: 0.55rem;
-}
-
-.sync-lock-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: #99f6e4;
-  background: rgba(20, 184, 166, 0.12);
-  border: 1px solid rgba(20, 184, 166, 0.25);
-  padding: 0.18rem 0.5rem;
-  border-radius: var(--radius-xs);
 }
 
 .btn-unlink-current {

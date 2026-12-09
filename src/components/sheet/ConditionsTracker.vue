@@ -285,7 +285,7 @@
           <span v-if="heroStore.debilitatedAbilities.length > 0" class="deb-active-badge">
             {{ heroStore.debilitatedAbilities.length }} Active
           </span>
-          <span v-else class="deb-hint-badge">Trait &lt; -5</span>
+          <span v-else class="deb-hint-text">Trait &lt; -5</span>
         </div>
         <div class="deb-drawer-pills">
           <button
@@ -1021,10 +1021,10 @@ function handleResetDying() {
   align-items: center;
 }
 
-.deb-hint-badge {
-  font-size: 0.64rem;
-  font-weight: 600;
-  color: var(--text-secondary, #94a3b8);
+.deb-hint-text {
+  font-size: 0.66rem;
+  font-weight: 500;
+  color: var(--text-muted, #64748b);
 }
 
 .deb-drawer-pills {
