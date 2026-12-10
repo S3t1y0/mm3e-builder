@@ -306,7 +306,7 @@
           <div class="dossier-header-bar">
             <div class="dossier-tag">
               <i class="ri-profile-line"></i>
-              <span>HERO DOSSIER & BIOMETRIC PROFILE</span>
+              <span>Character Profile &amp; Physical Traits</span>
             </div>
             <div class="dossier-meta-badge">
               <span
@@ -314,17 +314,17 @@
                 :class="heroStore.character.isSecretIdentity ? 'is-secret' : 'is-public'"
               >
                 <i :class="heroStore.character.isSecretIdentity ? 'ri-lock-password-line' : 'ri-global-line'"></i>
-                <span>{{ heroStore.character.isSecretIdentity ? 'Classified / Secret Identity' : 'Public Persona' }}</span>
+                <span>{{ heroStore.character.isSecretIdentity ? 'Secret Identity' : 'Public Identity' }}</span>
               </span>
             </div>
           </div>
 
           <div class="dossier-body-grid">
-            <!-- Left Wing: Cover & Affiliation -->
+            <!-- Left Wing: Identity & Team Affiliation -->
             <div class="dossier-card cover-card">
               <div class="dossier-card-title">
                 <i class="ri-shield-user-line"></i>
-                <span>Cover & Agency Affiliation</span>
+                <span>Identity &amp; Team Affiliation</span>
               </div>
 
               <div class="cover-fields-stack">

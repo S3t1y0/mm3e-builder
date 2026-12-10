@@ -15,7 +15,7 @@ Live deployment: https://mm3e-builder.vercel.app/
 
 - [Overview](#overview)
 - [Application Modules](#application-modules)
-  - [Tactical Character Sheet](#tactical-character-sheet)
+  - [Character Sheet](#character-sheet)
   - [Character Creation Wizard](#character-creation-wizard)
   - [Power Studio](#power-studio)
   - [Equipment & Resources](#equipment--resources)
@@ -44,17 +44,17 @@ This application handles all point calculations and rules verification directly 
 - Fractional cost rules (when flaws reduce costs below 1 PP per rank)
 - Alternate effect arrays (standard 1 PP and dynamic 2 PP slots)
 - Removable devices (-1 PP per 5 PP or -2 PP per 5 PP)
-- Linked power structures and synchronized action/range locks
-- Real-time defense calculations factoring equipment, advantages, and powers
-- Local-first architecture: no login required, zero server storage, complete offline functionality
+- Linked power structures (matching effective range and longest component action)
+- Defense totals factoring equipment armor/shields (non-stacking with Protection/Enhanced Defenses), advantages, and powers
+- Local-first storage: runs directly in your browser with localStorage persistence and URL sharing
 
 ---
 
 ## Application Modules
 
-### Tactical Character Sheet
+### Character Sheet
 
-Designed for active tabletop play with a responsive three-column layout:
+Built for tabletop play in a three-column layout:
 - **Abilities & Defenses**: The eight core ability scores alongside Dodge, Parry, Fortitude, Toughness, and Will. Real-time calculations factor in base abilities, purchased defense ranks, equipped armor (Protection), active shields, and Defensive Roll advantage ranks.
 - **Skills Table**: Complete listing of M&M 3e skills with ability modifiers, purchased ranks, and total bonuses. Clicking a skill triggers an immediate d20 roll check.
 - **Actions & Targeted Attacks**: Combines unarmed strikes, weapons, and damaging powers into a single combat roster. Calculates attack bonuses using Fighting/Dexterity scores, Close/Ranged Attack advantages, and specializations.
@@ -71,24 +71,24 @@ A guided nine-step workflow for building a hero from concept to complete sheet:
 6. **Powers**: Build superpowers within the remaining Power Point budget.
 7. **Equipment**: Purchase gear, weapons, utility gadgets, vehicles, and headquarters using Equipment Points (EP).
 8. **Complications**: Select motivations and dramatic hooks for earning Hero Points.
-9. **Review**: Comprehensive point audit and rules verification prior to finalizing the character sheet.
+9. **Review**: Point totals, PL cap audit, and equipment capacity check before opening the character sheet.
 
 ### Power Studio
 
-A dedicated construction workshop for creating superpowers compliant with the M&M 3e System Reference Document (SRD):
-- **Base Effect Engine**: 40+ standard effects including Damage, Affliction, Move Object, Senses, Protection, Flight, and Concealment.
-- **Dedicated Sub-Configurators**:
-  - **Affliction**: 1st, 2nd, and 3rd degree failure conditions with Fortitude or Will saves; built-in presets (Stun, Sleep, Mind Control, Entangle, Nausea, Terror).
+A dedicated editor for building powers following the M&M 3e System Reference Document (SRD):
+- **Base Effects**: 41 standard effects including Damage, Affliction, Move Object, Senses, Protection, Flight, and Concealment.
+- **Effect Sub-Configurators**:
+  - **Affliction**: 1st, 2nd, and 3rd degree failure conditions with Fortitude or Will saves; presets for Stun, Sleep, Mind Control, Entangle, Nausea, and Terror.
   - **Senses**: Multi-select sensory faculties (Darkvision, Infravision, Radar, Counters Concealment, Precognition) with automatic rank summation.
-  - **Immunity**: Categorized protections (survival hazards, biological effects, elemental descriptors, lethal damage, defense saves).
+  - **Immunity**: Categorized protections (environmental hazards, biological effects, elemental descriptors, life support, defense checks).
   - **Concealment**: Sensory obscurement across visual, auditory, olfactory, radio, mental, or all senses with blending/passive modifiers.
   - **Movement**: Locomotion modes (Wall-crawling, Safe Fall, Water Walking, Dimension Travel, Environmental Adaptation, Permeate, Slithering, Space Travel, Sure-Footed, Swinging, Time Travel, Trackless) with rank steppers.
   - **Environment**: Ambient hazards (extreme cold, extreme heat, movement impediments, daylight, visibility obscurement) with PP/rank calculations.
   - **Comprehend**: Language understanding, animal/plant communication, machine interfacing, spirit communication, and psychometry.
   - **Enhanced Trait**: Multi-target ability, defense, skill, or advantage enhancements with category-specific cost ratios.
   - **Illusion, Morph, Weaken, Nullify, Variable**: Full parameter controls, descriptors, and scope settings.
-- **Modifiers Engine**: Extras and flaws catalog with compatibility filtering, flat modifiers, and per-rank scaling. Handles fractional net costs (1 PP per 2 ranks, 1 PP per 3 ranks, etc.).
-- **Alternate Arrays**: Organize primary effects alongside standard alternate slots (1 PP) or dynamic alternate slots (2 PP) with capacity metering.
+- **Modifiers**: Extras and flaws catalog with compatibility filtering, flat modifiers, and per-rank scaling. Handles fractional net costs (1 PP per 2 ranks, 1 PP per 3 ranks, etc.).
+- **Alternate Arrays**: Organize primary effects alongside standard alternate slots (+1 PP) or dynamic arrays (+1 PP on primary effect, +2 PP per dynamic slot) with capacity metering.
 - **Removable Devices**: Package powers into removable (-1 PP per 5 PP) or easily removable (-2 PP per 5 PP) devices.
 
 ### Equipment & Resources
@@ -100,7 +100,7 @@ A dedicated construction workshop for creating superpowers compliant with the M&
 ### Export & Printing Suite
 
 Export character builds into multiple formats:
-- **Green Ronin Deluxe Print Sheet**: High-fidelity, print-ready CSS layout styled after the official Green Ronin two-page character sheet.
+- **Green Ronin Deluxe Print Sheet**: Print-ready CSS layout styled after the two-page M&M 3e character sheet.
 - **Markdown Export**: Structured, readable markdown formatted for documentation, wikis, or GitHub issues.
 - **BBCode Export**: BBCode formatted blocks for tabletop RPG forums and play-by-post websites.
 - **Plain Text Export**: Monospace plain text summary designed for discord or text editors.
@@ -168,7 +168,7 @@ mm3e-builder-vue/
     │   │   ├── EffectConfigurator.vue   # Master configuration router
     │   │   ├── EffectEditorCanvas.vue   # Main effect property and rank editor
     │   │   ├── ModifierInspectorModal.vue # Extras and flaws browser
-    │   │   └── configs/                 # 13 dedicated sub-effect configurators
+    │   │   └── configs/                 # 13 effect sub-configurators
     │   │       ├── AfflictionConfig.vue
     │   │       ├── SensesConfig.vue
     │   │       ├── ImmunityConfig.vue
@@ -176,8 +176,8 @@ mm3e-builder-vue/
     │   │       ├── MovementConfig.vue
     │   │       ├── EnvironmentConfig.vue
     │   │       └── ... (Comprehend, Trait, Illusion, Morph, Nullify, Variable, Weaken)
-    │   ├── rules/              # Reference reader modal for game rules
-    │   ├── sheet/              # Interactive 3-column tactical character sheet
+    │   ├── rules/              # Reference reader view for game rules
+    │   ├── sheet/              # Interactive 3-column character sheet
     │   └── wizard/             # 9-step character creation wizard
     ├── services/
     │   ├── embedBridge.js      # Iframe postMessage bridge for GM screen embeds
@@ -237,7 +237,7 @@ mm3e-builder-vue/
 Clone the repository and install dependencies:
 
 ```bash
-git clone https://github.com/your-username/mm3e-builder.git
+git clone https://github.com/S3t1y0/mm3e-builder.git
 cd mm3e-builder/mm3e-builder-vue
 npm install
 ```

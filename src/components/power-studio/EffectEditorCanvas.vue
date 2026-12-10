@@ -210,7 +210,7 @@
       <div v-if="showRules" class="rules-collapsible-drawer span-full">
         <div class="rules-drawer-head">
           <i class="ri-file-list-3-line"></i>
-          <span>Core Mechanics & Rules (DHH)</span>
+          <span>Effect Mechanics &amp; Rules</span>
         </div>
         <p class="rules-desc-text">{{ currentBaseInfo?.desc || 'Standard M&M 3E base effect.' }}</p>
       </div>

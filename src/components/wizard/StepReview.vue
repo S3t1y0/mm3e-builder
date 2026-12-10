@@ -4,7 +4,7 @@
       <div class="step-banner-icon"><i class="ri-checkbox-circle-line"></i></div>
       <div>
         <h3 class="step-title">Character Review & Audit</h3>
-        <p class="step-subtitle">Audit Power Level caps compliance, verify point allocations (PP), check equipment capacity (EP), and complete final hero validation.</p>
+        <p class="step-subtitle">Check Power Level caps, point totals (PP), and equipment capacity (EP) before opening the character sheet.</p>
       </div>
     </div>
 

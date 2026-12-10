@@ -167,10 +167,10 @@ export const ARCHETYPES = [
     id: 'gadgeteer',
     name: 'Gadgeteer',
     icon: 'ri-tools-line',
-    tagline: 'Master of clever gadgets, tactical gear, utility belts, and rapid innovation.',
+    tagline: 'Relies on intellect, utility gadgets, and armor instead of innate powers.',
     origin: 'Training & Tech',
     description: 'Relies on intellect and tools. The Gadgeteer carries gadgets, smoke pellets, hacking gear, and light armor.',
-    tradeoffStyle: 'High Dodge / Light Toughness (Dodge 11, Base Toughness 2 — boosts via Equipment)',
+    tradeoffStyle: 'High Dodge / Light Toughness (Dodge 11, Base Toughness 2, boosts via Equipment)',
     recommendedPL: 10,
     budgetGuidelines: {
       abilities: 56,

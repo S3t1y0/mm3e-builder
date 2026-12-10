@@ -7,7 +7,7 @@
           <div style="display: flex; align-items: center; gap: 1rem;">
             <div class="r20-modal-title">
               <i class="ri-printer-fill" style="margin-right: 0.35rem;"></i>
-              ROLL20 CHARACTER SHEET &amp; MACROS
+              Roll20 Character Sheet &amp; Macros
             </div>
             <div class="r20-tab-pills">
               <button

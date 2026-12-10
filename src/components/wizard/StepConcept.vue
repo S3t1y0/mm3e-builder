@@ -136,7 +136,7 @@
     <div class="card mb-4" style="padding: 1.25rem;">
       <h4 class="section-title">Origin Descriptors</h4>
       <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.75rem;">
-        Select one or more power sources to establish character descriptors and narrative counter-measures.
+        Select power sources to define your character's descriptors.
       </p>
       <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
         <button

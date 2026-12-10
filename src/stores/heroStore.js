@@ -1413,6 +1413,12 @@ export const useHeroStore = defineStore('hero', {
       if (!Array.isArray(this.character.activeConditions)) {
         this.character.activeConditions = [];
       }
+      if (name === 'Normal') {
+        const hadNormal = this.character.activeConditions.includes('Normal');
+        this.character.activeConditions = this.character.activeConditions.filter(c => c !== 'Normal');
+        if (hadNormal) this.pushHistory();
+        return;
+      }
       const idx = this.character.activeConditions.indexOf(name);
       if (idx !== -1) {
         this.character.activeConditions.splice(idx, 1);

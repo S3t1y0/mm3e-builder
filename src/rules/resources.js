@@ -20,7 +20,7 @@ export const WEAPON_TRAITS = [
   { id: 'Area Cone', label: 'Area (Cone 60 ft)', cost: 1, desc: 'Cone shaped blast from user.' },
   { id: 'Area Line', label: 'Area (Line 30 ft)', cost: 1, desc: 'Linear path effect.' },
   { id: 'Homing', label: 'Homing', cost: 1, desc: 'Reroll attack on following round if missed.' },
-  { id: 'Affliction', label: 'Affliction', cost: 0, desc: 'Inflicts conditions rather than lethal damage (e.g. Taser, Tear Gas).' }
+  { id: 'Affliction', label: 'Affliction', cost: 0, desc: 'Inflicts conditions rather than physical damage (e.g. Taser, Tear Gas).' }
 ];
 
 export const VEHICLE_SIZES = [

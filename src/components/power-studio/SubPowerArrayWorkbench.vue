@@ -33,12 +33,12 @@
       </summary>
       <div class="array-rules-content">
         <p>
-          In Mutants & Masterminds 3e, an <strong>Array</strong> has a point capacity determined by its most expensive primary effect (<strong>{{ arrayCapacity }} PP</strong>).
+          In Mutants &amp; Masterminds 3e, an <strong>Array</strong> takes its point limit from the primary effect (<strong>{{ arrayCapacity }} PP</strong>).
         </p>
         <ul>
-          <li><strong>Standard Slot</strong> (+1 flat PP): Alternate effects swapped as a free action (mutually exclusive).</li>
-          <li><strong>Dynamic Slot</strong> (+2 flat PP): Alternate effects that can simultaneously share points from the pool.</li>
-          <li>The internal cost of any alternate effect cannot exceed the primary effect's capacity ({{ arrayCapacity }} PP).</li>
+          <li><strong>Standard Slot</strong> (+1 flat PP): Alternate effects switched as a free action (only one active at a time).</li>
+          <li><strong>Dynamic Array</strong> (+1 PP on base effect, +2 PP per dynamic slot): Alternate slots can split points from the shared pool simultaneously.</li>
+          <li>The base cost of any alternate slot cannot exceed the primary effect's cost ({{ arrayCapacity }} PP).</li>
         </ul>
       </div>
     </details>

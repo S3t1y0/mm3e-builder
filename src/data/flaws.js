@@ -801,7 +801,7 @@ export const FLAWS = [
     "appliesTo": [
       "Leaping"
     ],
-    "desc": "In order to use Leaping, you must make an Acrobatics skill check (DC 10). Each point your check exceeds 10 provides 1 rank of your Leaping effect."
+    "desc": "To use Leaping, make an Acrobatics skill check (DC 10). Each point your check exceeds 10 grants 1 rank of your Leaping effect."
   },
   {
     "name": "Action (Standard Action)",

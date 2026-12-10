@@ -172,7 +172,7 @@
       <!-- Runtime Error Boundary Fallback -->
       <div v-if="runtimeError" class="card mb-3 runtime-error-banner">
         <i class="ri-alert-line error-icon"></i>
-        <h3 class="error-title">Tactical Sheet Recovery State</h3>
+        <h3 class="error-title">Sheet Recovery</h3>
         <p class="error-desc">{{ runtimeError.message || 'An unexpected rendering error occurred.' }}</p>
         <button class="btn btn-secondary btn-sm" @click="runtimeError = null">
           <i class="ri-refresh-line"></i> Dismiss & Retry

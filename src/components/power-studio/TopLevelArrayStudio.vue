@@ -8,7 +8,7 @@
           <span class="badge-tag">Alternate Effects</span>
           <h5 class="invitation-title">Power Array (Alternate Effects)</h5>
           <p class="invitation-desc">
-            Build alternate powers or modes that share the primary effect's PP pool at an economical rate (+1 PP for standard alternate effect, +2 PP for dynamic alternate effect).
+            Share the primary effect's PP pool across alternate modes (+1 PP per standard alternate effect, or +1 PP on the primary effect plus +2 PP per dynamic slot).
           </p>
         </div>
       </div>

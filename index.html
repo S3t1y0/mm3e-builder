@@ -16,7 +16,7 @@
   <title>Mutants & Masterminds 3e Character Builder & Sheet</title>
   <meta name="title" content="Mutants & Masterminds 3e Character Builder & Sheet" />
   <meta name="description"
-    content="Free online character builder and tactical sheet for Mutants & Masterminds 3rd Edition (M&M 3e). Automated PP calculator, PL caps, and Roll20 export." />
+    content="Free online character builder and sheet for Mutants & Masterminds 3rd Edition (M&M 3e). Automated PP calculator, PL caps, and Roll20 export." />
   <meta name="keywords"
     content="mutants and masterminds, mm3e, mutants & masterminds 3e, character builder, character sheet, power studio, tabletop rpg, d20 hero system, roll20 vtt, superhero rpg character generator, m&m 3e builder" />
   <meta name="author" content="Mutants & Masterminds Community" />
@@ -42,14 +42,14 @@
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Mutants & Masterminds 3e Character Builder & Tactical Sheet Interface" />
+  <meta property="og:image:alt" content="Mutants & Masterminds 3e Character Builder & Sheet Interface" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://mm3e-builder.vercel.app/" />
   <meta name="twitter:title" content="Mutants & Masterminds 3e Character Builder & Sheet" />
   <meta name="twitter:description"
-    content="Free online superhero character creator and tactical sheet for Mutants & Masterminds 3e. Automated PP bookkeeping and Roll20 VTT integration." />
+    content="Free online superhero character creator and sheet for Mutants & Masterminds 3e. Automated PP bookkeeping and Roll20 VTT integration." />
   <meta name="twitter:image" content="https://mm3e-builder.vercel.app/og-image.jpg?v=2" />
 
   <!-- Structured Data (JSON-LD Schema) for Google Site Names & Rich Snippets -->
@@ -67,14 +67,14 @@
             "Mutants & Masterminds 3e Builder",
             "MM3E Builder"
           ],
-          "description": "Free online character builder, tactical character sheet, and power construction studio for Mutants & Masterminds 3rd Edition."
+          "description": "Free online character builder, character sheet, and power studio for Mutants & Masterminds 3rd Edition."
         },
         {
           "@type": "WebApplication",
           "@id": "https://mm3e-builder.vercel.app/#webapp",
           "name": "Mutants & Masterminds 3e Character Builder",
           "url": "https://mm3e-builder.vercel.app/",
-          "description": "Interactive character builder, tactical character sheet, and power construction workspace for Mutants & Masterminds 3rd Edition tabletop roleplaying game.",
+          "description": "Interactive character builder, play sheet, and power editor for Mutants & Masterminds 3rd Edition tabletop roleplaying game.",
           "applicationCategory": "GameApplication",
           "genre": "Tabletop RPG",
           "operatingSystem": "All",
@@ -85,11 +85,11 @@
             "priceCurrency": "USD"
           },
           "featureList": [
-            "Automated Power Point (PP) bookkeeping and budgeting",
-            "Power Level (PL) cap calculation and validation",
-            "Power Studio with fractional costs, arrays, and alternate effects",
-            "Interactive tactical character sheet with one-click d20 rolls",
-            "Roll20 VTT Chrome extension bridge and print export"
+            "Power Point (PP) budgeting across abilities, defenses, skills, advantages, and powers",
+            "Power Level (PL) cap checks for attacks and defense pairs",
+            "Power Studio with fractional costs, alternate effect arrays, and devices",
+            "Interactive character sheet with d20 dice rolls",
+            "Roll20 VTT extension bridge, PDF sheet print, and JSON/Markdown/BBCode exports"
           ]
         }
       ]
@@ -103,8 +103,6 @@
     href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap"
     rel="stylesheet" />
   <style>
-    /* Prevent flash of unstyled/pre-rendered content (FOUC) on refresh while keeping 
-       100% semantic visibility for search engine crawlers (Google, Bing, Seobility). */
     body {
       margin: 0;
       background-color: #0b1120;
@@ -124,58 +122,31 @@
 </head>
 
 <body>
-  <!-- Pre-hydration Content: Crawlers and search engine bots parse this semantic content immediately before Vue mounts -->
   <div id="app">
     <main class="seo-crawler-content">
       <header>
         <h1>Mutants &amp; Masterminds 3e Character Builder &amp; Sheet</h1>
-        <p>Welcome to the free digital character builder, tactical character sheet, and power construction studio for the Mutants &amp; Masterminds 3rd Edition (M&amp;M 3e / D20 Hero System) tabletop roleplaying game.</p>
+        <p>Browser-based character builder, interactive sheet, and power editor for Mutants &amp; Masterminds 3rd Edition (D20 Hero System).</p>
       </header>
 
-      <nav aria-label="Quick Feature Navigation">
-        <h2>Quick Feature Navigation</h2>
-        <ul>
-          <li><a href="#character-sheet">Interactive Tactical Character Sheet</a></li>
-          <li><a href="#creation-wizard">Guided Character Creation Wizard</a></li>
-          <li><a href="#power-studio">Advanced Superpower Studio &amp; Array Builder</a></li>
-          <li><a href="#official-print">Deluxe PDF Print Sheet (Classic 3E Format)</a></li>
-          <li><a href="#roll20-bridge">Roll20 VTT Companion Extension &amp; Macros</a></li>
-        </ul>
-      </nav>
-
-      <section id="automated-rules">
-        <h2>Automated Power Point Bookkeeping &amp; PL Validation</h2>
-        <p>Building superhero characters in the D20 Hero System requires careful mathematical budgeting. This application automates all Power Point (PP) bookkeeping, ability modifiers, and Power Level (PL) cap calculations.</p>
-        <p>The builder dynamically verifies offensive caps (Attack Bonus + Effect Rank) and defensive caps (Dodge/Parry + Toughness, Fortitude + Will) in accordance with standard Mutants &amp; Masterminds 3rd Edition rules.</p>
-      </section>
-
       <section id="core-capabilities">
-        <h2>Core Features for Superhero Tabletop RPG Campaigns</h2>
+        <h2>Features</h2>
         <ul>
-          <li id="character-sheet"><strong>Tactical Character Sheet:</strong> Manage active conditions, dynamic defenses, attack maneuvers, initiative rolls, and hero point reserves during live play.</li>
-          <li id="creation-wizard"><strong>Creation Wizard:</strong> Build heroes from the ground up or select pre-configured archetypes such as Battlesuit, Speedster, Mystic, Paragon, and Martial Artist.</li>
-          <li id="power-studio"><strong>Superpower Studio:</strong> Design custom superpowers with dynamic extras, flat modifiers, flaws, and alternate effect arrays with automated cost-per-rank calculations.</li>
-          <li id="official-print"><strong>Deluxe Sheet Print (PDF):</strong> Export clean, two-page classic character sheets optimized for A4 and Letter print formats.</li>
-          <li id="roll20-bridge"><strong>Roll20 VTT Integration:</strong> Generate one-click Roll20 chat macros, markdown summaries, BBCode forum sheets, and connect with our companion browser extension.</li>
+          <li id="character-sheet"><strong>Character Sheet:</strong> Tracks abilities, defenses, skills, advantages, conditions, equipment, and attack rolls during play.</li>
+          <li id="creation-wizard"><strong>Character Wizard:</strong> Nine-step builder with PL 10 archetypes (Battlesuit, Speedster, Mystic, Paragon, Martial Artist, and others).</li>
+          <li id="power-studio"><strong>Power Studio:</strong> Builds custom powers with extras, flaws, linked effects, alternate arrays, and devices using M&amp;M 3e point math.</li>
+          <li id="official-print"><strong>Print &amp; Exports:</strong> Two-page A4/Letter sheet print, Roll20 macros, JSON backup, Markdown, BBCode, and plain text.</li>
+          <li id="roll20-bridge"><strong>Roll20 Companion Extension:</strong> Sends sheet rolls directly to Roll20 campaign chat.</li>
         </ul>
-      </section>
-
-      <section id="hero-creation-guide">
-        <h2>Step-by-Step Character Creation Guide</h2>
-        <p>First, choose your campaign Power Level. Standard superhero games start at Power Level 10 with a starting budget of 150 Power Points.</p>
-        <p>Next, allocate your primary ability scores across Strength, Agility, Fighting, Awareness, Stamina, Dexterity, Intellect, and Presence.</p>
-        <p>Then, craft your superpowers using base effect types like Damage, Affliction, Movement, and Protection. Apply modifiers to fit your superhero origin story.</p>
-        <p>Finally, balance your defensive caps and select essential combat advantages and skills to complete your hero profile.</p>
       </section>
 
       <section id="tabletop-resources">
-        <h2>Tabletop Roleplaying Game Resources</h2>
-        <p>Explore game rules, character concepts, and virtual tabletop tools across the superhero gaming community:</p>
+        <h2>References</h2>
         <ul>
-          <li><a href="https://greenronin.com/" target="_blank" rel="noopener noreferrer">Green Ronin Publishing</a> &mdash; Publisher of Mutants &amp; Masterminds.</li>
-          <li><a href="https://www.d20herosrd.com/" target="_blank" rel="noopener noreferrer">D20 Hero SRD</a> &mdash; Open Gaming License rules reference and character creation guide.</li>
-          <li><a href="https://roll20.net/" target="_blank" rel="noopener noreferrer">Roll20 Virtual Tabletop</a> &mdash; Virtual tabletop platform for online superhero campaigns.</li>
-          <li><a href="https://github.com/S3t1y0/mm3e-builder" target="_blank" rel="noopener noreferrer">MM3E Builder GitHub Repository</a> &mdash; Open-source codebase, community feedback, and release notes.</li>
+          <li><a href="https://greenronin.com/" target="_blank" rel="noopener noreferrer">Green Ronin Publishing</a>: Publisher of Mutants &amp; Masterminds.</li>
+          <li><a href="https://www.d20herosrd.com/" target="_blank" rel="noopener noreferrer">D20 Hero SRD</a>: Open Game License rules reference for M&amp;M 3e.</li>
+          <li><a href="https://roll20.net/" target="_blank" rel="noopener noreferrer">Roll20 Virtual Tabletop</a>: Virtual tabletop platform for online campaigns.</li>
+          <li><a href="https://github.com/S3t1y0/mm3e-builder" target="_blank" rel="noopener noreferrer">MM3E Builder GitHub Repository</a>: Source code and extension releases.</li>
         </ul>
       </section>
     </main>

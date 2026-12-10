@@ -52,12 +52,9 @@
               <div class="vault-status-title-group">
                 <div class="vault-status-title">
                   Auto-Save Active
-                  <span class="badge badge-success-subtle">
-                    <i class="ri-shield-check-line"></i> Protected
-                  </span>
                 </div>
                 <div class="vault-status-desc">
-                  Hero data automatically saves to your browser with every change. Your character will not be lost if the tab closes or browser restarts.
+                  Changes save automatically to this browser's local storage. Export a JSON backup before clearing site data or switching devices.
                 </div>
               </div>
             </div>

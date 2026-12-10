@@ -1,7 +1,7 @@
 {
   "name": "Mutants & Masterminds 3e Character Builder",
   "short_name": "MM3E Builder",
-  "description": "Character builder and tactical sheet for Mutants & Masterminds 3rd Edition",
+  "description": "Character builder and sheet for Mutants & Masterminds 3rd Edition",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0d1117",

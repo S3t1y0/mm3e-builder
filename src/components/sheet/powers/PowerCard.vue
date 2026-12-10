@@ -415,7 +415,7 @@
               <!-- Core Rulebook Callout Reference -->
               <div class="rulebook-callout-box">
                 <span class="rulebook-caption">
-                  <i class="ri-book-open-line"></i> Core Rulebook Mechanics:
+                  <i class="ri-book-open-line"></i> Effect Rules:
                 </span>
                 <p class="dossier-desc-text">
                   {{ getEffectDesc(getActiveEffect(pow).baseEffect) }}
@@ -657,7 +657,7 @@
                     <!-- Core Rules Reference in Callout Box -->
                     <div class="rulebook-callout-box linked">
                       <span class="rulebook-caption">
-                        <i class="ri-book-open-line"></i> Core Rulebook Mechanics:
+                        <i class="ri-book-open-line"></i> Effect Rules:
                       </span>
                       <p class="dossier-desc-text linked-rules-text">
                         {{ getEffectDesc(linked.baseEffect) }}
@@ -909,7 +909,7 @@
                 <!-- Core Rulebook Callout Reference -->
                 <div class="rulebook-callout-box">
                   <span class="rulebook-caption">
-                    <i class="ri-book-open-line"></i> Core Rulebook Mechanics:
+                    <i class="ri-book-open-line"></i> Effect Rules:
                   </span>
                   <p class="dossier-desc-text sub">
                     {{ getEffectDesc(getSubPowerActiveEffect(sub).baseEffect) }}
@@ -1117,7 +1117,7 @@
                     <!-- Rulebook Mechanics for Linked Effect -->
                     <div class="rulebook-callout-box linked">
                       <span class="rulebook-caption">
-                        <i class="ri-book-open-line"></i> Core Rulebook Mechanics:
+                        <i class="ri-book-open-line"></i> Effect Rules:
                       </span>
                       <p class="dossier-desc-text linked-rules-text">
                         {{ getEffectDesc(linked.baseEffect) }}
@@ -1343,7 +1343,7 @@
                   <!-- Core Rulebook Callout Reference -->
                   <div class="rulebook-callout-box">
                     <span class="rulebook-caption">
-                      <i class="ri-book-open-line"></i> Core Rulebook Mechanics:
+                      <i class="ri-book-open-line"></i> Effect Rules:
                     </span>
                     <p class="dossier-desc-text sub">{{ getEffectDesc(getSubPowerActiveEffect(sub).baseEffect) }}</p>
                   </div>
@@ -1515,7 +1515,7 @@
                     <!-- 4. Core Rules Reference in Callout Box -->
                     <div class="rulebook-callout-box linked">
                       <span class="rulebook-caption">
-                        <i class="ri-book-open-line"></i> Core Rulebook Mechanics:
+                        <i class="ri-book-open-line"></i> Effect Rules:
                       </span>
                       <p class="dossier-desc-text linked-rules-text">
                         {{ getEffectDesc(linked.baseEffect) }}

@@ -67,7 +67,7 @@
                 :class="{ active: filterTab === 'basic' }"
                 @click="filterTab = 'basic'"
               >
-                Basic ({{ BASIC_CONDITIONS.length }})
+                Basic ({{ selectableBasicConditions.length }})
               </button>
               <button
                 type="button"
@@ -232,8 +232,10 @@ const ABILITY_CODES = ['STR', 'STA', 'AGL', 'DEX', 'FGT', 'INT', 'AWE', 'PRE'];
 const searchQuery = ref('');
 const filterTab = ref('all'); // 'all' | 'basic' | 'combined'
 
+const selectableBasicConditions = BASIC_CONDITIONS.filter(c => c.name !== 'Normal');
+
 const allConditions = computed(() => {
-  const basics = BASIC_CONDITIONS.map(c => ({
+  const basics = selectableBasicConditions.map(c => ({
     ...c,
     isCombined: false,
     briefEffect: getConditionBriefEffect(c.name),

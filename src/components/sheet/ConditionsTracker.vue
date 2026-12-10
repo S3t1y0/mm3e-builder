@@ -252,7 +252,7 @@
       <div class="cond-group-title">BASIC CONDITIONS</div>
       <div class="cond-chips-flex">
         <button
-          v-for="c in BASIC_CONDITIONS"
+          v-for="c in selectableBasicConditions"
           :key="c.name"
           class="cond-chip"
           :class="{
@@ -342,6 +342,7 @@ import { BASIC_CONDITIONS, COMBINED_CONDITIONS, DEBILITATED_EFFECTS } from '../.
 const heroStore = useHeroStore();
 
 const ABILITY_CODES = ['STR', 'STA', 'AGL', 'DEX', 'FGT', 'INT', 'AWE', 'PRE'];
+const selectableBasicConditions = BASIC_CONDITIONS.filter(c => c.name !== 'Normal');
 const isDebilitatedDrawerOpen = ref(false);
 const hoveredAbility = ref(null);
 

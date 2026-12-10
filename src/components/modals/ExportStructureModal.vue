@@ -17,7 +17,7 @@
           <div>
             <h2 id="export-structure-modal-title" class="header-title">Export Structure &amp; Detail Settings</h2>
             <p class="header-subtitle">
-              Customize power profiling depth, rules references, and visible sections across text exports and Deluxe PDF sheet.
+              Choose which power details, rules text, and sheet sections to include in text exports and the PDF sheet.
             </p>
           </div>
         </div>

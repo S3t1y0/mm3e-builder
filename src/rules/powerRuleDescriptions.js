@@ -184,7 +184,7 @@ export const EFFECT_RULE_SUMMARIES = {
   'shrinking': 'Decreases physical size, boosting Dodge, Parry, and Stealth bonuses at reduced Strength.',
   'speed': 'Runs overland at superhuman speed rank on the Measurements Table.',
   'summon': 'Calls forth an independent minion or creature with (rank × 15) character points.',
-  'swimming': 'Swims effortlessly through water at water speed equal to rank minus 2.',
+  'swimming': 'Moves through water at water speed rank equal to rank minus 2.',
   'teleport': 'Instantly relocates without crossing intervening space up to rank distance (carrying up to 50 lbs default) as a move action.',
   'transform': 'Transmutes inanimate objects into different forms or materials via touch.',
   'variable': 'Allocates a versatile pool of (rank × 5) character points to powers fitting a central theme.',
