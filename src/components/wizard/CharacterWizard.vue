@@ -172,7 +172,7 @@ const steps = [
   { id: 4, title: 'Skills', component: StepSkills, tip: 'Skills cost 1 PP per 2 ranks. Add Close Combat or Ranged Combat skills to specialize with specific weapons or powers.' },
   { id: 5, title: 'Advantages', component: StepAdvantages, tip: 'Power Attack and All-out Attack provide tactical versatility by trading attack bonuses for effect rank or defense.' },
   { id: 6, title: 'Powers', component: StepPowers, tip: 'Group alternate powers into an Array at a fraction of the cost (+1 PP per Alternate Effect).' },
-  { id: 7, title: 'Equipment', component: StepEquipment, tip: 'Equipment is purchased with Equipment Points (EP) at 1 PP = 5 EP. Vehicles and Headquarters can also be shared with team members.' },
+  { id: 7, title: 'Equipment', component: StepEquipment, tip: 'Equipment represents ordinary gear that can be lost or damaged without Hero Points; use Removable Powers for signature Devices. Note that armor Protection and shield bonuses do not stack with Defense-boosting Powers of the same type.' },
   { id: 8, title: 'Complications', component: StepComplications, tip: 'Complications give the GM story hooks and award Hero Points during play.' },
   { id: 9, title: 'Review', component: StepReview, tip: 'Check your PP budget, equipment points, and defense limits before finalizing your character.' }
 ];
