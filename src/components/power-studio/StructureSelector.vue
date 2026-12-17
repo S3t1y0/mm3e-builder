@@ -55,7 +55,7 @@
             :class="{ active: !builderStore.power.deviceConfig?.type || builderStore.power.deviceConfig.type === 'none' }"
             @click="builderStore.setDeviceDiscountType('none')"
           >
-            Inherent
+            None
           </button>
           <button
             type="button"
@@ -76,11 +76,26 @@
         </div>
       </div>
 
+      <!-- Indestructible Toggle (applies -1 flat reduction to Removable discount) -->
+      <label
+        v-if="builderStore.power.deviceConfig?.type === 'removable' || builderStore.power.deviceConfig?.type === 'easily_removable'"
+        class="compact-indestructible-toggle"
+        :class="{ active: builderStore.power.deviceConfig?.indestructible }"
+        title="Indestructible reduces total Removable discount by 1 flat point."
+      >
+        <input
+          type="checkbox"
+          :checked="Boolean(builderStore.power.deviceConfig?.indestructible)"
+          @change="builderStore.setDeviceIndestructible($event.target.checked)"
+        />
+        <span>Indestructible (-1 flat discount reduction)</span>
+      </label>
+
       <!-- Activation Flaw Strip -->
       <div class="compact-flaw-strip">
         <span class="flaw-label">
           <i class="ri-timer-flash-line text-amber"></i>
-          <span>Action:</span>
+          <span>Activation:</span>
         </span>
 
         <div class="flaw-mini-chips">
@@ -90,7 +105,7 @@
             :class="{ active: !builderStore.power.activation || builderStore.power.activation === 'none' }"
             @click="builderStore.setActivation('none')"
           >
-            Instant
+            None
           </button>
           <button
             type="button"
@@ -254,5 +269,36 @@ const builderStore = usePowerBuilderStore();
   background: rgba(245, 158, 11, 0.14);
   border-color: rgba(245, 158, 11, 0.45);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.compact-indestructible-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.26rem 0.45rem;
+  border-radius: var(--radius-xs);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--trans-fast);
+}
+
+.compact-indestructible-toggle:hover {
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.compact-indestructible-toggle.active {
+  background: rgba(56, 189, 248, 0.1);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #7dd3fc;
+}
+
+.compact-indestructible-toggle input[type="checkbox"] {
+  accent-color: #38bdf8;
+  margin: 0;
 }
 </style>

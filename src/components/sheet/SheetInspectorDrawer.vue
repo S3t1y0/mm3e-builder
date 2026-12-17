@@ -174,7 +174,7 @@
                 </h4>
                 <div class="str-benchmarks-card">
                   <div class="bm-row">
-                    <span class="bm-label">Max Load (Heavy):</span>
+                    <span class="bm-label">Max Lift Capacity:</span>
                     <strong class="bm-val font-mono text-cyan">{{ strLiftingCapacity }}</strong>
                   </div>
                   <div class="bm-row">
@@ -269,11 +269,8 @@
               <span v-if="isSkillUntrainedLocked" class="skill-meta-tag is-locked">
                 <i class="ri-lock-line"></i> Trained Only (Locked)
               </span>
-              <span v-else-if="isTrainedOnly && uiStore.bypassTrainedOnly && !isSkillTrained && !hasJackOfAllTrades" class="skill-meta-tag is-bypassed">
-                <i class="ri-lock-unlock-line"></i> Untrained (Bypassed)
-              </span>
               <span v-else-if="isTrainedOnly && hasJackOfAllTrades && !isSkillTrained" class="skill-meta-tag is-jack">
-                <i class="ri-shield-check-line"></i> Jack-of-all-Trades
+                <i class="ri-shield-check-line"></i> Jack-of-all-trades
               </span>
               <span v-else-if="isTrainedOnly" class="skill-meta-tag is-trained-req">
                 <i class="ri-checkbox-circle-line"></i> Trained Only
@@ -296,18 +293,8 @@
               <div class="callout-content">
                 <strong class="callout-title">Trained Only Skill</strong>
                 <p class="callout-text">
-                  Official M&M 3e rules require at least 1 rank to attempt this skill. Untrained attempts automatically fail unless your hero possesses the <em>Jack-of-all-Trades</em> advantage.
+                  Official M&M 3e rules require at least 1 rank to attempt this skill. Untrained attempts automatically fail unless your hero possesses the <em>Jack-of-all-trades</em> advantage.
                 </p>
-                <div class="callout-bypass-action">
-                  <button
-                    type="button"
-                    class="btn-callout-bypass"
-                    @click="uiStore.toggleBypassTrainedOnly(true)"
-                  >
-                    <i class="ri-lock-unlock-line"></i>
-                    <span>Bypass Trained Only Restriction</span>
-                  </button>
-                </div>
               </div>
             </div>
 
@@ -394,10 +381,10 @@
                 <div class="ledger-val">
                   <span
                     class="skill-train-pill"
-                    :class="isSkillTrained ? 'is-trained' : (uiStore.bypassTrainedOnly && isTrainedOnly ? 'is-bypassed' : 'is-untrained')"
+                    :class="isSkillTrained ? 'is-trained' : (hasJackOfAllTrades && isTrainedOnly ? 'is-jack' : 'is-untrained')"
                   >
-                    <i :class="isSkillTrained ? 'ri-checkbox-circle-fill' : (uiStore.bypassTrainedOnly && isTrainedOnly ? 'ri-lock-unlock-line' : 'ri-record-circle-line')"></i>
-                    <span>{{ isSkillTrained ? 'Trained' : (uiStore.bypassTrainedOnly && isTrainedOnly ? 'Untrained (Bypassed)' : 'Untrained') }}</span>
+                    <i :class="isSkillTrained ? 'ri-checkbox-circle-fill' : (hasJackOfAllTrades && isTrainedOnly ? 'ri-shield-check-line' : 'ri-record-circle-line')"></i>
+                    <span>{{ isSkillTrained ? 'Trained' : (hasJackOfAllTrades && isTrainedOnly ? 'Untrained (Jack-of-all-trades)' : 'Untrained') }}</span>
                   </span>
                 </div>
               </div>
@@ -439,7 +426,7 @@
               <!-- Routine Checks Card -->
               <div v-if="skEditorial.routine" class="editorial-section">
                 <h4 class="editorial-heading">
-                  <i class="ri-checkbox-circle-line"></i> Routine Checks (Take 10)
+                  <i class="ri-checkbox-circle-line"></i> Routine Checks (10 + Modifier)
                 </h4>
                 <p class="editorial-prose">{{ skEditorial.routine }}</p>
               </div>
@@ -869,10 +856,10 @@
                 </div>
               </div>
 
-              <!-- Synergistic Advantages List -->
+              <!-- Related Advantages List -->
               <div v-if="synergyAdvantagesStatus?.length" class="editorial-section">
                 <h4 class="editorial-heading">
-                  <i class="ri-medal-line"></i> Synergistic Advantages
+                  <i class="ri-medal-line"></i> Related Advantages
                 </h4>
                 <div class="synergy-adv-grid">
                   <div
@@ -923,10 +910,14 @@
             <!-- Vertical Tactical Ledger Table -->
             <div class="dndb-stat-ledger">
               <div class="ledger-row is-total-row">
-                <span class="ledger-label">Total Resistance Rank</span>
+                <span class="ledger-label">
+                  {{ (defKey === 'DODGE' || defKey === 'PARRY') ? 'Active Defense Rank' : 'Resistance Check Bonus' }}
+                </span>
                 <span class="ledger-val font-mono" :class="isDefStaAbsent && defKey === 'FORTITUDE' ? 'text-emerald' : 'text-cyan'">
                   {{ isDefStaAbsent && defKey === 'FORTITUDE' ? 'Immune (-)' : formatModifier(defTotalValue) }}
-                  <span v-if="!(isDefStaAbsent && defKey === 'FORTITUDE')" class="total-dc-pill font-mono">DC {{ 10 + (defTotalValue || 0) }}</span>
+                  <span v-if="!(isDefStaAbsent && defKey === 'FORTITUDE') && (defKey === 'DODGE' || defKey === 'PARRY')" class="total-dc-pill font-mono">
+                    Defense Class {{ 10 + (defTotalValue || 0) }}
+                  </span>
                 </span>
               </div>
 
@@ -1000,7 +991,7 @@
 
               <!-- Condition Modifiers -->
               <div v-if="heroStore.character.injuries > 0 && defKey === 'TOUGHNESS'" class="ledger-row is-penalty-row">
-                <span class="ledger-label">Bruised Penalties</span>
+                <span class="ledger-label">Damage Penalties</span>
                 <span class="ledger-val font-mono text-crimson">-{{ heroStore.character.injuries }}</span>
               </div>
               <div v-if="heroStore.conditionModifiers.isDefenseless && (defKey === 'DODGE' || defKey === 'PARRY')" class="ledger-row is-penalty-row">
@@ -1012,9 +1003,9 @@
                 <span class="ledger-val font-mono text-amber">Halved</span>
               </div>
               <div v-if="heroStore.conditionModifiers.isProne && (defKey === 'DODGE' || defKey === 'PARRY')" class="ledger-row" :class="defKey === 'DODGE' ? 'has-bonus' : 'is-penalty-row'">
-                <span class="ledger-label">Prone Posture</span>
+                <span class="ledger-label">Prone Condition</span>
                 <span class="ledger-val font-mono" :class="defKey === 'DODGE' ? 'text-emerald' : 'text-crimson'">
-                  {{ defKey === 'DODGE' ? '+5 vs Ranged (>10ft)' : '-5 vs Close' }}
+                  {{ defKey === 'DODGE' ? 'Foes -5 Ranged Atk' : 'Foes +5 Close Atk' }}
                 </span>
               </div>
               <div v-if="heroStore.conditionModifiers.checkPenalty !== 0 && (defKey === 'FORTITUDE' || defKey === 'WILL')" class="ledger-row is-penalty-row">
@@ -1045,7 +1036,7 @@
               >
                 <i :class="heroStore.isDying && defKey === 'FORTITUDE' ? 'ri-skull-line' : 'ri-dice-line'"></i>
                 <span v-if="isDefStaAbsent && defKey === 'FORTITUDE'">Immune to Fortitude Checks</span>
-                <span v-else-if="heroStore.isDying && defKey === 'FORTITUDE'">Roll Dying Stabilization Check (DC 15)</span>
+                <span v-else-if="heroStore.isDying && defKey === 'FORTITUDE'">Roll Fortitude Check (Dying, DC 15)</span>
                 <span v-else>Roll {{ defName }} Resistance (d20{{ formatModifier(defTotalValue) }})</span>
               </button>
             </div>
@@ -1111,17 +1102,17 @@
                   </p>
                 </div>
 
-                <!-- Bruised Injury Tracker -->
+                <!-- Damage Penalty Tracker -->
                 <div class="workshop-mini-card" :class="{ 'has-injuries': heroStore.character.injuries > 0 }">
                   <div class="mini-card-header">
-                    <span class="mini-card-label">Active Bruises</span>
+                    <span class="mini-card-label">Active Damage Penalties (-1)</span>
                     <div class="injury-counter-wrap">
                       <button
                         type="button"
                         class="btn-injury-step"
                         :disabled="!heroStore.character.injuries || heroStore.character.injuries <= 0"
                         @click="healInjury"
-                        aria-label="Heal 1 Bruise"
+                        aria-label="Remove 1 Damage Penalty"
                       >-</button>
                       <strong class="injury-num font-mono" :class="heroStore.character.injuries > 0 ? 'text-crimson' : 'text-slate-300'">
                         {{ heroStore.character.injuries || 0 }}
@@ -1130,12 +1121,12 @@
                         type="button"
                         class="btn-injury-step"
                         @click="addInjury"
-                        aria-label="Add 1 Bruise"
+                        aria-label="Add 1 Damage Penalty"
                       >+</button>
                     </div>
                   </div>
                   <p class="mini-card-desc">
-                    Each bruise imposes a cumulative -1 penalty on subsequent Toughness resistance checks.
+                    Each failed Toughness check (1-3 degrees) adds a cumulative -1 circumstance penalty to further Toughness checks against Damage.
                   </p>
                 </div>
               </div>
@@ -1207,10 +1198,10 @@
                 </p>
               </div>
 
-              <!-- Synergistic Advantages List -->
+              <!-- Related Advantages List -->
               <div v-if="defEditorial.synergisticAdvantages?.length" class="editorial-section">
                 <h4 class="editorial-heading">
-                  <i class="ri-award-line"></i> Synergistic Advantages
+                  <i class="ri-award-line"></i> Related Advantages
                 </h4>
                 <div class="synergy-adv-grid">
                   <div
@@ -1319,149 +1310,13 @@
           </div>
 
           <!-- 2. POWER INSPECTOR -->
-          <div v-else-if="currentType === 'power' && data" class="inspector-content-pane power-view">
-            <!-- Vertical Tactical Ledger Table -->
-            <div class="dndb-stat-ledger">
-              <div class="ledger-row is-total-row">
-                <span class="ledger-label">Power Structure</span>
-                <span class="ledger-val text-cyan font-mono">{{ (data.type || 'Standard').toUpperCase() }}</span>
-              </div>
-              <div class="ledger-row">
-                <span class="ledger-label">Total Cost</span>
-                <span class="ledger-val font-mono text-amber">{{ powerTotalCost }} PP</span>
-              </div>
-              <div class="ledger-row">
-                <span class="ledger-label">Action</span>
-                <span class="ledger-val font-mono">{{ primaryAction }}</span>
-              </div>
-              <div class="ledger-row">
-                <span class="ledger-label">Range</span>
-                <span class="ledger-val font-mono">{{ primaryRange }}</span>
-              </div>
-              <div class="ledger-row">
-                <span class="ledger-label">Duration</span>
-                <span class="ledger-val font-mono">{{ primaryDuration }}</span>
-              </div>
-            </div>
-
-            <div class="dndb-ledger-divider" role="separator"></div>
-
-            <!-- Descriptors -->
-            <div v-if="powerDescriptors.length" class="drawer-section">
-              <h4 class="section-heading">
-                <i class="ri-price-tag-3-line"></i> Descriptors
-              </h4>
-              <div class="chips-flex-row">
-                <span v-for="desc in powerDescriptors" :key="desc" class="descriptor-pill">
-                  {{ desc }}
-                </span>
-              </div>
-            </div>
-
-            <!-- Base Effect Description -->
-            <div class="drawer-section">
-              <h4 class="section-heading">
-                <i class="ri-flashlight-line"></i> Primary Effect Mechanics
-              </h4>
-              <div class="power-effect-box">
-                <div class="effect-box-header">
-                  <strong>{{ data.effectType || data.name }}</strong>
-                  <span class="font-mono text-cyan">Rank {{ data.ranks || 1 }}</span>
-                </div>
-                <p class="rules-prose mt-1">
-                  {{ data.description || 'Custom superhero ability or technological device.' }}
-                </p>
-              </div>
-            </div>
-
-            <!-- Modifiers (Extras & Flaws) -->
-            <div v-if="allModifiers.length" class="drawer-section">
-              <h4 class="section-heading">
-                <i class="ri-equalizer-line"></i> Modifiers (Extras & Flaws)
-              </h4>
-              <div class="modifiers-list">
-                <div
-                  v-for="mod in allModifiers"
-                  :key="mod.name"
-                  class="mod-row"
-                  :class="mod.type === 'extra' ? 'is-extra' : 'is-flaw'"
-                >
-                  <div class="mod-info">
-                    <span class="mod-tag" :class="mod.type">
-                      {{ mod.type === 'extra' ? '+Extra' : '-Flaw' }}
-                    </span>
-                    <strong class="mod-name">{{ mod.name }}</strong>
-                    <span v-if="mod.ranks" class="mod-rank">Rank {{ mod.ranks }}</span>
-                  </div>
-                  <span class="mod-cost font-mono">
-                    {{ formatModCost(mod) }}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Device Specs if Device -->
-            <div v-if="data.type === 'device'" class="drawer-section">
-              <h4 class="section-heading">
-                <i class="ri-shield-keyhole-line"></i> Device Attributes
-              </h4>
-              <div class="device-specs-grid">
-                <div class="spec-item">
-                  <span class="spec-k">Removable:</span>
-                  <span class="spec-v">{{ data.deviceConfig?.type === 'easily_removable' ? 'Easily Removable (-2 PP per 5)' : 'Removable (-1 PP per 5)' }}</span>
-                </div>
-                <div class="spec-item">
-                  <span class="spec-k">Toughness:</span>
-                  <span class="spec-v font-mono">{{ data.deviceConfig?.toughness || 10 }}</span>
-                </div>
-                <div class="spec-item">
-                  <span class="spec-k">Descriptor:</span>
-                  <span class="spec-v">{{ data.deviceConfig?.descriptor || 'Technology' }}</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Alternate Effects if Array -->
-            <div v-if="data.alternateEffects?.length" class="drawer-section">
-              <h4 class="section-heading">
-                <i class="ri-stack-line"></i> Alternate Effects in Array ({{ data.alternateEffects.length }})
-              </h4>
-              <div class="alternate-effects-list">
-                <div
-                  v-for="(ae, idx) in data.alternateEffects"
-                  :key="ae.id || idx"
-                  class="ae-row"
-                >
-                  <div class="ae-title-row">
-                    <span class="ae-index font-mono">Alt {{ idx + 1 }}</span>
-                    <strong class="ae-name">{{ ae.name }}</strong>
-                    <span class="ae-cost font-mono">1 PP</span>
-                  </div>
-                  <p class="ae-desc">{{ ae.description || ae.effectType }}</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Action Buttons Footer -->
-            <div class="drawer-actions-strip">
-              <button
-                type="button"
-                class="btn-drawer-action btn-broadcast"
-                @click="broadcastPower"
-              >
-                <i class="ri-broadcast-line"></i>
-                <span>Broadcast to Roll20</span>
-              </button>
-              <button
-                type="button"
-                class="btn-drawer-action btn-edit-studio"
-                @click="openInPowerStudio"
-              >
-                <i class="ri-edit-line"></i>
-                <span>Edit in Power Studio</span>
-              </button>
-            </div>
-          </div>
+          <PowerInspectorView
+            v-else-if="currentType === 'power' && data"
+            :power-id="data.powerId ?? data.id ?? null"
+            :power-index="typeof data.idx === 'number' ? data.idx : -1"
+            :initial-sub-index="data.subIdx ?? null"
+            @close="close"
+          />
 
           <!-- 3. EQUIPMENT INSPECTOR -->
           <div v-else-if="currentType === 'equipment' && data" class="inspector-content-pane equipment-view">
@@ -1634,7 +1489,7 @@
                     <span class="deg-math font-mono">Missed DC by 1 to 5</span>
                   </div>
                   <p class="deg-effect">
-                    <strong>Bruised / Penalty:</strong> -1 cumulative penalty to future Toughness checks against damage.
+                    <strong>Damage Penalty:</strong> -1 cumulative circumstance penalty to future Toughness checks against Damage.
                   </p>
                 </div>
 
@@ -1704,9 +1559,8 @@
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue';
 import { useUiStore } from '../../stores/uiStore.js';
 import { useHeroStore } from '../../stores/heroStore.js';
-import { usePowerBuilderStore } from '../../stores/powerBuilderStore.js';
 import { getAdvantageRule } from '../../rules/advantages.js';
-import { calculatePowerTotalCost } from '../../rules/powerEngine.js';
+import PowerInspectorView from './powers/PowerInspectorView.vue';
 import { ABILITIES, formatModifier, ABILITY_EDITORIAL } from '../../rules/abilities.js';
 import { SKILL_ICONS, SKILL_EDITORIAL } from '../../rules/skillsEditorial.js';
 import { DEFENSE_ICONS, DEFENSE_EDITORIAL } from '../../rules/defensesEditorial.js';
@@ -1722,7 +1576,6 @@ import { sendFeatureToVTT, isVTTBridgeActive } from '../../services/vttBridge.js
 
 const uiStore = useUiStore();
 const heroStore = useHeroStore();
-const builderStore = usePowerBuilderStore();
 
 const scrollerRef = ref(null);
 
@@ -1801,13 +1654,13 @@ const typeIcon = computed(() => {
 
 const typeLabel = computed(() => {
   switch (currentType.value) {
-    case 'ability': return 'Ability Score';
+    case 'ability': return 'Ability Rank';
     case 'skill': return 'Skill';
     case 'defense': return 'Defense Trait';
     case 'advantage': return 'Advantage';
     case 'power': return 'Power / Device';
     case 'equipment': return 'Equipment';
-    case 'attack': return 'Attack Maneuver';
+    case 'attack': return 'Attack';
     default: return 'Rule Guide';
   }
 });
@@ -1973,7 +1826,7 @@ function broadcastAbility() {
   const featureData = {
     name: `${abName.value} (${abKey.value})`,
     category: 'ability',
-    type: 'Ability Score',
+    type: 'Ability Rank',
     ranks: abBaseRank.value,
     enhancedRanks: abEnhancedRanks.value,
     modifier: abTotalRank.value,
@@ -2064,7 +1917,6 @@ const hasJackOfAllTrades = computed(() => {
 });
 
 const isSkillUntrainedLocked = computed(() => {
-  if (uiStore.bypassTrainedOnly) return false;
   if (!isTrainedOnly.value) return false;
   if (isSkillTrained.value) return false;
   return !hasJackOfAllTrades.value;
@@ -2471,73 +2323,6 @@ function broadcastAdvantage() {
     specification: data.value.specification || ''
   };
   dispatchOrCopyMacro(featureData, macro, name);
-}
-
-// --- POWER SPECIFICS ---
-const powerTotalCost = computed(() => {
-  if (!data.value) return 0;
-  return calculatePowerTotalCost(data.value);
-});
-
-const primaryAction = computed(() => {
-  if (!data.value) return 'Standard';
-  return data.value.action || 'Standard';
-});
-
-const primaryRange = computed(() => {
-  if (!data.value) return 'Close';
-  return data.value.range || 'Close';
-});
-
-const primaryDuration = computed(() => {
-  if (!data.value) return 'Instant';
-  return data.value.duration || 'Instant';
-});
-
-const powerDescriptors = computed(() => {
-  if (!data.value) return [];
-  if (Array.isArray(data.value.descriptors)) return data.value.descriptors;
-  if (typeof data.value.descriptors === 'string') {
-    return data.value.descriptors.split(',').map(s => s.trim()).filter(Boolean);
-  }
-  return [];
-});
-
-const allModifiers = computed(() => {
-  if (!data.value) return [];
-  const extras = (data.value.extras || []).map(e => ({ ...e, type: 'extra' }));
-  const flaws = (data.value.flaws || []).map(f => ({ ...f, type: 'flaw' }));
-  return [...extras, ...flaws];
-});
-
-function formatModCost(mod) {
-  const sign = mod.type === 'extra' ? '+' : '-';
-  const val = Math.abs(mod.costPerRank || mod.cost || 1);
-  return `${sign}${val} PP/rank`;
-}
-
-function broadcastPower() {
-  if (!data.value) return;
-  const name = data.value.name;
-  const macro = `&{template:default} {{name=Power: ${name}}} {{Type=${data.value.type || 'Standard'}}} {{Cost=${powerTotalCost.value} PP}} {{Action=${primaryAction.value}}} {{Range=${primaryRange.value}}} {{Duration=${primaryDuration.value}}}`;
-  const featureData = {
-    name,
-    category: 'power',
-    type: data.value.type || 'Standard',
-    ranks: data.value.ranks || 1,
-    cost: powerTotalCost.value,
-    action: primaryAction.value,
-    range: primaryRange.value,
-    duration: primaryDuration.value,
-    description: data.value.description || ''
-  };
-  dispatchOrCopyMacro(featureData, macro, name);
-}
-
-function openInPowerStudio() {
-  if (!data.value) return;
-  close();
-  builderStore.loadPower(data.value);
 }
 
 // --- EQUIPMENT SPECIFICS ---

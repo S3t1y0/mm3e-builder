@@ -47,7 +47,7 @@ export const SKILLS = [
     actionType: 'Varies',
     traits: ['Trained Only'],
     desc: 'Specific field of knowledge, profession, or craft.',
-    commonSubtypes: ['Science', 'Technology', 'Criminology', 'Law', 'Magic', 'History', 'Medicine', 'Streetwise', 'Pop Culture']
+    commonSubtypes: ['Science', 'Criminal', 'Law', 'Law Enforcement', 'Magic', 'History', 'Medicine', 'Streetwise', 'Popular Culture']
   },
   {
     name: 'Insight',
@@ -103,7 +103,7 @@ export const SKILLS = [
     actionType: 'Standard',
     traits: [],
     desc: 'Specialized accuracy with specific ranged attack (e.g., Guns, Blasts, Bows).',
-    commonSubtypes: ['Firearms / Guns', 'Bows', 'Energy Blast', 'Thrown Weapons', 'Heavy Weapons']
+    commonSubtypes: ['Firearms / Guns', 'Bows', 'Energy Blast', 'Throwing', 'Heavy Weapons']
   },
   {
     name: 'Sleight of Hand',
@@ -237,12 +237,12 @@ const RANGED_CATEGORIES = {
   },
   thrown: {
     subtypeKeywords: [
-      'thrown', 'throwing', 'throw', 'shuriken', 'batarang', 'boomerang', 'dart', 'darts',
+      'thrown', 'throwing', 'throw', 'shuriken', 'boomerang', 'dart', 'darts',
       'javelin', 'javelins', 'grenade', 'grenades', 'throwing knife', 'throwing knives',
       'throwing star', 'throwing stars', 'throwing axe', 'bolas', 'sling', 'slingshot'
     ],
     attackKeywords: [
-      'thrown', 'throwing', 'throw', 'shuriken', 'batarang', 'boomerang', 'dart', 'darts',
+      'thrown', 'throwing', 'throw', 'shuriken', 'boomerang', 'dart', 'darts',
       'javelin', 'javelins', 'grenade', 'grenades', 'knife', 'dagger', 'spear', 'axe',
       'bolas', 'rock', 'sling', 'slingshot'
     ],
@@ -593,13 +593,9 @@ export { formatMod, formatModifier } from './abilities.js';
 
 export function getPlaceholderForSkill(skillName = '') {
   if (skillName === 'Close Combat') return 'e.g. Unarmed, Swords, Knives, Claws...';
-  if (skillName === 'Ranged Combat') return 'e.g. Firearms, Bows, Energy Blast, Thrown...';
-  if (skillName === 'Expertise') return 'e.g. Science, Technology, Magic, Criminology...';
+  if (skillName === 'Ranged Combat') return 'e.g. Firearms, Bows, Energy Blast, Throwing...';
+  if (skillName === 'Expertise') return 'e.g. Science, Magic, Streetwise, Law...';
   return 'Specialty or field name...';
-}
-
-export function isSignatureSkill(bonus, ranks) {
-  return (Number(ranks) || 0) >= 5 || (Number(bonus) || 0) >= 10;
 }
 
 export function getTrainedSkillsCount(skills = [], enhancedTraits = {}) {

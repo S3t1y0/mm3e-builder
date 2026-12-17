@@ -287,7 +287,7 @@ export const usePowerBuilderStore = defineStore('powerBuilder', {
       p.name = type === 'device' ? 'New Device' : type === 'compound' ? 'New Compound Power' : type === 'array' ? 'New Power Array' : 'New Power';
 
       if (type === 'device') {
-        p.deviceConfig = { type: 'removable', descriptor: 'High-Tech Equipment', toughness: 10 };
+        p.deviceConfig = { type: 'removable', descriptor: 'High-Tech Equipment', toughness: 10, indestructible: false };
         p.devicePowers = [
           createEmptyDeviceSubPower('Primary Weapon System', 'Damage')
         ];
@@ -302,7 +302,7 @@ export const usePowerBuilderStore = defineStore('powerBuilder', {
       } else if (type === 'array') {
         p.mainEffect = createEmptyEffect('Damage');
         p.alternateEffects = [
-          normalizeAlternateSlot({ name: 'Alternate Blast Mode', effect: createEmptyEffect('Blast') })
+          normalizeAlternateSlot({ name: 'Alternate Effect', effect: createEmptyEffect('Damage') })
         ];
       }
 
@@ -377,7 +377,7 @@ export const usePowerBuilderStore = defineStore('powerBuilder', {
           const primary = this.power.compoundEffects.find(c => c.isPrimaryAction) || this.power.compoundEffects[0];
           this.power.mainEffect = normalizeEffect(primary.effect);
         }
-        this.power.deviceConfig = this.power.deviceConfig || { type: 'removable', toughness: 10 };
+        this.power.deviceConfig = this.power.deviceConfig || { type: 'removable', toughness: 10, indestructible: false };
         if (this.power.deviceConfig.type === 'none') {
           this.power.deviceConfig.type = 'removable';
         }
@@ -548,12 +548,21 @@ export const usePowerBuilderStore = defineStore('powerBuilder', {
 
     setDeviceDiscountType(discountType) {
       if (!this.power.deviceConfig) {
-        this.power.deviceConfig = { type: discountType, descriptor: '', toughness: 10 };
+        this.power.deviceConfig = { type: discountType, descriptor: '', toughness: 10, indestructible: false };
       } else {
         this.power.deviceConfig.type = discountType;
       }
       if (discountType !== 'none' && !this.power.deviceConfig.descriptor) {
         this.power.deviceConfig.descriptor = 'Device / Equipment';
+      }
+      this.power = normalizePower(this.power);
+    },
+
+    setDeviceIndestructible(val) {
+      if (!this.power.deviceConfig) {
+        this.power.deviceConfig = { type: 'removable', descriptor: 'Device / Equipment', toughness: 10, indestructible: Boolean(val) };
+      } else {
+        this.power.deviceConfig.indestructible = Boolean(val);
       }
       this.power = normalizePower(this.power);
     },

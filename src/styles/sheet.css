@@ -4780,6 +4780,8 @@
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Standardized Card */
@@ -5149,6 +5151,9 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   height: var(--dndb-col1-height, 1184px);
   max-height: var(--dndb-col1-height, 1184px);
   position: relative;
@@ -5431,7 +5436,7 @@
   }
 
   .dndb-sheet-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .dndb-abilities-grid {

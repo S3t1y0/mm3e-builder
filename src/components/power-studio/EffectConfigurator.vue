@@ -106,7 +106,7 @@
               v-model="customForm.desc"
               rows="3"
               class="form-textarea"
-              placeholder="Detail how this target or sensory faculty functions during play..."
+              placeholder="Detail how this target or sense functions during play..."
             ></textarea>
           </div>
           <div class="form-field-group">
@@ -285,7 +285,7 @@ const getConfigSummaryText = computed(() => {
     }
     case 'Senses': {
       const count = (c.selectedFaculties || []).length;
-      return `${count} sensory faculties selected • ${props.effect.ranks} Ranks`;
+      return `${count} sense${count === 1 ? '' : 's'} selected • ${props.effect.ranks} Ranks`;
     }
     case 'Concealment': {
       const count = (c.selectedSenses || []).length;

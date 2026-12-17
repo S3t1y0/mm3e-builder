@@ -46,6 +46,7 @@
           <div class="ledger-row discount-row">
             <span class="ledger-label">
               {{ builderStore.power.deviceConfig?.type === 'easily_removable' ? 'Easily Removable (-2/5 PP):' : 'Removable (-1/5 PP):' }}
+              <template v-if="builderStore.power.deviceConfig?.indestructible"> (Indestructible: -1 flat)</template>
             </span>
             <span class="ledger-val discount font-mono">-{{ builderStore.breakdown.discount || 0 }} PP</span>
           </div>
@@ -361,7 +362,10 @@ const structureText = computed(() => {
   let base = '';
   if (t === 'device') {
     const dType = builderStore.power.deviceConfig?.type;
-    base = `Device (${dType === 'easily_removable' ? 'Easily Removable' : 'Removable'})`;
+    const indStr = builderStore.power.deviceConfig?.indestructible ? ', Indestructible' : '';
+    base = dType === 'none'
+      ? 'Device (Not Removable)'
+      : `Device (${dType === 'easily_removable' ? 'Easily Removable' : 'Removable'}${indStr})`;
   } else if (t === 'compound') {
     base = `Compound Power (${builderStore.power.compoundEffects?.length || 0} Sub-Effects)`;
   } else if (builderStore.power.alternateEffects?.length > 0) {

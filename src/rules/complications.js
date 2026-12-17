@@ -94,12 +94,12 @@ export const MOTIVATIONS_CATALOG = [
 
 export const COMPLICATIONS_CATALOG = [
   {
-    id: 'secret_identity',
-    name: 'Secret Identity',
+    id: 'identity',
+    name: 'Identity',
     type: 'Complication',
     icon: 'ri-spy-line',
-    summary: 'A civilian identity that must remain secret.',
-    defaultDesc: 'Maintains a normal civilian life and identity that must be protected from enemies and the public.'
+    summary: 'A secret, public, or dual identity that complicates heroic life.',
+    defaultDesc: 'Maintains a secret or public identity whose exposure, legal status, or personal ties create recurring complications.'
   },
   {
     id: 'enemy',
@@ -180,14 +180,6 @@ export const COMPLICATIONS_CATALOG = [
     icon: 'ri-camera-lens-line',
     summary: 'Being a recognizable public figure.',
     defaultDesc: 'Widely recognized in public, making it hard to go unnoticed, maintain privacy, or operate undercover.'
-  },
-  {
-    id: 'flashbacks',
-    name: 'Flashbacks',
-    type: 'Complication',
-    icon: 'ri-film-line',
-    summary: 'Traumatic memories that trigger during stressful moments.',
-    defaultDesc: 'Certain sounds, sights, or stressful moments trigger memories that leave you distracted or shaken.'
   },
   {
     id: 'hatred',

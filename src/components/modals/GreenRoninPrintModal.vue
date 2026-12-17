@@ -179,7 +179,24 @@ const wrapperStyle = computed(() => {
 });
 
 function handlePrint() {
+  if (typeof document !== 'undefined') {
+    document.body.classList.remove('printing-roll20');
+    document.body.classList.add('printing-deluxe');
+  }
   window.print();
+}
+
+function handleBeforePrint() {
+  if (uiStore.modals.printOfficial && typeof document !== 'undefined') {
+    document.body.classList.remove('printing-roll20');
+    document.body.classList.add('printing-deluxe');
+  }
+}
+
+function handleAfterPrint() {
+  if (typeof document !== 'undefined') {
+    document.body.classList.remove('printing-deluxe');
+  }
 }
 
 // Handle Ctrl + Mouse Wheel (and trackpad pinch) to zoom PDF instead of browser window
@@ -193,9 +210,14 @@ function handleWheelZoom(e) {
   }
 }
 
-// Handle Ctrl + +/- / 0 keyboard zoom shortcuts
+// Handle Escape close + Ctrl + +/- / 0 keyboard zoom shortcuts
 function handleKeyDown(e) {
   if (!uiStore.modals.printOfficial) return;
+  if (e.key === 'Escape' && !uiStore.modals.exportStructure) {
+    e.preventDefault();
+    uiStore.closeModal('printOfficial');
+    return;
+  }
   if (e.ctrlKey || e.metaKey) {
     if (e.key === '=' || e.key === '+') {
       e.preventDefault();
@@ -240,6 +262,8 @@ watch(() => uiStore.modals.printOfficial, (isOpen) => {
 let resizeObserver = null;
 
 onMounted(() => {
+  window.addEventListener('beforeprint', handleBeforePrint);
+  window.addEventListener('afterprint', handleAfterPrint);
   if (uiStore.modals.printOfficial) {
     addZoomListeners();
   }
@@ -255,6 +279,9 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+  window.removeEventListener('beforeprint', handleBeforePrint);
+  window.removeEventListener('afterprint', handleAfterPrint);
+  handleAfterPrint();
   removeZoomListeners();
   if (resizeObserver) {
     resizeObserver.disconnect();

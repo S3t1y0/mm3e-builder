@@ -3,7 +3,7 @@
     <!-- Advantages Toolbar -->
     <div class="dndb-pane-toolbar">
       <div class="dndb-pane-info">
-        <span class="dndb-pane-title">Combat & General Advantages</span>
+        <span class="dndb-pane-title">Advantages</span>
       </div>
       <div class="dndb-pane-actions">
         <button

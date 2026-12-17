@@ -12,7 +12,6 @@ import {
   calculateTotalSkillBonus,
   formatMod,
   getPlaceholderForSkill,
-  isSignatureSkill,
   getTrainedSkillsCount,
   filterRuleSkills
 } from '../rules/skills.js';
@@ -210,7 +209,6 @@ export function useSkillsWorkflow(heroStore, uiStore, options = {}) {
     getPlaceholderForSkill,
     confirmSpecialtySkill,
     confirmAddSpecialization,
-    isSignatureSkill,
     rollSkill
   };
 }

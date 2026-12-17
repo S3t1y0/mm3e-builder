@@ -437,9 +437,9 @@ const newCompName = ref('');
 const newCompDesc = ref('');
 
 const complicationCategories = [
-  'Enemy', 'Secret Identity', 'Weakness', 'Power Loss', 'Relationship',
+  'Enemy', 'Identity', 'Weakness', 'Power Loss', 'Relationship',
   'Responsibility', 'Phobia', 'Accident', 'Addiction', 'Disability',
-  'Fame', 'Flashbacks', 'Hatred', 'Honor', 'Obsession', 'Prejudice',
+  'Fame', 'Hatred', 'Honor', 'Obsession', 'Prejudice',
   'Reputation', 'Rivalry', 'Secret', 'Temper', 'Quirk', 'Other'
 ];
 

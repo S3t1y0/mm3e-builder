@@ -193,7 +193,7 @@ function finishWizard() {
       faction: heroStore.character.faction || 'villains',
       role: heroStore.character.role || 'Boss'
     });
-    uiStore.showToast(`${heroStore.character.name || 'Character'} sent to DM Screen!`, 'success');
+    uiStore.showToast(`${heroStore.character.name || 'Character'} sent to GM Screen!`, 'success');
   } else {
     uiStore.setActiveTab('sheet');
     uiStore.showToast(`Hero ${heroStore.character.name || 'Hero'} is ready!`, 'success');

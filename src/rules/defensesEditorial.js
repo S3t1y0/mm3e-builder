@@ -15,13 +15,13 @@ export const DEFENSE_EDITORIAL = {
     name: 'Dodge',
     baseAbility: 'AGL',
     baseAbilityName: 'Agility',
-    type: 'Active Ranged Defense',
+    type: 'Active Defense (Ranged)',
     cost: '1 PP per Rank',
     pairedKey: 'TOUGHNESS',
     pairedName: 'Toughness',
     icon: 'ri-shield-flash-line',
     overview: 'Dodge measures physical agility and reflexes to avoid ranged attacks, explosions, and area hazards.',
-    activeDefenseRules: 'Because Dodge is an Active Defense, you lose your Dodge bonus entirely (reduced to 0) if you are Defenseless. If you are Vulnerable, your Dodge bonus is halved (rounded up). When Prone, you gain a +5 bonus to Dodge against ranged attacks from more than 10 feet away.',
+    activeDefenseRules: 'Because Dodge is an Active Defense, you lose your Dodge bonus entirely (reduced to 0) if you are Defenseless. If you are Vulnerable, your Dodge bonus is halved (rounded up). When Prone, opponents suffer a -5 circumstance penalty on ranged attack checks against you (and gain +5 on close attack checks).',
     tradeoffAdvice: 'Dodge trades off with Toughness. High Dodge favors avoiding attacks outright, while high Toughness favors absorbing direct hits.',
     hazardsResisted: [
       { name: 'Ranged Attacks', desc: 'Direct ballistic projectile attacks, energy blasters, thrown weapons, and ranged spells.' },
@@ -42,7 +42,7 @@ export const DEFENSE_EDITORIAL = {
     name: 'Parry',
     baseAbility: 'FGT',
     baseAbilityName: 'Fighting',
-    type: 'Active Close Combat Defense',
+    type: 'Active Defense (Close)',
     cost: '1 PP per Rank',
     pairedKey: 'TOUGHNESS',
     pairedName: 'Toughness',
@@ -69,7 +69,7 @@ export const DEFENSE_EDITORIAL = {
     name: 'Fortitude',
     baseAbility: 'STA',
     baseAbilityName: 'Stamina',
-    type: 'Passive Biological Resilience',
+    type: 'Resistance Check (Physical / Biological)',
     cost: '1 PP per Rank',
     pairedKey: 'WILL',
     pairedName: 'Will',
@@ -97,7 +97,7 @@ export const DEFENSE_EDITORIAL = {
     name: 'Toughness',
     baseAbility: 'STA',
     baseAbilityName: 'Stamina',
-    type: 'Passive Damage Mitigation',
+    type: 'Resistance Check (Damage)',
     cost: 'Non-purchasable directly (derived)',
     pairedKey: 'DODGE_PARRY',
     pairedName: 'Dodge & Parry',
@@ -111,8 +111,8 @@ export const DEFENSE_EDITORIAL = {
       { name: 'Explosive Shockwaves', desc: 'Blast pressure and concussion damage from detonating ordnance.' }
     ],
     damageConditions: [
-      { degree: 'Failure: 1 Degree (1-5 below DC)', effect: 'Bruised: -1 cumulative penalty on future Toughness checks.' },
-      { degree: 'Failure: 2 Degrees (6-10 below DC)', effect: 'Dazed until end of next turn, plus 1 Bruise.' },
+      { degree: 'Failure: 1 Degree (1-5 below DC)', effect: '-1 Damage Penalty: -1 cumulative circumstance penalty on future Toughness checks against Damage.' },
+      { degree: 'Failure: 2 Degrees (6-10 below DC)', effect: 'Dazed until end of next turn, plus -1 Toughness penalty.' },
       { degree: 'Failure: 3 Degrees (11-15 below DC)', effect: 'Staggered until recovered or healed, plus -1 Toughness penalty (second Staggered = Incapacitated).' },
       { degree: 'Failure: 4 Degrees (16+ below DC)', effect: 'Incapacitated (Defenseless, Stunned, Unaware).' }
     ],
@@ -124,7 +124,7 @@ export const DEFENSE_EDITORIAL = {
     name: 'Will',
     baseAbility: 'AWE',
     baseAbilityName: 'Awareness',
-    type: 'Passive Psychological Resistance',
+    type: 'Resistance Check (Mental)',
     cost: '1 PP per Rank',
     pairedKey: 'FORTITUDE',
     pairedName: 'Fortitude',
@@ -135,7 +135,7 @@ export const DEFENSE_EDITORIAL = {
     hazardsResisted: [
       { name: 'Mental Afflictions', desc: 'Mind control, telepathic domination, psychic blasts, memory wipe, and emotional control.' },
       { name: 'Mind Reading & Weaken Will', desc: 'Resisting telepathic thought probing and trait-draining effects targeting Will.' },
-      { name: 'Fear & Despair', desc: 'Supernatural fear effects, frightful presence, and Demoralize (Insight or Will).' },
+      { name: 'Fear & Despair', desc: 'Fear effects and Demoralize attempts (resisted by Insight or Will).' },
       { name: 'Resistible Illusions', desc: 'Disbelieving illusions that include the Resistible by Will flaw (standard illusions use Insight).' }
     ],
     conditionModifiers: [

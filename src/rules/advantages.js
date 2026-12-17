@@ -157,7 +157,7 @@ export const ADVANTAGES = [
     requiresSpecification: true,
     allowMultiple: true,
     specificationLabel: 'Chosen Check',
-    specificationSuggestions: ['Toughness Saves', 'Aim / Attack Check', 'Strength Check', 'Will Saves', 'Fortitude Saves', 'Technology Check']
+    specificationSuggestions: ['Toughness Checks', 'Aim / Attack Check', 'Strength Check', 'Will Checks', 'Fortitude Checks', 'Technology Check']
   },
   { name: 'Uncanny Dodge', category: 'Combat', desc: 'Not vulnerable when surprised or caught off-guard.' },
   { name: 'Weapon Bind', category: 'Combat', desc: 'Free disarm attempt when you actively defend.' },
@@ -165,7 +165,7 @@ export const ADVANTAGES = [
   { name: 'Well-informed', category: 'Skill', desc: 'Immediate Investigation or Persuasion check to know something.' }
 ];
 
-export const ADVANTAGE_CATEGORIES = ['All', 'Combat', 'Fortune', 'General', 'Skill', 'Ranked'];
+export const ADVANTAGE_CATEGORIES = ['All', 'Combat', 'Fortune', 'General', 'Skill'];
 
 export const ADVANTAGE_COST_PER_RANK = 1;
 export const ADVANTAGES_CATALOG = ADVANTAGES;

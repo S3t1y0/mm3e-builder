@@ -5,6 +5,7 @@ import { calculateDC, resolveSpecialConfig, formatRange, formatPowerStatblock } 
 import { resolveEffectRulesBlock, formatDistanceRank } from '../../rules/powerRuleDescriptions.js';
 
 import { formatMod, formatModifier } from '../../rules/abilities.js';
+import { getAdvantageBonusForSkill, getEnhancedRanks } from '../../rules/skills.js';
 import {
   isWeapon,
   isShield,
@@ -17,10 +18,20 @@ import {
   getShieldBonus,
   getItemCategoryKey,
   getSubtypeLabel,
-  formatEquipmentStatus
+  formatEquipmentStatus,
+  getActiveEquipmentItem
 } from '../../rules/equipmentCalculator.js';
 
 export { formatMod, formatModifier };
+
+/**
+ * Escapes pipe characters and collapses newlines for safe Markdown table cells.
+ */
+export function escapeMarkdownCell(value) {
+  return String(value ?? '')
+    .replace(/\r?\n+/g, ' ')
+    .replace(/\|/g, '\\|');
+}
 
 /**
  * Resolves standard ability key for a skill name.
@@ -68,9 +79,25 @@ export function getAllCharacterSkills(character, heroStore) {
   const result = [];
   const processedIndexes = new Set();
 
+  function resolveSkillAdvBonus(skillName) {
+    if (heroStore?.getAdvantageRanks) {
+      return getAdvantageBonusForSkill(skillName, heroStore);
+    }
+    const targetAdv = skillName === 'Close Combat'
+      ? 'close attack'
+      : (skillName === 'Ranged Combat' ? 'ranged attack' : '');
+    if (!targetAdv) return 0;
+    return (character.advantages || []).reduce((sum, a) => {
+      return (a.name || '').toLowerCase() === targetAdv
+        ? sum + (Number(a.ranks ?? a.rank ?? 1) || 1)
+        : sum;
+    }, 0);
+  }
+
   CORE_SKILLS.forEach(core => {
     const abl = core.ability;
     const isAbsent = absentList.includes(abl) || effAbilities[abl] === null;
+    const advBonus = resolveSkillAdvBonus(core.name);
 
     if (core.requiresSubtype) {
       const matches = [];
@@ -91,8 +118,12 @@ export function getAllCharacterSkills(character, heroStore) {
           }
           const ranks = Number(cs.ranks ?? cs.rank ?? 0) || 0;
           const abilityMod = isAbsent ? null : (effAbilities[abl] || 0);
-          const enhBonus = Number(activeEnhancedSkills[displayName.toLowerCase()] || activeEnhancedSkills[cs.name.toLowerCase()] || 0);
-          const totalBonus = isAbsent ? null : (abilityMod + ranks + enhBonus);
+          const enhBonus = Number(
+            getEnhancedRanks(activeEnhancedSkills, cs.name, sub) ||
+            activeEnhancedSkills[displayName.toLowerCase()] ||
+            0
+          );
+          const totalBonus = isAbsent ? null : (abilityMod + ranks + enhBonus + advBonus);
 
           result.push({
             name: cs.name,
@@ -102,15 +133,16 @@ export function getAllCharacterSkills(character, heroStore) {
             abilityMod,
             ranks,
             enhBonus,
+            advBonus,
             totalBonus,
             isAbsent,
-            isTrained: ranks > 0
+            isTrained: (ranks + enhBonus) > 0
           });
         });
       } else {
         const abilityMod = isAbsent ? null : (effAbilities[abl] || 0);
-        const enhBonus = Number(activeEnhancedSkills[core.name.toLowerCase()] || 0);
-        const totalBonus = isAbsent ? null : (abilityMod + enhBonus);
+        const enhBonus = Number(getEnhancedRanks(activeEnhancedSkills, core.name) || 0);
+        const totalBonus = isAbsent ? null : (abilityMod + enhBonus + advBonus);
         result.push({
           name: core.name,
           subtype: '',
@@ -119,9 +151,10 @@ export function getAllCharacterSkills(character, heroStore) {
           abilityMod,
           ranks: 0,
           enhBonus,
+          advBonus,
           totalBonus,
           isAbsent,
-          isTrained: false
+          isTrained: enhBonus > 0
         });
       }
     } else {
@@ -134,8 +167,12 @@ export function getAllCharacterSkills(character, heroStore) {
         const sub = (cs.subtype || '').trim();
         const displayName = sub ? `${cs.name}: ${sub}` : cs.name;
         const ranks = Number(cs.ranks ?? cs.rank ?? 0) || 0;
-        const enhBonus = Number(activeEnhancedSkills[displayName.toLowerCase()] || activeEnhancedSkills[cs.name.toLowerCase()] || 0);
-        const totalBonus = isAbsent ? null : (abilityMod + ranks + enhBonus);
+        const enhBonus = Number(
+          getEnhancedRanks(activeEnhancedSkills, cs.name, sub) ||
+          activeEnhancedSkills[displayName.toLowerCase()] ||
+          0
+        );
+        const totalBonus = isAbsent ? null : (abilityMod + ranks + enhBonus + advBonus);
 
         result.push({
           name: cs.name,
@@ -145,13 +182,14 @@ export function getAllCharacterSkills(character, heroStore) {
           abilityMod,
           ranks,
           enhBonus,
+          advBonus,
           totalBonus,
           isAbsent,
-          isTrained: ranks > 0
+          isTrained: (ranks + enhBonus) > 0
         });
       } else {
-        const enhBonus = Number(activeEnhancedSkills[core.name.toLowerCase()] || 0);
-        const totalBonus = isAbsent ? null : (abilityMod + enhBonus);
+        const enhBonus = Number(getEnhancedRanks(activeEnhancedSkills, core.name) || 0);
+        const totalBonus = isAbsent ? null : (abilityMod + enhBonus + advBonus);
         result.push({
           name: core.name,
           subtype: '',
@@ -160,9 +198,10 @@ export function getAllCharacterSkills(character, heroStore) {
           abilityMod,
           ranks: 0,
           enhBonus,
+          advBonus,
           totalBonus,
           isAbsent,
-          isTrained: false
+          isTrained: enhBonus > 0
         });
       }
     }
@@ -177,8 +216,13 @@ export function getAllCharacterSkills(character, heroStore) {
       const isAbsent = absentList.includes(abl) || effAbilities[abl] === null;
       const abilityMod = isAbsent ? null : (effAbilities[abl] || 0);
       const ranks = Number(cs.ranks ?? cs.rank ?? 0) || 0;
-      const enhBonus = Number(activeEnhancedSkills[displayName.toLowerCase()] || activeEnhancedSkills[cs.name.toLowerCase()] || 0);
-      const totalBonus = isAbsent ? null : (abilityMod + ranks + enhBonus);
+      const enhBonus = Number(
+        getEnhancedRanks(activeEnhancedSkills, cs.name, sub) ||
+        activeEnhancedSkills[displayName.toLowerCase()] ||
+        0
+      );
+      const advBonus = resolveSkillAdvBonus(cs.name);
+      const totalBonus = isAbsent ? null : (abilityMod + ranks + enhBonus + advBonus);
 
       result.push({
         name: cs.name,
@@ -188,9 +232,10 @@ export function getAllCharacterSkills(character, heroStore) {
         abilityMod,
         ranks,
         enhBonus,
+        advBonus,
         totalBonus,
         isAbsent,
-        isTrained: ranks > 0
+        isTrained: (ranks + enhBonus) > 0
       });
     }
   });
@@ -256,7 +301,7 @@ export function getMovementModes(character) {
       if (base.includes('flight')) {
         modes.push({ name: `Flight (${title})`, rank: r, speed: formatSpeed(r) });
       } else if (base.includes('speed') && !base.includes('flight')) {
-        modes.push({ name: `Enhanced Ground Speed (${title})`, rank: r, speed: formatSpeed(r) });
+        modes.push({ name: `Speed (${title})`, rank: r, speed: formatSpeed(r) });
       } else if (base.includes('teleport')) {
         const distStr = formatDistanceRank(r);
         modes.push({ name: `Teleport (${title})`, rank: r, speed: `Rank ${r} • ${distStr}/move (up to 50 lbs default)` });
@@ -269,7 +314,7 @@ export function getMovementModes(character) {
         const runDist = formatDistanceRank(r - 1);
         modes.push({ name: `Leaping (${title})`, rank: r, speed: `Rank ${r} • ${standDist} standing (${runDist} running)` });
       } else if (base.includes('movement')) {
-        const modeOpt = eff.config?.option || 'Super-Movement';
+        const modeOpt = eff.config?.option || 'Movement';
         modes.push({ name: `Movement: ${modeOpt} (${title})`, rank: r, speed: `Rank ${r}` });
       }
     }
@@ -331,7 +376,7 @@ export function formatEffectDetails(eff) {
         const custom = customs.find(c => c.id === id);
         return custom ? custom.name : id;
       });
-      parts.push(`Faculties: ${names.join(', ')}`);
+      parts.push(`Senses: ${names.join(', ')}`);
     } else if (Array.isArray(cfg.selectedElements) && cfg.selectedElements.length) {
       const names = cfg.selectedElements.map(id => {
         const custom = customs.find(c => c.id === id);
@@ -432,20 +477,7 @@ export function formatEffectRulesPlainText(eff, baseIndent = '   ') {
   return out;
 }
 
-/**
- * Normalizes an equipment item into a rich, tactical export-ready structure.
- *
- * @param {Object} r - Equipment item from character.resources
- * @param {Object} heroStore - Pinia hero store instance
- * @returns {Object} Normalized equipment item
- */
-export function formatEquipmentItem(r, heroStore = null) {
-  if (!r) return null;
-  const categoryKey = getItemCategoryKey(r);
-  const subtypeLabel = getSubtypeLabel(r);
-  const statusLabel = formatEquipmentStatus(r.status);
-  const cost = Number(r.epCost ?? r.cost ?? 0);
-
+function buildTacticalStats(r, activeItem, categoryKey, heroStore) {
   const tacticalStats = [];
 
   if (isWeapon(r)) {
@@ -456,11 +488,11 @@ export function formatEquipmentItem(r, heroStore = null) {
     tacticalStats.push(`Atk +${atk}`);
     tacticalStats.push(`DC ${dc} ${res}`);
     tacticalStats.push(`Range: ${range}`);
-    if (r.weapon?.crit) {
-      tacticalStats.push(`Crit ${r.weapon.crit}`);
+    if (activeItem.weapon?.crit) {
+      tacticalStats.push(`Crit ${activeItem.weapon.crit}`);
     }
-    const traits = Array.isArray(r.weapon?.traits) && r.weapon.traits.length > 0
-      ? r.weapon.traits.join(', ')
+    const traits = Array.isArray(activeItem.weapon?.traits) && activeItem.weapon.traits.length > 0
+      ? activeItem.weapon.traits.join(', ')
       : null;
     if (traits) {
       tacticalStats.push(`Traits: ${traits}`);
@@ -471,14 +503,14 @@ export function formatEquipmentItem(r, heroStore = null) {
   } else if (isArmor(r)) {
     const prot = getArmorProtection(r);
     tacticalStats.push(`+${prot} Toughness / Protection`);
-    if (r.armor?.imperviousRank) {
-      tacticalStats.push(`Impervious ${r.armor.imperviousRank}`);
+    if (activeItem.armor?.imperviousRank) {
+      tacticalStats.push(`Impervious ${activeItem.armor.imperviousRank}`);
     }
-    if (Array.isArray(r.armor?.extras) && r.armor.extras.length > 0) {
-      tacticalStats.push(`Extras: ${r.armor.extras.join(', ')}`);
+    if (Array.isArray(activeItem.armor?.extras) && activeItem.armor.extras.length > 0) {
+      tacticalStats.push(`Extras: ${activeItem.armor.extras.join(', ')}`);
     }
   } else if (categoryKey === 'vehicle') {
-    const v = r.vehicle || {};
+    const v = activeItem.vehicle || {};
     if (v.size) tacticalStats.push(`Size: ${v.size}`);
     if (v.strength !== undefined) tacticalStats.push(`STR ${v.strength}`);
     if (v.speedMph) tacticalStats.push(`Speed: ${v.speedMph}`);
@@ -489,7 +521,7 @@ export function formatEquipmentItem(r, heroStore = null) {
       tacticalStats.push(`Features: ${v.features.join(', ')}`);
     }
   } else if (categoryKey === 'hq') {
-    const h = r.hq || {};
+    const h = activeItem.hq || {};
     if (h.size) tacticalStats.push(`Size: ${h.size}`);
     if (h.toughness !== undefined) tacticalStats.push(`Toughness ${h.toughness}`);
     if (Array.isArray(h.features) && h.features.length > 0) {
@@ -498,7 +530,41 @@ export function formatEquipmentItem(r, heroStore = null) {
     }
   }
 
+  return tacticalStats;
+}
+
+/**
+ * Normalizes an equipment item into a rich, tactical export-ready structure.
+ *
+ * @param {Object} r - Equipment item from character.resources
+ * @param {Object} heroStore - Pinia hero store instance
+ * @returns {Object} Normalized equipment item
+ */
+export function formatEquipmentItem(r, heroStore = null) {
+  if (!r) return null;
+  const activeItem = getActiveEquipmentItem(r) || r;
+  const categoryKey = getItemCategoryKey(r);
+  const subtypeLabel = getSubtypeLabel(r);
+  const statusLabel = formatEquipmentStatus(r.status);
+  const cost = Number(r.epCost ?? r.cost ?? 0);
+
+  const tacticalStats = buildTacticalStats(r, activeItem, categoryKey, heroStore);
   const tacticalSummary = tacticalStats.join(' • ');
+
+  const arrayModes = (r.isArray && Array.isArray(r.alternateItems) && r.alternateItems.length > 0)
+    ? r.alternateItems.map(alt => {
+        const altCat = getItemCategoryKey(alt);
+        const altStats = buildTacticalStats(alt, alt, altCat, heroStore);
+        return {
+          id: alt.id,
+          name: alt.name || 'Alternate Item',
+          cost: Number(alt.epCost ?? alt.cost ?? 0),
+          subtypeLabel: getSubtypeLabel(alt),
+          tacticalSummary: altStats.join(' • '),
+          desc: alt.desc || ''
+        };
+      })
+    : [];
 
   return {
     ...r,
@@ -508,7 +574,9 @@ export function formatEquipmentItem(r, heroStore = null) {
     cost,
     tacticalStats,
     tacticalSummary,
-    desc: r.desc || ''
+    desc: activeItem.desc || r.desc || '',
+    activeSlotName: r.isArray && activeItem !== r ? activeItem.name : null,
+    arrayModes
   };
 }
 
@@ -557,7 +625,11 @@ export function compileExportData(character = {}, heroStore = null, options = {}
   if (character.eyes) demographics.push({ label: 'Eyes', value: character.eyes });
   if (character.hair) demographics.push({ label: 'Hair', value: character.hair });
 
-  const abilitiesCost = heroStore?.abilitiesCost ?? Object.values(character.abilities || {}).reduce((sum, v) => sum + (Number(v) || 0) * 2, 0);
+  const absentAbilities = character.absentAbilities || [];
+  const abilitiesCost = heroStore?.abilitiesCost ?? Object.entries(character.abilities || {}).reduce(
+    (sum, [k, v]) => sum + (absentAbilities.includes(k) ? -10 : (Number(v) || 0) * 2),
+    0
+  );
   const defensesCost = heroStore?.defensesCost ?? Object.entries(character.defensesBought || {}).reduce((sum, [k, v]) => k !== 'TOUGHNESS' ? sum + (Number(v) || 0) : sum, 0);
   const totalSkillRanks = (character.skills || []).reduce((sum, s) => sum + (Number(s.ranks ?? s.rank) || 0), 0);
   const skillsCost = heroStore?.skillsCost ?? Math.ceil(totalSkillRanks / 2);
@@ -618,52 +690,94 @@ export function compileExportData(character = {}, heroStore = null, options = {}
   const armorBonus = heroStore?.equipmentArmorBonus || 0;
   const powerProt = heroStore?.protectionBonus || 0;
   const defRoll = heroStore?.getAdvantageRanks ? heroStore.getAdvantageRanks('Defensive Roll') : 0;
+  const enhDefs = activeTraits.defenses || {};
+
+  const isStaAbsent = absentAbilities.includes('STA') || effAbilities.STA === null;
+  const isAglAbsent = absentAbilities.includes('AGL') || effAbilities.AGL === null;
+  const isIntAbsent = absentAbilities.includes('INT') || effAbilities.INT === null;
+  const isAweAbsent = absentAbilities.includes('AWE') || effAbilities.AWE === null;
+  const isPreAbsent = absentAbilities.includes('PRE') || effAbilities.PRE === null;
 
   const dodgeBought = character.defensesBought?.DODGE || 0;
-  const dodgeTotal = heroStore?.getDefenseTotal('DODGE') ?? ((effAbilities.AGL || 0) + dodgeBought + shieldBonus);
-  const dodgeNotes = shieldBonus > 0 ? `Shield +${shieldBonus}` : 'Active Defense';
+  const dodgeTotal = heroStore?.getDefenseTotal
+    ? heroStore.getDefenseTotal('DODGE')
+    : ((isAglAbsent || isAweAbsent) ? null : ((effAbilities.AGL || 0) + dodgeBought + Math.max(enhDefs.DODGE || 0, shieldBonus)));
+  const dodgeNoteParts = [];
+  if (shieldBonus > 0) dodgeNoteParts.push(`Shield +${shieldBonus}`);
+  if ((enhDefs.DODGE || 0) > 0) dodgeNoteParts.push(`Enhanced +${enhDefs.DODGE}`);
+  const dodgeNotes = dodgeTotal === null
+    ? 'Immune / Absent Ability'
+    : (dodgeNoteParts.length > 0 ? dodgeNoteParts.join(', ') : 'Active Defense');
 
   const parryBought = character.defensesBought?.PARRY || 0;
-  const parryTotal = heroStore?.getDefenseTotal('PARRY') ?? ((effAbilities.FGT || 0) + parryBought + shieldBonus);
-  const parryNotes = shieldBonus > 0 ? `Shield +${shieldBonus}` : 'Active Defense';
+  const parryTotal = heroStore?.getDefenseTotal
+    ? heroStore.getDefenseTotal('PARRY')
+    : (isAweAbsent ? null : ((effAbilities.FGT || 0) + parryBought + Math.max(enhDefs.PARRY || 0, shieldBonus)));
+  const parryNoteParts = [];
+  if (shieldBonus > 0) parryNoteParts.push(`Shield +${shieldBonus}`);
+  if ((enhDefs.PARRY || 0) > 0) parryNoteParts.push(`Enhanced +${enhDefs.PARRY}`);
+  const parryNotes = parryTotal === null
+    ? 'Immune / Absent Ability'
+    : (parryNoteParts.length > 0 ? parryNoteParts.join(', ') : 'Active Defense');
 
   const fortBought = character.defensesBought?.FORTITUDE || 0;
-  const isStaAbsent = (character.absentAbilities || []).includes('STA');
-  const fortTotal = isStaAbsent ? null : (heroStore?.getDefenseTotal('FORTITUDE') ?? ((effAbilities.STA || 0) + fortBought));
-  const fortNotes = isStaAbsent ? 'Immune to Fortitude Effects' : 'Physical Resistance';
+  const fortTotal = heroStore?.getDefenseTotal
+    ? heroStore.getDefenseTotal('FORTITUDE')
+    : (isStaAbsent ? null : ((effAbilities.STA || 0) + fortBought + (enhDefs.FORTITUDE || 0)));
+  const fortNotes = fortTotal === null
+    ? 'Immune to Fortitude Effects'
+    : ((enhDefs.FORTITUDE || 0) > 0 ? `Enhanced +${enhDefs.FORTITUDE}` : 'Physical Resistance');
 
   const toughBought = character.defensesBought?.TOUGHNESS || 0;
-  const toughTotal = heroStore?.getDefenseTotal('TOUGHNESS') ?? ((effAbilities.STA || 0) + toughBought + armorBonus + powerProt + defRoll);
+  const nonStackingArmor = Math.max(armorBonus, powerProt);
+  const toughTotal = heroStore?.getDefenseTotal
+    ? heroStore.getDefenseTotal('TOUGHNESS')
+    : ((isStaAbsent ? 0 : (effAbilities.STA || 0)) + nonStackingArmor + defRoll + (enhDefs.TOUGHNESS || 0));
   const toughBonuses = [];
-  if (armorBonus > 0) toughBonuses.push(`Armor +${armorBonus}`);
-  if (powerProt > 0) toughBonuses.push(`Protection +${powerProt}`);
+  if (powerProt > 0 && armorBonus > 0) {
+    if (powerProt >= armorBonus) {
+      toughBonuses.push(`Protection +${powerProt} (non-stacking with Armor +${armorBonus})`);
+    } else {
+      toughBonuses.push(`Armor +${armorBonus} (non-stacking with Protection +${powerProt})`);
+    }
+  } else {
+    if (armorBonus > 0) toughBonuses.push(`Armor +${armorBonus}`);
+    if (powerProt > 0) toughBonuses.push(`Protection +${powerProt}`);
+  }
   if (defRoll > 0) toughBonuses.push(`Defensive Roll +${defRoll}`);
+  if ((enhDefs.TOUGHNESS || 0) > 0) toughBonuses.push(`Enhanced +${enhDefs.TOUGHNESS}`);
   const toughNotes = toughBonuses.length > 0 ? toughBonuses.join(', ') : 'Base Toughness';
 
   const willBought = character.defensesBought?.WILL || 0;
-  const willTotal = heroStore?.getDefenseTotal('WILL') ?? ((effAbilities.AWE || 0) + willBought);
-  const willNotes = 'Mental Resistance';
+  const willTotal = heroStore?.getDefenseTotal
+    ? heroStore.getDefenseTotal('WILL')
+    : ((isIntAbsent || isPreAbsent || isAweAbsent) ? null : ((effAbilities.AWE || 0) + willBought + (enhDefs.WILL || 0)));
+  const willNotes = willTotal === null
+    ? 'Immune / Absent Ability'
+    : ((enhDefs.WILL || 0) > 0 ? `Enhanced +${enhDefs.WILL}` : 'Mental Resistance');
+
+  const isFgtAbsent = absentAbilities.includes('FGT') || effAbilities.FGT === null;
 
   const defenses = [
     {
       code: 'DODGE',
       name: 'Dodge',
       total: dodgeTotal,
-      totalDisplay: String(dodgeTotal),
-      baseAbility: `AGL (${formatMod(effAbilities.AGL || 0)})`,
+      totalDisplay: dodgeTotal !== null ? String(dodgeTotal) : '-',
+      baseAbility: isAglAbsent ? 'AGL (-)' : `AGL (${formatMod(effAbilities.AGL || 0)})`,
       bought: dodgeBought,
       notes: dodgeNotes,
-      isImmune: false
+      isImmune: dodgeTotal === null
     },
     {
       code: 'PARRY',
       name: 'Parry',
       total: parryTotal,
-      totalDisplay: String(parryTotal),
-      baseAbility: `FGT (${formatMod(effAbilities.FGT || 0)})`,
+      totalDisplay: parryTotal !== null ? String(parryTotal) : '-',
+      baseAbility: isFgtAbsent ? 'FGT (-)' : `FGT (${formatMod(effAbilities.FGT || 0)})`,
       bought: parryBought,
       notes: parryNotes,
-      isImmune: false
+      isImmune: parryTotal === null
     },
     {
       code: 'FORTITUDE',
@@ -673,14 +787,14 @@ export function compileExportData(character = {}, heroStore = null, options = {}
       baseAbility: isStaAbsent ? 'STA (Absent)' : `STA (${formatMod(effAbilities.STA || 0)})`,
       bought: fortBought,
       notes: fortNotes,
-      isImmune: isStaAbsent
+      isImmune: fortTotal === null
     },
     {
       code: 'TOUGHNESS',
       name: 'Toughness',
       total: toughTotal,
       totalDisplay: String(toughTotal),
-      baseAbility: `STA (${formatMod(effAbilities.STA || 0)})`,
+      baseAbility: isStaAbsent ? 'STA (Absent)' : `STA (${formatMod(effAbilities.STA || 0)})`,
       bought: toughBought,
       notes: toughNotes,
       isImmune: false
@@ -689,11 +803,11 @@ export function compileExportData(character = {}, heroStore = null, options = {}
       code: 'WILL',
       name: 'Will',
       total: willTotal,
-      totalDisplay: String(willTotal),
-      baseAbility: `AWE (${formatMod(effAbilities.AWE || 0)})`,
+      totalDisplay: willTotal !== null ? String(willTotal) : '-',
+      baseAbility: isAweAbsent ? 'AWE (-)' : `AWE (${formatMod(effAbilities.AWE || 0)})`,
       bought: willBought,
       notes: willNotes,
-      isImmune: false
+      isImmune: willTotal === null
     }
   ];
 
@@ -726,25 +840,30 @@ export function compileExportData(character = {}, heroStore = null, options = {}
     };
   });
 
-  const rawAdvs = Array.isArray(character.advantages) ? character.advantages : [];
+  const rawAdvs = (heroStore?.effectiveAdvantages && heroStore.effectiveAdvantages.length > 0)
+    ? heroStore.effectiveAdvantages
+    : (Array.isArray(character.advantages) ? character.advantages : []);
   const advantages = rawAdvs.map(adv => {
     const advName = adv.name || 'Advantage';
     const ranks = Number(adv.ranks ?? adv.rank ?? 1) || 1;
-    const specifier = adv.specifier || adv.detail || '';
-    let label = ranks > 1 ? `${advName} ${ranks}` : advName;
+    const specifier = (adv.specification || adv.specifier || adv.detail || '').trim();
+    let label = advName;
     if (specifier) label += ` (${specifier})`;
+    if (ranks > 1) label += ` ${ranks}`;
+    if (adv.isPowerGranted) label += ' [Power]';
     return {
       name: advName,
       ranks,
       specifier,
       label,
+      isPowerGranted: Boolean(adv.isPowerGranted),
       desc: adv.desc || adv.description || ''
     };
   }).sort((a, b) => a.label.localeCompare(b.label));
 
   let skills = getAllCharacterSkills(character, heroStore);
   if (opts.skillsMode === 'trained') {
-    skills = skills.filter(sk => (Number(sk.ranks) || 0) > 0 || sk.subtype);
+    skills = skills.filter(sk => (Number(sk.ranks) || 0) > 0 || (Number(sk.enhBonus) || 0) > 0);
   }
 
   const rawPowers = Array.isArray(character.powers) ? character.powers : [];

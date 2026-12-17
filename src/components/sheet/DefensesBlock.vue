@@ -348,7 +348,7 @@ function getDefenseTooltip(key) {
     if (maxArmorProt > 0) parts.push(`${armor > prot ? 'Armor' : 'Protection'} +${maxArmorProt}`);
     const defRoll = heroStore.getAdvantageRanks('Defensive Roll');
     if (defRoll > 0) parts.push(`Defensive Roll +${defRoll}`);
-    if ((heroStore.character.injuries || 0) > 0) parts.push(`Bruised -${heroStore.character.injuries}`);
+    if ((heroStore.character.injuries || 0) > 0) parts.push(`Damage -${heroStore.character.injuries}`);
     if (condMods.value.defRollLost > 0) parts.push(`Def Roll Lost -${condMods.value.defRollLost}`);
   }
   const enh = enhDefenses.value[key] || 0;

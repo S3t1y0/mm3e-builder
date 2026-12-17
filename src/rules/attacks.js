@@ -30,11 +30,11 @@ export function getConditionExplanation(name) {
     Asleep: 'Defenseless, stunned, and unaware until awakened by noise or damage',
     Blind: 'Total visual concealment; hindered, visually unaware, and vulnerable',
     Deaf: 'Total auditory concealment; unaware of sound',
-    Entranced: 'Fascinated; takes no actions other than paying attention to effect',
+    Entranced: 'Stunned; takes no actions other than paying attention to the entrancing effect',
     Transformed: 'Some or all traits altered by outside agency',
     Unaware: 'Completely unaware of surroundings; cannot make interaction or Perception checks',
     Prone: 'Lying on ground (-5 close attack; opponents +5 close / -5 ranged attack)',
-    Bruised: '-1 cumulative penalty to subsequent Toughness checks against damage',
+    '-1 Damage Penalty': '-1 cumulative penalty to subsequent Toughness checks against damage',
     Weakened: 'Temporarily lost character points in targeted trait (1 point per point of failure)'
   };
   return explanations[clean] || getConditionBriefEffect(clean) || 'Combat tactical condition';
@@ -212,24 +212,24 @@ export function buildEffectBreakdown(baseEffect, effect = {}, dc = 15, res = 'To
         degree: '1st',
         label: '1st Degree',
         margin: 'Fail by 1-5',
-        conditions: ['Bruised'],
-        desc: getConditionExplanation('Bruised'),
+        conditions: ['-1 Damage Penalty'],
+        desc: getConditionExplanation('-1 Damage Penalty'),
         isSevere: false
       },
       {
         degree: '2nd',
         label: '2nd Degree',
         margin: 'Fail by 6-10',
-        conditions: ['Dazed', 'Bruised'],
-        desc: `${getConditionExplanation('Dazed')} + Bruised penalty`,
+        conditions: ['Dazed', '-1 Damage Penalty'],
+        desc: `${getConditionExplanation('Dazed')} + -1 Toughness penalty`,
         isSevere: false
       },
       {
         degree: '3rd',
         label: '3rd Degree',
         margin: 'Fail by 11-15',
-        conditions: ['Staggered', 'Bruised'],
-        desc: `${getConditionExplanation('Staggered')} + Bruised penalty`,
+        conditions: ['Staggered', '-1 Damage Penalty'],
+        desc: `${getConditionExplanation('Staggered')} + -1 Toughness penalty`,
         isSevere: true
       },
       {
@@ -241,7 +241,7 @@ export function buildEffectBreakdown(baseEffect, effect = {}, dc = 15, res = 'To
         isSevere: true
       }
     ];
-    summary = 'Damage (Bruised > Dazed > Staggered > Incapacitated)';
+    summary = 'Damage (-1 Damage Penalty > Dazed > Staggered > Incapacitated)';
     resistanceGuide = `Target makes Toughness check vs DC ${dc} (DC 15 + Rank ${effect.ranks || (dc - 15)})`;
   } else if (baseEffect === 'Weaken') {
     const trait = cfg.traitName || cfg.trait || 'Targeted Trait';

@@ -101,7 +101,7 @@ export function getNameSuggestions(cat) {
   if (cat === 'Armor') return ['Reinforced Ballistic Vest', 'Kevlar Undercover Suit', 'Riot Shield', 'Exo-Armor Mesh'];
   if (cat === 'Vehicle') return ['Stealth Interceptor', 'Armored SWAT Carrier', 'Hover Motorcycle', 'Marine Speedboat'];
   if (cat === 'Headquarters') return ['Industrial Warehouse Lair', 'Downtown High-Rise Spire', 'Fortified Bunker', 'Mountain Cavern Complex'];
-  return ['Grappling Hook Gun', 'Night Vision Goggles', 'Masterwork Hack Kit', 'Tactical Flashlight'];
+  return ['Grappling Hook Gun', 'Night Vision Goggles', 'Multi-tool', 'Tactical Flashlight'];
 }
 
 export function getCategoryIcon(cat) {
@@ -215,7 +215,7 @@ export function buildEquipmentResource({
         ...(weaponConfig.burstArea ? [weaponConfig.burstAreaRanks < weaponConfig.damageRank ? `Area Burst ${weaponConfig.burstAreaRanks}` : 'Area Burst'] : []),
         ...(weaponConfig.penetratingRank > 0 ? [`Penetrating ${weaponConfig.penetratingRank}`] : []),
         ...(weaponConfig.reachRank > 0 ? [`Reach ${weaponConfig.reachRank} (${weaponConfig.reachRank * 5} ft)`] : []),
-        ...(weaponConfig.improvedRangeRanks > 0 ? [`Improved Range ${weaponConfig.improvedRangeRanks}`] : []),
+        ...(weaponConfig.improvedRangeRanks > 0 ? [`Extended Range ${weaponConfig.improvedRangeRanks}`] : []),
         ...(weaponConfig.ricochetRanks > 0 ? [`Ricochet ${weaponConfig.ricochetRanks}`] : []),
         ...(weaponConfig.homingRanks > 0 ? [`Homing ${weaponConfig.homingRanks}`] : []),
         ...(weaponConfig.subtle ? [weaponConfig.rangeType === 'Ranged' ? 'Suppressed' : 'Subtle'] : []),
@@ -315,8 +315,8 @@ export function parseResourceToConfigs(item) {
     thrown: hasTrait('Thrown'),
     laserSight: (w.attackBonus > 0) || hasTrait('Laser Sight'),
     laserSightRanks: w.attackBonus > 0 ? Math.max(1, Math.round(w.attackBonus / 2)) : (getTraitRank('Laser Sight') || 0),
-    improvedRange: hasTrait('Improved Range'),
-    improvedRangeRanks: getTraitRank('Improved Range'),
+    improvedRange: hasTrait('Extended Range') || hasTrait('Improved Range'),
+    improvedRangeRanks: getTraitRank('Extended Range') || getTraitRank('Improved Range'),
     ricochet: hasTrait('Ricochet'),
     ricochetRanks: getTraitRank('Ricochet'),
     homing: hasTrait('Homing'),

@@ -14,16 +14,25 @@ import {
 export { SPEED_RANK_TABLE, SPEED_RANK_LIST, formatSpeedRank, getSpeedMph };
 
 export const HQ_SIZES = [
-  { size: 'Small', epCost: 0, toughBase: 6, desc: '1 room, hidden bunker, shed, small safehouse' },
-  { size: 'Medium', epCost: 1, toughBase: 6, desc: 'House, small clinic, brownstone townhouse, loft' },
+  { size: 'Miniscule', epCost: -4, toughBase: 6, desc: 'Single small room, closet, or alcove' },
+  { size: 'Fine', epCost: -3, toughBase: 6, desc: 'Loft, studio space' },
+  { size: 'Diminutive', epCost: -2, toughBase: 6, desc: 'Small apartment (1 BR)' },
+  { size: 'Tiny', epCost: -1, toughBase: 6, desc: 'Townhouse, cottage, small safehouse' },
+  { size: 'Small', epCost: 0, toughBase: 6, desc: 'House, small clinic, brownstone' },
+  { size: 'Medium', epCost: 1, toughBase: 6, desc: 'Warehouse, large house, loft complex' },
   { size: 'Large', epCost: 2, toughBase: 6, desc: 'Mansion, industrial warehouse, city hall wing' },
-  { size: 'Huge', epCost: 3, toughBase: 6, desc: 'Skyscraper, sprawling compound, tactical base' },
-  { size: 'Gargantuan', epCost: 4, toughBase: 6, desc: 'Castle fortress, deep subterranean complex, mountain redoubt' },
-  { size: 'Colossal', epCost: 5, toughBase: 6, desc: 'Remote volcanic island, orbital space station' },
-  { size: 'Awesome', epCost: 6, toughBase: 6, desc: 'Subterranean metropolis, planetary redoubt' }
+  { size: 'Huge', epCost: 3, toughBase: 6, desc: 'Castle, sprawling compound, bunker' },
+  { size: 'Gargantuan', epCost: 4, toughBase: 6, desc: 'Skyscraper, subterranean complex, mountain redoubt' },
+  { size: 'Colossal', epCost: 5, toughBase: 6, desc: 'City block, private estate, orbital station' },
+  { size: 'Awesome', epCost: 6, toughBase: 6, desc: 'Small town, sprawling installation, planetary redoubt' }
 ];
 
 export const VEHICLE_FEATURE_COSTS = {
+  'Mounted Weapon (Power)': 10,
+  'Smokescreen (Power)': 12,
+  'Cloaking (Concealment Power)': 4,
+  'Armor Plating (Impervious Power)': 0,
+  // Legacy keys preserved for existing saves
   'Mounted Heavy Weapon': 10,
   'Smokescreen Dispenser': 12,
   'Stealth Radar / ECM': 4,
@@ -31,7 +40,7 @@ export const VEHICLE_FEATURE_COSTS = {
 };
 
 export function getVehicleFeatureCost(featureName, imperviousRank = 0) {
-  if (featureName === 'Armor Plating (Impervious)') {
+  if (featureName === 'Armor Plating (Impervious Power)' || featureName === 'Armor Plating (Impervious)') {
     return (Number(imperviousRank) || 0) > 0 ? 0 : 1;
   }
   return VEHICLE_FEATURE_COSTS[featureName] ?? 1;
@@ -48,7 +57,7 @@ export const ARMOR_EXTRAS = [
 
 export const GADGET_PACKS = [
   { id: 'tool_basic', name: 'Basic Tool Kit', cost: 1, category: 'Tools', desc: 'Standard tools for Technology or mechanical maintenance.' },
-  { id: 'tool_master', name: 'Masterwork Tool Kit', cost: 2, category: 'Tools', desc: 'High-end specialized gear (+2 circumstance bonus to Tech/Investigation).' },
+  { id: 'multi_tool', name: 'Multi-tool', cost: 1, category: 'Tools', desc: 'Compact utility tool that avoids the -2 circumstance penalty for lacking tools on Technology checks.' },
   { id: 'commlink', name: 'Commlink', cost: 1, category: 'Communications', desc: 'Miniaturized audio transceiver for team radio communications.' },
   { id: 'smartphone', name: 'Smartphone / Secure PDA', cost: 2, category: 'Communications', desc: 'Pocket computer with GPS, camera, audio recorder, and encrypted uplink.' },
   { id: 'satellite_link', name: 'Satellite Uplink', cost: 3, category: 'Communications', desc: 'Global high-bandwidth secure orbital relay transceiver.' },
@@ -153,7 +162,7 @@ export function calculateWeaponCost(config) {
       ...(config.subtle ? [{ label: isRanged ? 'Silencer / Suppressor' : 'Subtle / Concealable', cost: 1 }] : []),
       ...(config.thrown ? [{ label: 'Thrown Weapon (0 EP)', cost: 0 }] : []),
       ...(config.laserSight ? [{ label: `Laser Sight / Accurate (+${(Number(config.laserSightRanks) || 1) * 2} to hit)`, cost: Number(config.laserSightRanks) || 1 }] : []),
-      ...(rangeRanks > 0 ? [{ label: `Improved Range ${rangeRanks}`, cost: rangeRanks }] : []),
+      ...(rangeRanks > 0 ? [{ label: `Extended Range ${rangeRanks}`, cost: rangeRanks }] : []),
       ...(ricoRanks > 0 ? [{ label: `Ricochet ${ricoRanks}`, cost: ricoRanks }] : []),
       ...(homeRanks > 0 ? [{ label: `Homing ${homeRanks}`, cost: homeRanks }] : [])
     ]
@@ -248,7 +257,7 @@ export function calculateVehicleCost(config) {
       ...(speedRank > 0 ? [{ label: `Movement Speed (${config.speedType || 'Ground'} Rank ${speedRank}${isFlightMode ? ' × 2 EP' : ''})`, cost: speedCost }] : []),
       ...(extraTough > 0 ? [{ label: `Reinforced Toughness (+${extraTough} Tough)`, cost: extraTough }] : []),
       ...(impervious > 0 ? [{ label: `Impervious Armor Plating (${impervious} Rk)`, cost: impervious }] : []),
-      ...(extraDef > 0 ? [{ label: `Handling Defense (+${extraDef} Def)`, cost: extraDef }] : []),
+      ...(extraDef > 0 ? [{ label: `Defense (+${extraDef} Def)`, cost: extraDef }] : []),
       ...features.map(f => ({ label: `Feature: ${f}`, cost: getVehicleFeatureCost(f, impervious) }))
     ]
   };
@@ -261,7 +270,7 @@ export function calculateVehicleCost(config) {
  * - Features / Amenities: 1 EP each
  */
 export function calculateHQCost(config) {
-  const sizeObj = HQ_SIZES.find(s => s.size === config.size) || HQ_SIZES[1]; // default Medium
+  const sizeObj = HQ_SIZES.find(s => s.size === config.size) || HQ_SIZES.find(s => s.size === 'Medium') || HQ_SIZES[0]; // default Medium
   const sizeCost = sizeObj.epCost;
 
   const currentTough = Number(config.toughness ?? sizeObj.toughBase);
@@ -282,7 +291,7 @@ export function calculateHQCost(config) {
     breakdown: [
       { label: `HQ Size (${sizeObj.size})`, cost: sizeCost },
       ...(extraTough > 0 ? [{ label: `Reinforced Structure (+${extraToughRanks} Toughness)`, cost: extraTough }] : []),
-      ...features.map(f => ({ label: `Amenity: ${f}`, cost: 1 }))
+      ...features.map(f => ({ label: `Feature: ${f}`, cost: 1 }))
     ]
   };
 }
@@ -292,7 +301,8 @@ export function calculateHQCost(config) {
  */
 export function calculateGadgetCost(config) {
   if (config.presetPackId) {
-    const pack = GADGET_PACKS.find(p => p.id === config.presetPackId);
+    const packId = config.presetPackId === 'tool_master' ? 'multi_tool' : config.presetPackId;
+    const pack = GADGET_PACKS.find(p => p.id === packId);
     if (pack) {
       return {
         total: pack.cost,
@@ -303,7 +313,7 @@ export function calculateGadgetCost(config) {
   const customCost = Math.max(1, Number(config.customCost) || 1);
   return {
     total: customCost,
-    breakdown: [{ label: 'Custom Gadget / Tech Device', cost: customCost }]
+    breakdown: [{ label: 'Custom Equipment', cost: customCost }]
   };
 }
 
@@ -349,7 +359,7 @@ export function generateEquipmentDescription(category, config) {
     if (config.laserSight) parts.push(`Laser Sight (+${(Number(config.laserSightRanks) || 1) * 2} to hit)`);
     if (config.improvedRange || config.improvedRangeRanks > 0) {
       const rRk = Number(config.improvedRangeRanks) || 1;
-      parts.push(rRk > 1 ? `Improved Range ${rRk}` : 'Improved Range');
+      parts.push(rRk > 1 ? `Extended Range ${rRk}` : 'Extended Range');
     }
     if (config.ricochet || config.ricochetRanks > 0) {
       const rcRk = Number(config.ricochetRanks) || 1;

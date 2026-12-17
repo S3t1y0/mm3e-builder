@@ -29,10 +29,10 @@ export const SKILL_EDITORIAL = {
     routine: 'Routine checks apply to casual gymnastics or balancing without distractions. Combat, surprise, or hazards prevent routine checks.',
     dcTable: [
       { dc: '5', label: 'Easy', example: 'Walk across a wide ledge (1 to 3 ft wide)' },
-      { dc: '10', label: 'Moderate', example: 'Walk across a narrow ledge (less than 1 ft wide)' },
-      { dc: '15', label: 'Hard', example: 'Cross a balance beam or rail' },
-      { dc: '20', label: 'Very Hard', example: 'Walk along a tightrope or wire; stand from prone as a Free action' },
-      { dc: '25+', label: 'Heroic', example: 'Cross an extremely slick or unstable surface during hazards' }
+      { dc: '10', label: 'Average', example: 'Walk across a narrow ledge (less than 1 ft wide)' },
+      { dc: '15', label: 'Tough', example: 'Cross a balance beam or rail' },
+      { dc: '20', label: 'Challenging', example: 'Walk along a tightrope or wire; stand from prone as a Free action' },
+      { dc: '25+', label: 'Formidable / Heroic', example: 'Cross an extremely slick or unstable surface during hazards' }
     ],
     balanceTable: [
       { surface: 'Wide ledge (1 to 3 ft wide)', dc: 'DC 5', effect: 'Move at speed rank -1' },
@@ -56,11 +56,11 @@ export const SKILL_EDITORIAL = {
     overview: 'Athletics covers basic physical exertion: running, swimming, climbing, and jumping. It governs movement over physical obstacles and stamina during sustained activity.',
     routine: 'Routine checks apply when climbing ladders, swimming in calm water, or running on clear ground.',
     dcTable: [
-      { dc: '0', label: 'Trivial', example: 'Climb a ladder or steep incline' },
-      { dc: '10', label: 'Routine', example: 'Climb a rope or swim in calm water' },
-      { dc: '15', label: 'Moderate', example: 'Climb an uneven surface like a rock-face' },
-      { dc: '20', label: 'Hard', example: 'Climb a rough brick wall' },
-      { dc: '25+', label: 'Very Hard', example: 'Scale wet rock or swim against heavy rapids (sheer flat glass cannot be climbed without Wall-crawling)' }
+      { dc: '0', label: 'Automatic / Very Easy', example: 'Climb a ladder or steep incline' },
+      { dc: '10', label: 'Average', example: 'Climb a rope or swim in calm water' },
+      { dc: '15', label: 'Tough', example: 'Climb an uneven surface like a rock-face' },
+      { dc: '20', label: 'Challenging', example: 'Climb a rough brick wall' },
+      { dc: '25+', label: 'Formidable', example: 'Scale wet rock or swim against heavy rapids (sheer flat glass cannot be climbed without Wall-crawling)' }
     ],
     jumpTable: [
       { type: 'Running Long-Jump', formula: 'Athletics Result in feet', example: 'Result 20 = 20 ft horizontal (must move >= 10 ft)' },
@@ -111,9 +111,9 @@ export const SKILL_EDITORIAL = {
     routine: 'Routine deception cannot be used against alert, suspicious, or hostile targets.',
     dcTable: [
       { dc: 'Opp', label: 'Insight Check', example: 'Target rolls an opposed Insight check to see through lies' },
-      { dc: '15', label: 'Moderate Bluff', example: 'Convince a guard that your credentials are on file' },
-      { dc: '20', label: 'Difficult Bluff', example: 'Present an improbable explanation supported by circumstantial evidence' },
-      { dc: '25', label: 'Complex Bluff', example: 'Impersonate a known official with no advance preparation' }
+      { dc: '15', label: 'Tough Bluff', example: 'Convince a guard that your credentials are on file' },
+      { dc: '20', label: 'Challenging Bluff', example: 'Present an improbable explanation supported by circumstantial evidence' },
+      { dc: '25', label: 'Formidable Bluff', example: 'Impersonate a known official with no advance preparation' }
     ],
     modifierTable: [
       { situation: 'Target wants to believe the lie', mod: '-5 DC', note: 'Appeals to target existing hopes or bias' },
@@ -142,7 +142,7 @@ export const SKILL_EDITORIAL = {
     traits: ['Trained Only'],
     trainedOnly: true,
     synergyAdvantages: ['Artificer', 'Eidetic Memory', 'Ritualist', 'Skill Mastery'],
-    overview: 'Expertise covers knowledge, professions, crafts, and academic disciplines. Examples include Science, Law, History, Tactics, Streetwise, and Arcana.',
+    overview: 'Expertise covers knowledge, professions, crafts, and academic disciplines. Examples include Science, Law, History, Tactics, Streetwise, and Magic.',
     routine: 'Routine checks answer common questions or handle standard professional tasks in your field.',
     dcTable: [
       { dc: '10', label: 'Basic', example: 'Common professional knowledge known to entry-level practitioners' },
@@ -167,12 +167,12 @@ export const SKILL_EDITORIAL = {
     routine: 'Routine checks allow you to gauge the general mood of a crowd or casual acquaintance.',
     dcTable: [
       { dc: 'Opp', label: 'Deception Check', example: 'Opposed by speaker Deception check' },
-      { dc: '15', label: 'Sense Motive', example: 'Gauge whether someone is acting under external duress or nervous strain' },
+      { dc: '15', label: 'Evaluate Intent', example: 'Evaluate whether someone is telling the truth or acting under outside influence' },
       { dc: '10+', label: 'Detect Influence', example: 'DC 10 + effect rank to notice signs of mental control, compulsion, or psychic tampering' },
       { dc: '25', label: 'Anticipate Intent', example: 'Notice an ambush or betrayal immediately before it happens' }
     ],
     mentalTable: [
-      { detection: 'Sense Motive / Emotion', dc: 'DC 15', note: 'Detect nervous tension or concealed duress' },
+      { detection: 'Evaluate / Emotion', dc: 'DC 15', note: 'Evaluate intent or detect concealed duress' },
       { detection: 'Detect Illusion', dc: 'DC 10 + Rank', note: 'Secret check vs Illusion power rank to spot sensory flaws' },
       { detection: 'Detect Mental Tampering', dc: 'DC 10 + Rank', note: 'Notice hypnotic compulsion, mind control, or psychic puppetry' },
       { detection: 'Gauge Combat Capabilities', dc: 'Opposed Insight vs Deception', note: 'Assessment advantage reveals attack & defense tradeoffs' }
@@ -250,7 +250,7 @@ export const SKILL_EDITORIAL = {
     trainedOnly: false,
     synergyAdvantages: ['Tracking', 'Uncanny Dodge'],
     overview: 'Perception covers sensory awareness across sight, hearing, scent, and touch. It determines whether you spot concealed hazards or react to ambushes.',
-    routine: 'Routine checks apply to passive observation while on guard or walking through an area.',
+    routine: 'Routine Perception checks apply when observing normally while not under pressure or threat.',
     dcTable: [
       { dc: 'Opp', label: 'Stealth Check', example: 'Opposed by target Stealth roll' },
       { dc: '10', label: 'Notice Obvious', example: 'Hear footsteps in a quiet corridor; spot a running figure in daylight' },
@@ -262,12 +262,12 @@ export const SKILL_EDITORIAL = {
       { factor: 'Distance Modifier', mod: '-1 per 10 feet', note: 'Linear distance penalty from sound or visual source' },
       { factor: 'Through Interior Wooden Door', mod: '+5 DC', note: 'Hollow core or residential wood door' },
       { factor: 'Through Solid Brick / Stone Wall', mod: '+15 DC', note: 'Masonry barrier or structural concrete' },
-      { factor: 'Through Heavy Steel Vault Door', mod: '+25 DC', note: 'Hermetically sealed bank vault or blast door' },
+      { factor: 'Through Reinforced Steel / Vault Door', mod: '+25 DC', note: 'Thick steel barrier or sealed vault door' },
       { factor: 'Character is Asleep', mod: '+10 DC', note: 'Waking requires 3+ degrees of success on a hearing check (effective DC 20 on DC 0 sound)' }
     ],
     tasks: [
       { name: 'Active Spotting', desc: 'Look or listen closely for hidden opponents, concealed objects, or traps.' },
-      { name: 'Passive Awareness', desc: 'Notice unexpected dangers or ambushes before opponents can launch a surprise attack.' },
+      { name: 'Routine Perception Checks', desc: 'Notice unexpected dangers, ambushes, or environmental details when not distracted.' },
       { name: 'Barriers and Distance', desc: 'Sounds through walls and distant objects suffer standardized DC penalties.' }
     ]
   },
@@ -304,7 +304,7 @@ export const SKILL_EDITORIAL = {
     traits: [],
     trainedOnly: false,
     synergyAdvantages: ['Accurate Attack', 'Improved Aim', 'Power Attack', 'Precise Attack', 'Quick Draw', 'Ranged Attack'],
-    overview: 'Ranged Combat governs precision and accuracy with a specific ranged weapon category, such as Firearms, Bows, Thrown Weapons, or Energy Blasts.',
+    overview: 'Ranged Combat governs accuracy with a specific ranged weapon category, such as Firearms, Bows, Throwing, or Energy Blasts.',
     routine: 'Attack checks in active combat cannot be made as routine checks.',
     dcTable: [
       { dc: 'Def', label: 'Target Dodge', example: 'Opponent active Dodge defense score' },
@@ -328,12 +328,12 @@ export const SKILL_EDITORIAL = {
       { dc: 'Opp', label: 'Perception Check', example: 'Opposed by bystander Perception to notice the theft or palmed item' },
       { dc: '10', label: 'Palm / Legerdemain', example: 'Make a coin or card vanish cleanly' },
       { dc: '20', label: 'Pick Pocket / Handcuffs', example: 'Lift a wallet or slip out of steel handcuffs' },
-      { dc: '25', label: 'Straightjacket', example: 'Escape from a heavy straightjacket or masterwork restraints' }
+      { dc: '25', label: 'Straightjacket', example: 'Escape from a heavy straightjacket or high-security restraints' }
     ],
     escapeTable: [
       { restraint: 'Standard Ropes / Twine', dc: 'DC 15', time: '1 Minute' },
       { restraint: 'Police Steel Handcuffs', dc: 'DC 20', time: '1 Minute' },
-      { restraint: 'Masterwork / High-Tech Cuffs', dc: 'DC 25', time: '1 Minute' },
+      { restraint: 'High-Tech / Reinforced Cuffs', dc: 'DC 25', time: '1 Minute' },
       { restraint: 'Straightjacket / Medical Harness', dc: 'DC 25', time: '1 Minute' },
       { restraint: 'Rigged Bonds / Welded Chains', dc: 'DC 30', time: '1 Minute' }
     ],
@@ -353,13 +353,13 @@ export const SKILL_EDITORIAL = {
     routine: 'Routine Stealth applies when moving quietly through familiar terrain with no active patrols.',
     dcTable: [
       { dc: 'Opp', label: 'Perception Check', example: 'Opposed by the highest Perception check among observers' },
-      { dc: '15', label: 'Move Silently', example: 'Creep across creaky wooden floors or gravel without sound' },
-      { dc: '20', label: 'Tail Target', example: 'Follow a suspect through urban crowds without being identified' },
+      { dc: '15', label: 'Quiet Movement', example: 'Move quietly across creaky wooden floors or gravel without sound' },
+      { dc: '20', label: 'Tailing Target', example: 'Follow a suspect through urban crowds without being noticed' },
       { dc: '25', label: 'Cover Infiltration', example: 'Cross an open, lit area monitored by active guards' }
     ],
     tasks: [
-      { name: 'Hide in Shadows', desc: 'Remain undetected behind cover or concealment. Opposed by Perception (if observed, create a diversion first unless you have Hide in Plain Sight).' },
-      { name: 'Move Silently', desc: 'Move at up to half speed (speed rank - 1) with no penalty. Moving full speed imposes a -5 check penalty.' }
+      { name: 'Hiding', desc: 'Remain undetected behind cover or concealment. Opposed by Perception (if observed, create a diversion first unless you have Hide in Plain Sight).' },
+      { name: 'Tailing & Moving Quietly', desc: 'Move at up to half speed (speed rank - 1) with no penalty. Moving full speed imposes a -5 check penalty.' }
     ]
   },
 
@@ -382,7 +382,7 @@ export const SKILL_EDITORIAL = {
       { level: 'Corporate / Commercial Security', dc: 'DC 20', example: 'Office magnetic swipe card, retail alarm' },
       { level: 'High Security / Bank Mainframe', dc: 'DC 25', example: 'Bank vault, encrypted financial database' },
       { level: 'Military / Top Secret Network', dc: 'DC 30', example: 'Defense department grid, orbital missile silo' },
-      { level: 'Alien / Hyper-Tech Mainframe', dc: 'DC 35+', example: 'Extraterrestrial systems, sentient mainframe' }
+      { level: 'Maximum / Super-Max Security', dc: 'DC 35+', example: 'Highest-tier security networks or advanced systems' }
     ],
     tasks: [
       { name: 'Hacking and Systems', desc: 'Infiltrate computer systems, bypass digital authentication, and extract classified data.' },
@@ -429,20 +429,20 @@ export const SKILL_EDITORIAL = {
       { dc: '10', label: 'Routine Maneuver', example: 'Drive at normal speed in heavy rain or traffic; turn without losing control' },
       { dc: '15', label: 'High-Speed Chase', example: 'Weave through crowded streets at speed; land an aircraft in a crosswind' },
       { dc: '20', label: 'Stunt Driving', example: 'Execute a 180-degree bootlegger turn; navigate a narrow tunnel at speed' },
-      { dc: '25', label: 'Hazardous Pilot', example: 'Land a crippled aircraft on a crowded street; thread a vehicle through tight wreckage' },
-      { dc: '30+', label: 'Heroic Pilot', example: 'Navigate an active debris field or supersonic trench run' }
+      { dc: '25', label: 'Formidable Maneuver', example: 'Land a crippled aircraft on a crowded street; thread a vehicle through tight wreckage' },
+      { dc: '30+', label: 'Heroic Maneuver', example: 'Navigate an active debris field or supersonic trench run' }
     ],
     maneuverTable: [
       { maneuver: 'Routine Highway Maneuver', dc: 'DC 10', effect: 'Standard speed turn in rain / traffic' },
       { maneuver: 'High-Speed Chase Weaving', dc: 'DC 15', effect: 'Avoid obstacles and pedestrian congestion at speed' },
-      { maneuver: 'Tactical Bootlegger / Power Slide', dc: 'DC 20', effect: '180-degree spin into tight alleyway without spinning out' },
+      { maneuver: 'Bootlegger / Power Slide', dc: 'DC 20', effect: '180-degree spin into tight alleyway without spinning out' },
       { maneuver: 'Extreme Stunt / Slalom Run', dc: 'DC 25', effect: 'Drive on two wheels through a narrow gate' },
       { maneuver: 'Control Check (Avoid Crash)', dc: 'DC 15', effect: 'Prevents crash on hazardous turn/hit; on a crash occupants make Dodge DC (Damage + 10) for half damage' }
     ],
     tasks: [
       { name: 'Combat Piloting', desc: 'Control your vehicle in combat while avoiding obstacles and incoming projectile attacks.' },
       { name: 'Control Checks & Crashes', desc: 'A DC 15 Vehicles check prevents losing control; if a vehicle crashes, occupants make Dodge checks (DC Damage rank + 10) for half damage.' },
-      { name: 'Tactical Maneuver', desc: 'Perform specialized tactical stunts (bootlegger turn, tight evasive roll, slalom).' }
+      { name: 'Stunt & Evasive Maneuvers', desc: 'Perform specialized driving/piloting stunts (bootlegger turn, tight evasive maneuvers, slalom).' }
     ]
   }
 };

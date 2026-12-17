@@ -91,9 +91,9 @@
         <button
           type="button"
           class="comp-preset-btn complication"
-          @click="quickAdd('Secret Identity', 'Secret Identity', 'Must protect mundane civilian double-life and loved ones from villains.')"
+          @click="quickAdd('Identity', 'Identity', 'Maintains a secret or public identity that creates recurring complications.')"
         >
-          <i class="ri-spy-line"></i> Secret Identity
+          <i class="ri-spy-line"></i> Identity
         </button>
         <button
           type="button"
@@ -343,7 +343,7 @@
               <label for="comp-category-select">Complication Category</label>
               <select id="comp-category-select" v-model="formType" @change="onCategoryChange">
                 <option value="Enemy">Enemy / Arch-Nemesis</option>
-                <option value="Secret Identity">Secret Identity</option>
+                <option value="Identity">Identity (Secret / Public)</option>
                 <option value="Weakness">Weakness / Vulnerability</option>
                 <option value="Power Loss">Power Loss</option>
                 <option value="Relationship">Relationship / Dependent</option>
@@ -353,10 +353,8 @@
                 <option value="Addiction">Addiction / Dependence</option>
                 <option value="Disability">Disability / Impairment</option>
                 <option value="Fame">Fame / Celebrity Spotlight</option>
-                <option value="Flashbacks">Flashbacks / Trauma</option>
                 <option value="Hatred">Hatred / Intolerance</option>
                 <option value="Honor">Honor / Code of Conduct</option>
-                <option value="Identity">Identity / False Persona</option>
                 <option value="Obsession">Obsession / Mania</option>
                 <option value="Prejudice">Prejudice / Outcast</option>
                 <option value="Quirk">Quirk / Idiosyncrasy</option>

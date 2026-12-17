@@ -76,7 +76,7 @@
             <div class="group-items">
               <label class="toggle-card" :class="{ active: uiStore.exportOptions.powerMechanics }">
                 <div class="toggle-info">
-                  <span class="toggle-name">Power Mechanics Profile</span>
+                  <span class="toggle-name">Action, Range &amp; Duration</span>
                   <span class="toggle-hint">Action, Range, Duration, DC, and Speed line (e.g. <em>Free Action • Personal Range</em>).</span>
                 </div>
                 <input
@@ -103,7 +103,7 @@
               <label class="toggle-card" :class="{ active: uiStore.exportOptions.modifierRules }">
                 <div class="toggle-info">
                   <span class="toggle-name">Extra &amp; Flaw Rules Definitions</span>
-                  <span class="toggle-hint">Rules explanations for applied extras, flaws, and feats in full text.</span>
+                  <span class="toggle-hint">Rules explanations for applied extras and flaws in full text.</span>
                 </div>
                 <input
                   type="checkbox"
@@ -122,10 +122,36 @@
             </div>
 
             <div class="group-items">
+              <label class="toggle-card" :class="{ active: uiStore.exportOptions.showAbilities }">
+                <div class="toggle-info">
+                  <span class="toggle-name">Abilities</span>
+                  <span class="toggle-hint">8 core ability ranks and enhanced ranks.</span>
+                </div>
+                <input
+                  type="checkbox"
+                  class="toggle-switch"
+                  :checked="uiStore.exportOptions.showAbilities"
+                  @change="uiStore.setExportOption('showAbilities', $event.target.checked)"
+                />
+              </label>
+
+              <label class="toggle-card" :class="{ active: uiStore.exportOptions.showDefenses }">
+                <div class="toggle-info">
+                  <span class="toggle-name">Defenses</span>
+                  <span class="toggle-hint">Dodge, Parry, Fortitude, Toughness, Will, and protection notes.</span>
+                </div>
+                <input
+                  type="checkbox"
+                  class="toggle-switch"
+                  :checked="uiStore.exportOptions.showDefenses"
+                  @change="uiStore.setExportOption('showDefenses', $event.target.checked)"
+                />
+              </label>
+
               <label class="toggle-card" :class="{ active: uiStore.exportOptions.showPowers }">
                 <div class="toggle-info">
                   <span class="toggle-name">Powers &amp; Devices</span>
-                  <span class="toggle-hint">Main powers, containers, alternate effects, and dynamic slots.</span>
+                  <span class="toggle-hint">Main powers, multiple effects, alternate effects, and dynamic slots.</span>
                 </div>
                 <input
                   type="checkbox"
@@ -152,7 +178,7 @@
                 <div class="toggle-complex-row">
                   <div class="toggle-info">
                     <span class="toggle-name">Skills &amp; Specialties</span>
-                    <span class="toggle-hint">Skill ranks, ability scores, and total D20 bonuses.</span>
+                    <span class="toggle-hint">Skill ranks, ability ranks, and total d20 bonuses.</span>
                   </div>
                   <input
                     type="checkbox"
@@ -179,7 +205,7 @@
                       :class="{ active: uiStore.exportOptions.skillsMode === 'trained' }"
                       @click="uiStore.setExportOption('skillsMode', 'trained')"
                     >
-                      Trained Only
+                      Trained Skills
                     </button>
                   </div>
                 </div>
@@ -187,8 +213,8 @@
 
               <label class="toggle-card" :class="{ active: uiStore.exportOptions.showAdvantages }">
                 <div class="toggle-info">
-                  <span class="toggle-name">Combat Advantages</span>
-                  <span class="toggle-hint">Purchased combat, skill, and general advantages.</span>
+                  <span class="toggle-name">Advantages</span>
+                  <span class="toggle-hint">Purchased combat, fortune, general, and skill advantages.</span>
                 </div>
                 <input
                   type="checkbox"
@@ -276,6 +302,13 @@
                 >
                   Markdown
                 </button>
+                <button
+                  class="preview-tab"
+                  :class="{ active: previewFormat === 'bbcode' }"
+                  @click="previewFormat = 'bbcode'"
+                >
+                  BBCode
+                </button>
               </div>
 
               <button class="btn-copy-preview" @click="copyPreviewText">
@@ -313,6 +346,7 @@ import { useHeroStore } from '../../stores/heroStore.js';
 import { useUiStore } from '../../stores/uiStore.js';
 import { buildPlainTextSheet } from '../../utils/exporters/plainText.js';
 import { buildMarkdownSheet } from '../../utils/exporters/markdown.js';
+import { buildBBCodeSheet } from '../../utils/exporters/bbcode.js';
 import { syncBodyScrollLock } from '../../utils/seamlessScroll.js';
 
 const heroStore = useHeroStore();
@@ -338,6 +372,9 @@ const livePreviewText = computed(() => {
   if (previewFormat.value === 'markdown') {
     return buildMarkdownSheet(char, heroStore, opts);
   }
+  if (previewFormat.value === 'bbcode') {
+    return buildBBCodeSheet(char, heroStore, opts);
+  }
   return buildPlainTextSheet(char, heroStore, opts);
 });
 
@@ -347,6 +384,8 @@ function closeModal() {
 
 function onKeyDown(e) {
   if (e.key === 'Escape' && uiStore.modals.exportStructure) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
     closeModal();
   }
 }
@@ -369,11 +408,11 @@ watch(
 );
 
 onMounted(() => {
-  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('keydown', onKeyDown, true);
 });
 
 onUnmounted(() => {
-  window.removeEventListener('keydown', onKeyDown);
+  window.removeEventListener('keydown', onKeyDown, true);
   if (typeof document !== 'undefined') {
     document.documentElement.classList.remove('modal-open');
     document.body.classList.remove('modal-open');

@@ -25,8 +25,8 @@
             <i class="ri-shield-cross-line"></i>
           </div>
           <div>
-            <div style="font-size: 0.85rem; font-weight: 800; color: #fff;">Cumulative Bruises (Damage)</div>
-            <div style="font-size: 0.72rem; color: var(--text-secondary);">-1 cumulative penalty on Toughness resistance checks per bruise.</div>
+            <div style="font-size: 0.85rem; font-weight: 800; color: #fff;">Damage Penalties (-1)</div>
+            <div style="font-size: 0.72rem; color: var(--text-secondary);">Cumulative -1 circumstance penalty to further resistance checks against Damage.</div>
           </div>
         </div>
 
@@ -38,7 +38,7 @@
 
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
         <div style="display: flex; align-items: center; gap: 0.5rem;">
-          <span style="font-size: 0.72rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase;">BRUISES:</span>
+          <span style="font-size: 0.72rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase;">DAMAGE PENALTIES:</span>
           <div class="stepper-box">
             <button
               class="btn btn-secondary btn-xs"
@@ -90,11 +90,11 @@
           </div>
           <div>
             <div class="dying-title-text">
-              {{ heroStore.isDead ? 'Hero Deceased (3 Degrees of Failure)' : (heroStore.character.isDyingStable && !heroStore.isDying ? 'Hero Stabilized (Incapacitated)' : 'Dying Condition: Fortitude Survival Monitor') }}
+              {{ heroStore.isDead ? 'Hero Dead (3 Degrees of Failure)' : (heroStore.character.isDyingStable && !heroStore.isDying ? 'Hero Stabilized (Incapacitated)' : 'Dying Condition (Fortitude DC 15)') }}
             </div>
             <div class="dying-sub-text">
               {{ heroStore.isDead
-                ? 'Character has succumbed to mortal trauma. GM intervention or resurrection required.'
+                ? 'Character has died from 3 total degrees of failure. GM intervention or Immortality required.'
                 : (heroStore.character.isDyingStable && !heroStore.isDying
                   ? 'Character is no longer dying but remains incapacitated until awakened or healed.'
                   : 'DC 15 Fortitude check required each round. 2+ degrees of success stabilizes; 3 total failure degrees cause death.')
@@ -104,7 +104,7 @@
         </div>
 
         <div class="dying-badge" :class="{ dead: heroStore.isDead, stable: heroStore.character.isDyingStable && !heroStore.isDying }">
-          {{ heroStore.isDead ? 'DECEASED' : (heroStore.character.isDyingStable && !heroStore.isDying ? 'STABLE' : `${heroStore.character.dyingFailures || 0} / 3 FAILURES`) }}
+          {{ heroStore.isDead ? 'DEAD' : (heroStore.character.isDyingStable && !heroStore.isDying ? 'STABLE' : `${heroStore.character.dyingFailures || 0} / 3 FAILURES`) }}
         </div>
       </div>
 
@@ -131,9 +131,9 @@
         </div>
       </div>
 
-      <!-- Death Clock Pips Row -->
+      <!-- Dying Failure Degrees Row -->
       <div v-if="!heroStore.character.isDyingStable || heroStore.isDying" class="death-clock-row">
-        <span class="death-clock-label">DEATH CLOCK:</span>
+        <span class="death-clock-label">DEGREES OF FAILURE:</span>
         <div class="failure-pips-flex">
           <div
             v-for="pip in 3"
@@ -146,7 +146,7 @@
           >
             <span class="pip-num">{{ pip }}</span>
             <span class="pip-state">
-              {{ pip === 3 ? 'Death' : (pip === 2 ? 'Critical' : 'Near Brink') }}
+              {{ pip === 3 ? 'Dead (3rd)' : (pip === 2 ? '2nd Failure' : '1st Failure') }}
             </span>
           </div>
         </div>
@@ -180,7 +180,7 @@
           @click="handleRollDying"
         >
           <i class="ri-dice-line"></i>
-          <span>Roll Fortitude Survival (DC 15, Bonus {{ heroStore.dyingTacticalState.fortitudeBonus >= 0 ? `+${heroStore.dyingTacticalState.fortitudeBonus}` : heroStore.dyingTacticalState.fortitudeBonus }})</span>
+          <span>Roll Fortitude Check (DC 15, Bonus {{ heroStore.dyingTacticalState.fortitudeBonus >= 0 ? `+${heroStore.dyingTacticalState.fortitudeBonus}` : heroStore.dyingTacticalState.fortitudeBonus }})</span>
         </button>
 
         <!-- 2. Spend Hero Point (Improve Fortitude Survival Roll) -->

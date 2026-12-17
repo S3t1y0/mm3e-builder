@@ -88,7 +88,7 @@ export function getEffectConfigDetails(eff) {
         id: idOrName,
         name: idOrName,
         pts: 1,
-        desc: 'Superhuman sensory faculty enhancement.',
+        desc: 'Superhuman sense enhancement.',
         category: 'Sensory',
         icon: 'ri-eye-line'
       };
@@ -96,8 +96,8 @@ export function getEffectConfigDetails(eff) {
 
     return {
       type: 'senses',
-      title: 'Configured Sensory Faculties',
-      badge: `${items.length} Faculties • ${eff.ranks || 1} Ranks`,
+      title: 'Configured Senses',
+      badge: `${items.length} Senses • ${eff.ranks || 1} Ranks`,
       quickText: items.map(i => i.name).join(', '),
       items
     };
@@ -110,10 +110,10 @@ export function getEffectConfigDetails(eff) {
       : [c.traitName || 'Strength'];
     const ranks = eff.ranks || 1;
     const catLabels = {
-      abilities: 'Ability Scores',
-      defenses: 'Defense Traits',
+      abilities: 'Abilities',
+      defenses: 'Defenses',
       skills: 'Skill Bonuses',
-      advantages: 'Combat Advantages'
+      advantages: 'Advantages'
     };
     const catIcons = {
       abilities: 'ri-boxing-line',
@@ -404,12 +404,12 @@ export function getEffectConfigDetails(eff) {
     const res = c.resistance || eff.resistance || 'Fortitude';
     return {
       type: 'weaken',
-      title: 'Targeted Trait to Drain',
+      title: 'Targeted Trait to Weaken',
       badge: `Resisted by ${res}`,
-      quickText: `Drains ${trait}`,
+      quickText: `Weakens ${trait}`,
       items: [{
         name: `Target: ${trait}`,
-        desc: `Target makes a ${res} resistance check vs DC 10 + Weaken rank. Each point check fails DC drains 1 point of ${trait} (up to rank max).`,
+        desc: `Target makes a ${res} resistance check vs DC 10 + Weaken rank. Reduces ${trait} by 1 point per point failed below DC (up to rank max).`,
         icon: 'ri-arrow-down-circle-line'
       }]
     };
@@ -723,7 +723,7 @@ export function broadcastFlaw(pow, flaw, parentEffectName = null) {
   const modInfo = getModifierInfo(flaw.name, true);
   const category = modInfo.category || 'Limitation Flaw';
   const rawRules = flaw.desc || modInfo.desc || '';
-  const rules = flaw.customText ? `Drawback: ${flaw.customText}\n\n${rawRules}` : rawRules;
+  const rules = flaw.customText ? `Flaw: ${flaw.customText}\n\n${rawRules}` : rawRules;
   const costModifier = `${flaw.cost} ${flaw.type === 'per_rank' ? 'PP/r' : 'Flat'}`;
   const parentPowerName = pow ? (pow.name || 'Power') : '';
   const effName = parentEffectName || (pow ? getActiveEffect(pow)?.baseEffect : '');

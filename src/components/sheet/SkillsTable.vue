@@ -32,16 +32,13 @@
         >
           <i class="ri-add-line"></i> Spec
         </button>
-        <button
-          type="button"
-          class="btn-trained-bypass"
-          :class="{ 'is-active': uiStore.bypassTrainedOnly }"
-          :title="uiStore.bypassTrainedOnly ? 'Untrained Bypass Active (Click to re-enable Trained Only restrictions)' : 'Bypass Trained Only skill locks'"
-          @click="uiStore.toggleBypassTrainedOnly()"
+        <span
+          v-if="hasJackOfAllTrades"
+          class="skills-jack-badge"
+          title="Jack-of-all-trades advantage: you may use any skill untrained"
         >
-          <i :class="uiStore.bypassTrainedOnly ? 'ri-lock-unlock-line' : 'ri-lock-line'"></i>
-          <span class="bypass-text">{{ uiStore.bypassTrainedOnly ? 'Bypassed' : 'Bypass' }}</span>
-        </button>
+          <i class="ri-shield-check-line"></i> Jack-of-all-trades
+        </span>
       </div>
     </div>
 
@@ -209,7 +206,6 @@
               class="sheet-skill-row"
               :class="{ 
                 'is-trained': !heroStore.isAbilityAbsent(ruleSkill.ability) && (Number(inst.ranks ?? inst.rank) || 0) + getEnhancedRanks(ruleSkill.name, inst.subtype) > 0,
-                'is-signature': !heroStore.isAbilityAbsent(ruleSkill.ability) && isSignatureSkill(calculateTotalBonus(ruleSkill.ability, inst.ranks, getEnhancedRanks(ruleSkill.name, inst.subtype), ruleSkill.name), inst.ranks),
                 'is-absent-row': heroStore.isAbilityAbsent(ruleSkill.ability)
               }"
             >
@@ -236,7 +232,7 @@
                     class="sheet-skill-name is-clickable"
                     :title="formatSpecializationName(ruleSkill.name, inst.subtype)"
                   >
-                    {{ formatSpecializationName(ruleSkill.name, inst.subtype) }}
+                    {{ formatSpecializationLabel(ruleSkill.name, inst.subtype) }}
                   </span>
                   <span
                     v-if="isUntrainedLocked(ruleSkill.name, (inst.ranks || 0))"
@@ -292,8 +288,7 @@
                 :class="{ 
                   'is-absent-btn': heroStore.isAbilityAbsent(ruleSkill.ability) || (ruleSkill.name === 'Close Combat' && heroStore.conditionModifiers.cannotCloseAttack),
                   'is-locked-btn': isUntrainedLocked(ruleSkill.name, (inst.ranks || 0)),
-                  'btn-trained': !heroStore.isAbilityAbsent(ruleSkill.ability) && (Number(inst.ranks ?? inst.rank) || 0) + getEnhancedRanks(ruleSkill.name, inst.subtype) > 0,
-                  'btn-signature': !heroStore.isAbilityAbsent(ruleSkill.ability) && isSignatureSkill(calculateTotalBonus(ruleSkill.ability, inst.ranks, getEnhancedRanks(ruleSkill.name, inst.subtype), ruleSkill.name), inst.ranks)
+                  'btn-trained': !heroStore.isAbilityAbsent(ruleSkill.ability) && (Number(inst.ranks ?? inst.rank) || 0) + getEnhancedRanks(ruleSkill.name, inst.subtype) > 0
                 }"
                 :disabled="heroStore.isAbilityAbsent(ruleSkill.ability) || (ruleSkill.name === 'Close Combat' && heroStore.conditionModifiers.cannotCloseAttack)"
                 @click="handleSkillRoll(formatSpecializationName(ruleSkill.name, inst.subtype), calculateTotalBonus(ruleSkill.ability, inst.ranks, getEnhancedRanks(ruleSkill.name, inst.subtype), ruleSkill.name), (inst.ranks || 0), ruleSkill.name)"
@@ -312,7 +307,6 @@
               class="sheet-skill-row"
               :class="{ 
                 'is-trained': !heroStore.isAbilityAbsent(ruleSkill.ability) && isStandardTrained(ruleSkill.name),
-                'is-signature': !heroStore.isAbilityAbsent(ruleSkill.ability) && isSignatureSkill(calculateTotalBonus(ruleSkill.ability, getStandardRanks(ruleSkill.name), getEnhancedRanks(ruleSkill.name)), getStandardRanks(ruleSkill.name)) && isStandardTrained(ruleSkill.name),
                 'is-absent-row': heroStore.isAbilityAbsent(ruleSkill.ability)
               }"
             >
@@ -383,8 +377,7 @@
                 :class="{ 
                   'is-absent-btn': heroStore.isAbilityAbsent(ruleSkill.ability),
                   'is-locked-btn': isUntrainedLocked(ruleSkill.name, getStandardRanks(ruleSkill.name)),
-                  'btn-trained': !heroStore.isAbilityAbsent(ruleSkill.ability) && isStandardTrained(ruleSkill.name),
-                  'btn-signature': !heroStore.isAbilityAbsent(ruleSkill.ability) && isSignatureSkill(calculateTotalBonus(ruleSkill.ability, getStandardRanks(ruleSkill.name), getEnhancedRanks(ruleSkill.name)), getStandardRanks(ruleSkill.name)) && isStandardTrained(ruleSkill.name)
+                  'btn-trained': !heroStore.isAbilityAbsent(ruleSkill.ability) && isStandardTrained(ruleSkill.name)
                 }"
                 :disabled="heroStore.isAbilityAbsent(ruleSkill.ability)"
                 @click="handleSkillRoll(ruleSkill.name, calculateTotalBonus(ruleSkill.ability, getStandardRanks(ruleSkill.name), getEnhancedRanks(ruleSkill.name)), getStandardRanks(ruleSkill.name))"
@@ -443,9 +436,13 @@ const {
   openAddSpecializationModal,
   getPlaceholderForSkill,
   confirmAddSpecialization,
-  isSignatureSkill,
   rollSkill
 } = useSkillsWorkflow(heroStore, uiStore, { includeCircumstance: true });
+
+const hasJackOfAllTrades = computed(() => {
+  return (heroStore.getAdvantageRanks('Jack-of-all-trades') || 0) > 0 ||
+         (heroStore.getAdvantageRanks('Jack-of-All-Trades') || 0) > 0;
+});
 
 const visibleRuleSkills = computed(() => {
   return filteredRuleSkills.value.filter(s => {
@@ -462,8 +459,16 @@ function formatSpecializationName(baseName, subtype) {
   return `${baseName}: ${subtype}`;
 }
 
+function formatSpecializationLabel(baseName, subtype) {
+  const clean = String(subtype || '').trim();
+  if (!clean) return baseName;
+  const escapedBase = baseName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const stripped = clean.replace(new RegExp(`^${escapedBase}\\s*[:\\-]\\s*`, 'i'), '').trim();
+  return stripped || clean;
+}
+
 function isUntrainedLocked(skillName, ranks) {
-  return isSkillUntrainedLocked(skillName, ranks, heroStore, uiStore.bypassTrainedOnly);
+  return isSkillUntrainedLocked(skillName, ranks, heroStore);
 }
 
 function handleSkillRoll(skillTitle, bonus, ranks, baseSkill = null) {
@@ -604,11 +609,11 @@ function openSkillInspector(ruleSkill, inst = null) {
   transform: scale(0.96);
 }
 
-.btn-trained-bypass {
+.skills-jack-badge {
   height: 24px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: var(--text-muted);
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.38);
+  color: #6ee7b7;
   font-size: 0.68rem;
   font-weight: 700;
   padding: 0 0.45rem;
@@ -616,37 +621,8 @@ function openSkillInspector(ruleSkill, inst = null) {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  cursor: pointer;
   box-sizing: border-box;
-  transition: all var(--trans-fast);
-}
-
-.btn-trained-bypass:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.2);
-}
-
-.btn-trained-bypass.is-active {
-  background: rgba(245, 158, 11, 0.18);
-  border-color: rgba(245, 158, 11, 0.5);
-  color: #fbbf24;
-  box-shadow: 0 0 8px rgba(245, 158, 11, 0.2);
-}
-
-.btn-trained-bypass.is-active:hover {
-  background: rgba(245, 158, 11, 0.28);
-  border-color: #f59e0b;
-  color: #fef3c7;
-}
-
-@media (max-width: 1400px) {
-  .btn-trained-bypass .bypass-text {
-    display: none;
-  }
-  .btn-trained-bypass {
-    padding: 0 0.4rem;
-  }
+  white-space: nowrap;
 }
 
 /* Toolbar & Filter Pills */

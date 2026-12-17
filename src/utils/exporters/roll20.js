@@ -109,7 +109,7 @@ export function generateRoll20Macros(character, heroStore) {
     macros.push({
       category: 'Defenses',
       title: `${def.label}`,
-      command: `&{template:default} {{name=${name} - ${def.label}}} {{Save Roll=[[1d20${modStr}]]}}`,
+      command: `&{template:default} {{name=${name} - ${def.label}}} {{Resistance Check=[[1d20${modStr}]]}}`,
       simpleCommand: `/roll 1d20${modStr}`
     });
   });
@@ -180,7 +180,7 @@ export function generateRoll20Macros(character, heroStore) {
     }
 
     if (base === 'affliction') {
-      const title = `${powerName} (Affliction Save)`;
+      const title = `${powerName} (Affliction Resistance)`;
       if (!seenPowerTitles.has(title)) {
         seenPowerTitles.add(title);
         const dc = 10 + ranks;
@@ -191,7 +191,7 @@ export function generateRoll20Macros(character, heroStore) {
         macros.push({
           category: 'Powers',
           title,
-          command: `&{template:default} {{name=${name} - ${powerName}}} {{Save Required=DC ${dc} vs ${res}}} {{1st Degree=${cond1}}} {{2nd Degree=${cond2}}} {{3rd Degree=${cond3}}}`,
+          command: `&{template:default} {{name=${name} - ${powerName}}} {{Resistance DC=DC ${dc} vs ${res}}} {{1st Degree=${cond1}}} {{2nd Degree=${cond2}}} {{3rd Degree=${cond3}}}`,
           simpleCommand: `/em uses ${powerName}: DC ${dc} vs ${res} (1st: ${cond1}, 2nd: ${cond2}, 3rd: ${cond3})`
         });
       }
@@ -204,7 +204,7 @@ export function generateRoll20Macros(character, heroStore) {
         macros.push({
           category: 'Powers',
           title,
-          command: `&{template:default} {{name=${name} - ${powerName}}} {{Deflect Check=[[1d20+${ranks}]]}} {{Result=Replaces Active Defense (Roll 1-10 counts as 11)}}`,
+          command: `&{template:default} {{name=${name} - ${powerName}}} {{Deflect Check=[[1d20+${ranks}]]}} {{Result=Replaces Active Defense (add +10 to rolls of 1-10)}}`,
           simpleCommand: `/roll 1d20+${ranks} # Deflect Check (${powerName})`
         });
       }

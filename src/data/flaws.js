@@ -366,7 +366,7 @@ export const FLAWS = [
     "appliesTo": [
       "Teleport"
     ],
-    "desc": "Requires the Extended extra. You cannot perform short-range tactical teleports; you can only make two-action extended teleports."
+    "desc": "Requires the Extended extra. You cannot perform short-range teleports; you can only make two-action extended teleports."
   },
   {
     "name": "Limited to Half Effect",
@@ -571,7 +571,7 @@ export const FLAWS = [
     "costDisplay": "-1 per rank",
     "hasRanks": false,
     "hasConfig": true,
-    "desc": "The target must be able to perceive the effect with a specific sense (Sight, Sound, Scent, Touch, or Mental) for it to work.\n\nTargets who lack that sense, have it shielded, or successfully avert their eyes/ears are completely immune.",
+    "desc": "The target must be able to perceive the effect with a specific sense (Visual, Auditory, Olfactory, Tactile, Radio, Mental, or Special) for it to work.\n\nTargets who lack that sense, have it shielded, or successfully avert their eyes/ears are completely immune.",
     "configType": "sense_select",
     "senses": [
       "Visual",
@@ -688,10 +688,10 @@ export const FLAWS = [
       },
       {
         "id": "five_uses",
-        "label": "5 Uses per Day/Scene (-1/Rank)",
+        "label": "5 Uses (-1/Rank)",
         "cost": -1,
         "type": "per_rank",
-        "desc": "Functions normally for 5 uses, then stops working until recovered/recharged."
+        "desc": "Functions normally for 5 uses, then stops working until recovered or recharged (as with Fades)."
       }
     ]
   },

@@ -16,7 +16,7 @@
         <button
           type="button"
           class="btn-add-slot-accent"
-          @click="builderStore.addArraySlot(true, '', 'Blast')"
+          @click="builderStore.addArraySlot(true, '', 'Damage')"
         >
           <i class="ri-add-line"></i>
           <span>Add Alternate Effect</span>

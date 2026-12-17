@@ -59,11 +59,28 @@
             @change="builderStore.setDeviceDiscountType('none')"
           />
           <div class="radio-meta">
-            <span class="radio-name">No Discount</span>
-            <span class="radio-sub">Indestructible or integrated</span>
+            <span class="radio-name">Not Removable</span>
+            <span class="radio-sub">Full cost (cannot be removed except as a GM complication)</span>
           </div>
         </label>
       </div>
+
+      <label
+        v-if="builderStore.power.deviceConfig?.type === 'removable' || builderStore.power.deviceConfig?.type === 'easily_removable'"
+        class="discount-radio-card indestructible-toggle"
+        :class="{ active: builderStore.power.deviceConfig?.indestructible }"
+        style="margin-top: 0.5rem;"
+      >
+        <input
+          type="checkbox"
+          :checked="Boolean(builderStore.power.deviceConfig?.indestructible)"
+          @change="builderStore.setDeviceIndestructible($event.target.checked)"
+        />
+        <div class="radio-meta">
+          <span class="radio-name">Indestructible (-1 flat discount reduction)</span>
+          <span class="radio-sub">Cannot be damaged or destroyed except as a GM complication.</span>
+        </div>
+      </label>
 
       <div class="device-config-divider"></div>
 
@@ -265,7 +282,7 @@ const editorCanvasTitle = computed(() => {
 });
 
 function enableSubPowerArray() {
-  builderStore.addArraySlot(true, 'Alternate Mode', 'Blast');
+  builderStore.addArraySlot(true, 'Alternate Effect', 'Damage');
 }
 
 function disableSubPowerArray() {

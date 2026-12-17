@@ -57,11 +57,11 @@ export const CONDITION_BRIEF_EFFECTS = {
   Bound: 'Defenseless • Speed 0',
   Deaf: 'Unaware of Sound',
   Dying: 'Fortitude DC 15',
-  Entranced: 'Fascinated',
+  Entranced: 'Stunned (Focused on Effect)',
   Exhausted: '-2 Checks • Half Speed',
   Incapacitated: 'Defenseless • Stunned',
   Paralyzed: 'Defenseless • Speed 0',
-  Prone: '-5 Melee / +5 Ranged Def',
+  Prone: '-5 Close Atk • Foes +5 Close / -5 Ranged • Hindered',
   Restrained: 'Vulnerable • Half Speed',
   Staggered: 'Dazed • Half Speed',
   Surprised: 'Defenses Halved • Stunned'
@@ -93,8 +93,8 @@ export const DEBILITATED_EFFECTS = {
     key: 'STA',
     name: 'Stamina',
     components: ['Dying'],
-    brief: 'Dying (-5 Survival)',
-    desc: 'Mortal danger; dying with an additional -5 modifier on Fortitude survival checks.'
+    brief: 'Dying (-5 Fortitude)',
+    desc: 'Mortal danger; dying with an additional -5 modifier on Fortitude checks.'
   },
   FGT: {
     key: 'FGT',
@@ -126,7 +126,8 @@ export const DEBILITATED_EFFECTS = {
   }
 };
 
-export const SEVERE_CONDITIONS = new Set([
+// UI highlight set for severe-impact conditions (not an official SRD rule category)
+const HIGH_IMPACT_CONDITION_STYLES = new Set([
   'Stunned', 'Defenseless', 'Immobile', 'Disabled', 'Incapacitated',
   'Paralyzed', 'Asleep', 'Dying'
 ]);
@@ -143,7 +144,7 @@ export function getConditionBriefEffect(name) {
 export function isConditionSevere(name) {
   if (!name) return false;
   if (name.startsWith('Debilitated:')) return true;
-  return SEVERE_CONDITIONS.has(name);
+  return HIGH_IMPACT_CONDITION_STYLES.has(name);
 }
 
 const COMBINED_MAP = Object.fromEntries(
@@ -219,14 +220,12 @@ export function calculateConditionModifiers({
       : (isVulnerable ? Math.ceil((Number(defenses.DODGE) || 0) / 2) : (Number(defenses.DODGE) || 0)));
 
   // Parry calculation (null if Defense is absent due to absent Awareness)
-  let effectiveParry = defenses.PARRY === null
+  // Note: Prone imposes -5 on the prone character's close attacks and +5/-5 on attackers' checks, without lowering Parry directly.
+  const effectiveParry = defenses.PARRY === null
     ? null
     : (isDefenseless
       ? 0
       : (isVulnerable ? Math.ceil((Number(defenses.PARRY) || 0) / 2) : (Number(defenses.PARRY) || 0)));
-  if (effectiveParry !== null && isProne && !isDefenseless) {
-    effectiveParry = effectiveParry - 5;
-  }
 
   // Toughness calculation: -1 per injury, loses Defensive Roll if Vulnerable/Defenseless, plus Impaired/Disabled checkPenalty
   const baseToughness = Number(defenses.TOUGHNESS) || 0;
@@ -285,13 +284,13 @@ export function calculateConditionModifiers({
   if (isDefenseless) tags.push({ label: 'Defenses: 0', type: 'danger', reason: 'Defenseless' });
   else if (isVulnerable) tags.push({ label: 'Defenses: Halved', type: 'warning', reason: 'Vulnerable' });
   if (defRollLost > 0) tags.push({ label: `Def Roll -${defRollLost}`, type: 'warning', reason: 'Defensive Roll Lost' });
-  if (injuries > 0) tags.push({ label: `Toughness -${injuries}`, type: 'danger', reason: 'Bruised' });
+  if (injuries > 0) tags.push({ label: `Toughness -${injuries}`, type: 'danger', reason: 'Damage Penalty' });
   if (checkPenalty < 0) tags.push({ label: `Checks ${checkPenalty}`, type: 'danger', reason: isDisabled ? 'Disabled' : 'Impaired' });
   if (isImmobile) tags.push({ label: 'Speed: 0', type: 'danger', reason: 'Immobile' });
   else if (isHindered) tags.push({ label: 'Speed: Halved', type: 'warning', reason: 'Hindered' });
   if (isStunned) tags.push({ label: 'No Actions', type: 'danger', reason: 'Stunned' });
   else if (isDazed) tags.push({ label: '1 Action / Turn', type: 'warning', reason: 'Dazed' });
-  if (isProne) tags.push({ label: 'Prone (-5 Melee Atk/+5 Ranged Def/-5 Parry)', type: 'warning', reason: 'Prone' });
+  if (isProne) tags.push({ label: 'Prone (-5 Close Atk • Foes +5 Close / -5 Ranged)', type: 'warning', reason: 'Prone' });
   if (isUnaware) tags.push({ label: 'Unaware', type: 'warning', reason: 'Unaware' });
   const isDying = condSet.has('Dying');
   if (isDying) tags.push({ label: 'Dying (Fortitude DC 15)', type: 'danger', reason: 'Hero is near death. Fortitude DC 15 each round: 2+ degrees stabilizes, 3+ total degrees of failure causes death.' });
@@ -300,7 +299,7 @@ export function calculateConditionModifiers({
     tags.push({ label: 'Debilitated Fighting: No Close Attacks', type: 'danger', reason: 'Fighting is debilitated below -5. Cannot make close attacks.' });
   }
   if (isStaDebilitated) {
-    tags.push({ label: 'Debilitated Stamina: Dying (-5 Fortitude Survival)', type: 'danger', reason: 'Stamina is debilitated below -5. Character is dying with -5 modifier to survival checks.' });
+    tags.push({ label: 'Debilitated Stamina: Dying (-5 Fortitude)', type: 'danger', reason: 'Stamina is debilitated below -5. Character is dying with -5 modifier to Fortitude checks.' });
   }
   for (const code of ['STR', 'AGL', 'DEX']) {
     if (debilitatedAbilities.includes(code)) {

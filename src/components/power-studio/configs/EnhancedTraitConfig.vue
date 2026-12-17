@@ -84,7 +84,7 @@
             <span class="presets-label"><i class="ri-bookmark-line"></i> Presets:</span>
             <template v-if="currentTraitCategory === 'abilities'">
               <button type="button" class="preset-pill-btn" @click="applyTraitPreset(['Strength', 'Agility', 'Stamina'])">
-                Physical (STR, AGI, STA)
+                Physical (STR, AGL, STA)
               </button>
               <button type="button" class="preset-pill-btn" @click="applyTraitPreset(['Fighting', 'Dexterity'])">
                 Combat (FGT, DEX)

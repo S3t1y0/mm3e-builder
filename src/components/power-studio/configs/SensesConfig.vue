@@ -45,7 +45,7 @@
               v-model="sensesSearch"
               type="text"
               class="lib-search-input"
-              placeholder="Search sensory faculties (e.g. Darkvision, Danger Sense)..."
+              placeholder="Search Senses (e.g. Darkvision, Danger Sense)..."
             />
             <button v-if="sensesSearch" type="button" class="clear-search-btn" @click="sensesSearch = ''">
               <i class="ri-close-line"></i>

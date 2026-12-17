@@ -56,7 +56,7 @@
       <div v-else-if="selectedCategory === 'Headquarters'" class="preview-chips-row">
         <span class="prev-chip">Size: {{ hqConfig.size }}</span>
         <span class="prev-chip">Toughness: {{ hqConfig.toughness }}</span>
-        <span class="prev-chip">{{ hqConfig.features.length }} Amenities</span>
+        <span class="prev-chip">{{ hqConfig.features.length }} Features</span>
       </div>
 
       <!-- Rules Text Box -->

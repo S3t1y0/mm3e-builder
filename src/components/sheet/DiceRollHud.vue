@@ -46,17 +46,18 @@
               </span>
             </div>
 
-            <!-- Badges (Crit / Fumble / Hero Point / VTT) -->
+            <!-- Badges (Crit / Automatic Miss / Hero Point / VTT) -->
             <div class="badges-row">
               <span v-if="heroStore.lastRoll.isCrit" class="roll-badge crit-badge">
-                <i class="ri-sparkling-fill"></i> CRITICAL HIT (Nat 20)!
+                <i class="ri-sparkling-fill"></i>
+                {{ /attack/i.test(heroStore.lastRoll.category || '') ? 'CRITICAL THREAT (Nat 20)!' : 'NATURAL 20 (+1 Degree)' }}
               </span>
               <span v-else-if="heroStore.lastRoll.isCritFail" class="roll-badge fumble-badge">
-                <i class="ri-alert-fill"></i> CRITICAL FAILURE (Nat 1)!
+                <i class="ri-alert-fill"></i> AUTOMATIC MISS (Nat 1)
               </span>
               <span v-if="heroStore.lastRoll.isHeroPointReroll" class="roll-badge reroll-badge">
                 <i class="ri-shield-star-fill"></i> Hero Point Reroll
-                <template v-if="heroStore.lastRoll.isBoosted"> (+10 Boost)</template>
+                <template v-if="heroStore.lastRoll.isBoosted"> (Improve Roll: +10)</template>
               </span>
               <span v-if="vttStatus" class="roll-badge vtt-badge" :class="{ 'vtt-ok': vttStatus.success, 'vtt-err': !vttStatus.success }">
                 <i :class="vttStatus.success ? 'ri-broadcast-line' : 'ri-error-warning-line'"></i>
@@ -70,7 +71,7 @@
             <!-- Mathematical Formula Breakdown -->
             <div class="formula-line">
               <span class="formula-segment">
-                Dadu: <strong>{{ isRolling ? displayD20 : heroStore.lastRoll.d20 }}</strong>
+                Die: <strong>{{ isRolling ? displayD20 : heroStore.lastRoll.d20 }}</strong>
               </span>
               <span class="formula-sep">+</span>
               <span class="formula-segment">

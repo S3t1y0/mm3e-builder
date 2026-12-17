@@ -95,7 +95,7 @@
               </div>
               <div class="r20-conditions-body">
                 <div class="r20-damage-track">
-                  <span>BRUISES / DAMAGE:</span>
+                  <span>DAMAGE PENALTIES:</span>
                   <label><input type="checkbox" :checked="(heroStore.character.injuries || 0) >= 1"> -1</label>
                   <label><input type="checkbox" :checked="(heroStore.character.injuries || 0) >= 2"> -2</label>
                   <label><input type="checkbox" :checked="(heroStore.character.injuries || 0) >= 3"> -3</label>
@@ -114,17 +114,13 @@
             </div>
 
             <!-- Movement Panel -->
-            <div class="r20-panel">
+            <div v-if="uiStore.exportOptions.showMovement" class="r20-panel">
               <div class="r20-panel-title movement-title">
                 <span>MOVEMENT</span>
               </div>
               <div class="r20-movement-body">
-                <div class="r20-move-item">
-                  <strong>Ground (Rank 0)</strong>
-                  <span>2 mph • 30 ft/rnd</span>
-                </div>
-                <div v-for="m in movementData" :key="m.type" class="r20-move-item">
-                  <strong>{{ m.type }} (Rank {{ m.rank }})</strong>
+                <div v-for="(m, mIdx) in movementData" :key="m.name + mIdx" class="r20-move-item">
+                  <strong>{{ m.name }}</strong>
                   <span>{{ m.speed }}</span>
                 </div>
               </div>
@@ -132,9 +128,12 @@
           </div>
 
           <!-- DEFENSES & ATTACKS ROW -->
-          <div class="r20-defense-attack-row">
+          <div
+            v-if="uiStore.exportOptions.showDefenses || uiStore.exportOptions.showOffense"
+            class="r20-defense-attack-row"
+          >
             <!-- Defenses Panel -->
-            <div class="r20-panel">
+            <div v-if="uiStore.exportOptions.showDefenses" class="r20-panel">
               <div class="r20-panel-title defenses-title">
                 <span>DEFENSES</span>
               </div>
@@ -152,25 +151,39 @@
                     <td class="r20-def-name-cell">
                       {{ d.name }} <span class="r20-def-sub">({{ d.abl }})</span>
                     </td>
-                    <td><span class="r20-def-total-badge">{{ heroStore.getDefenseTotal(d.code) }}</span></td>
-                    <td><span class="r20-def-pill">{{ heroStore.getDefenseBase(d.code) }}</span></td>
-                    <td><span class="r20-def-pill">{{ d.code === 'TOUGHNESS' ? '+' + (heroStore.getDefenseTotal('TOUGHNESS') - heroStore.getDefenseBase('TOUGHNESS')) : (heroStore.character.defensesBought?.[d.code] || 0) }}</span></td>
+                    <td>
+                      <span class="r20-def-total-badge">
+                        {{ heroStore.getDefenseTotal(d.code) !== null ? heroStore.getDefenseTotal(d.code) : '-' }}
+                      </span>
+                    </td>
+                    <td>
+                      <span class="r20-def-pill">
+                        {{ heroStore.getDefenseBase(d.code) !== null ? heroStore.getDefenseBase(d.code) : '-' }}
+                      </span>
+                    </td>
+                    <td>
+                      <span class="r20-def-pill">
+                        {{ d.code === 'TOUGHNESS'
+                          ? '+' + ((Number(heroStore.getDefenseTotal('TOUGHNESS')) || 0) - (Number(heroStore.getDefenseBase('TOUGHNESS')) || 0))
+                          : (heroStore.character.defensesBought?.[d.code] || 0) }}
+                      </span>
+                    </td>
                   </tr>
                 </tbody>
               </table>
               <div class="r20-hits-box">
-                <span>CURRENT INJURIES / HITS</span>
+                <span>ACTIVE DAMAGE PENALTIES</span>
                 <span class="r20-hits-val">{{ heroStore.character.injuries || 0 }}</span>
               </div>
             </div>
 
             <!-- Attacks & Initiative Panel -->
-            <div class="r20-panel">
+            <div v-if="uiStore.exportOptions.showOffense" class="r20-panel">
               <div class="r20-panel-title attacks-title">
                 <span>ATTACKS &amp; INITIATIVE</span>
                 <div class="r20-init-badge">
                   <span>INITIATIVE:</span>
-                  <span class="r20-init-val">+{{ heroStore.getDefenseBase('INITIATIVE') }}</span>
+                  <span class="r20-init-val">{{ formatMod(heroStore.initiativeTotal) }}</span>
                 </div>
               </div>
               <table class="r20-attack-table">
@@ -195,7 +208,7 @@
                     <td>{{ atk.effectRank ?? atk.rank ?? 0 }}</td>
                     <td>{{ atk.descriptor || atk.effectName || 'Damage' }}</td>
                     <td><span class="r20-dc-badge">{{ atk.dc || 15 }}</span></td>
-                    <td>20</td>
+                    <td>{{ atk.crit || 20 }}</td>
                   </tr>
                 </tbody>
               </table>
@@ -203,27 +216,34 @@
           </div>
 
           <!-- 8 ABILITIES ROW -->
-          <div class="r20-abilities-row">
+          <div v-if="uiStore.exportOptions.showAbilities" class="r20-abilities-row">
             <div v-for="abl in abilityList" :key="abl.code" class="r20-ability-capsule">
-              <div class="r20-abl-badge">{{ heroStore.effectiveAbilities[abl.code] ?? 0 }}</div>
+              <div class="r20-abl-badge">
+                {{ heroStore.effectiveAbilities[abl.code] === null ? '-' : (heroStore.effectiveAbilities[abl.code] ?? 0) }}
+              </div>
               <div class="r20-abl-name">{{ abl.name }}</div>
-              <div class="r20-abl-pill">MOD: {{ (heroStore.effectiveAbilities[abl.code] ?? 0) >= 0 ? '+' + (heroStore.effectiveAbilities[abl.code] ?? 0) : heroStore.effectiveAbilities[abl.code] }}</div>
+              <div class="r20-abl-pill">
+                MOD: {{ heroStore.effectiveAbilities[abl.code] === null ? '-' : formatMod(heroStore.effectiveAbilities[abl.code] ?? 0) }}
+              </div>
             </div>
           </div>
 
           <!-- 3-COLUMN LOWER SECTION -->
-          <div class="r20-three-col-row">
+          <div
+            v-if="uiStore.exportOptions.showAdvantages || uiStore.exportOptions.showPowers || uiStore.exportOptions.showSkills"
+            class="r20-three-col-row"
+          >
             <!-- COLUMN 1: ADVANTAGES -->
-            <div class="r20-panel">
+            <div v-if="uiStore.exportOptions.showAdvantages" class="r20-panel">
               <div class="r20-panel-title advantages-title">
                 <span>ADVANTAGES</span>
-                <small style="font-size: 0.75rem; color: #ffcd29;">{{ heroStore.character.advantages?.length || 0 }} Trained</small>
+                <small style="font-size: 0.75rem; color: #ffcd29;">{{ displayAdvantages.length }} Total</small>
               </div>
               <div class="r20-adv-list">
-                <div v-if="!heroStore.character.advantages?.length" style="color: #777; padding: 6px; font-style: italic;">
+                <div v-if="!displayAdvantages.length" style="color: #777; padding: 6px; font-style: italic;">
                   No advantages purchased.
                 </div>
-                <div v-for="adv in heroStore.character.advantages" :key="adv.id || adv.name" class="r20-adv-item">
+                <div v-for="adv in displayAdvantages" :key="adv.id || adv.name" class="r20-adv-item">
                   <span class="r20-adv-name">{{ adv.name }}{{ adv.specification ? ` (${adv.specification})` : '' }}</span>
                   <span class="r20-adv-rank">{{ adv.ranks || 1 }}</span>
                 </div>
@@ -231,7 +251,7 @@
             </div>
 
             <!-- COLUMN 2: POWERS -->
-            <div class="r20-panel">
+            <div v-if="uiStore.exportOptions.showPowers" class="r20-panel">
               <div class="r20-panel-title attacks-title">
                 <span>POWERS</span>
                 <small style="font-size: 0.75rem; color: #ffcd29;">{{ heroStore.character.powers?.length || 0 }} Powers</small>
@@ -243,13 +263,19 @@
                 <div v-for="p in heroStore.character.powers" :key="p.id" class="r20-power-card">
                   <div class="r20-power-header">
                     <span class="r20-power-name">{{ p.name || p.baseEffect }}</span>
-                    <span class="r20-power-cost">Cost: {{ calculatePowerTotalCost(p) }} PP</span>
+                    <span class="r20-power-cost">{{ getPowerBlock(p).totalCost }} PP</span>
                   </div>
-                  <div class="r20-power-body">
-                    <div class="r20-power-tags">
-                      <span class="r20-tag">{{ p.mainEffect?.baseEffect || p.baseEffect || 'Effect' }}</span>
-                      <span class="r20-tag">{{ p.mainEffect?.action || 'Standard' }}</span>
-                      <span class="r20-tag">{{ p.mainEffect?.range || 'Close' }}</span>
+                  <div class="r20-power-body" style="font-size: 0.74rem; line-height: 1.35;">
+                    <div v-if="getPowerBlock(p).mainLine"><strong>{{ getPowerBlock(p).mainLine }}</strong></div>
+                    <div v-if="uiStore.exportOptions.powerMechanics && getPowerBlock(p).mechanicsLine" style="color: #444;">
+                      {{ getPowerBlock(p).mechanicsLine }}
+                    </div>
+                    <div v-if="getPowerBlock(p).modifiersLine" style="color: #555;">
+                      {{ getPowerBlock(p).modifiersLine }}
+                    </div>
+                    <div v-for="(sub, sIdx) in getPowerBlock(p).subEntries" :key="sIdx" style="margin-top: 2px; padding-left: 6px;">
+                      • <strong>{{ sub.label }}:</strong> {{ sub.details || sub.effectName }}
+                      <span v-if="sub.costBadge"> ({{ sub.costBadge }})</span>
                     </div>
                   </div>
                 </div>
@@ -257,15 +283,15 @@
             </div>
 
             <!-- COLUMN 3: SKILLS -->
-            <div class="r20-panel">
+            <div v-if="uiStore.exportOptions.showSkills" class="r20-panel">
               <div class="r20-panel-title skills-title">
                 <span>SKILLS</span>
-                <small style="font-size: 0.75rem; color: #ffcd29;">{{ heroStore.character.skills?.length || 0 }} Trained</small>
+                <small style="font-size: 0.75rem; color: #ffcd29;">{{ displaySkills.length }} Shown</small>
               </div>
               <div class="r20-skills-list">
-                <div v-for="sk in heroStore.character.skills" :key="sk.id" class="r20-skill-item">
-                  <span class="r20-skill-bonus">+{{ (sk.ranks || 0) + (heroStore.effectiveAbilities[getSkillAbility(sk.name)] || 0) }}</span>
-                  <span class="r20-skill-name">{{ sk.name }}{{ sk.subtype ? ` (${sk.subtype})` : '' }}</span>
+                <div v-for="sk in displaySkills" :key="sk.displayName + sk.abilityCode" class="r20-skill-item">
+                  <span class="r20-skill-bonus">{{ sk.isAbsent ? '-' : formatMod(sk.totalBonus) }}</span>
+                  <span class="r20-skill-name">{{ sk.displayName }}</span>
                   <span class="r20-skill-breakdown">Rnk {{ sk.ranks }}</span>
                 </div>
               </div>
@@ -288,10 +314,13 @@
               <div class="r20-bio-item"><strong>Power Level:</strong> {{ heroStore.character.powerLevel || 10 }}</div>
               <div class="r20-bio-item"><strong>Base of Operations:</strong> {{ heroStore.character.baseOfOperations || 'Freedom City' }}</div>
             </div>
+            <div v-if="uiStore.exportOptions.showNotes && heroStore.character.notes?.trim()" style="padding: 8px 14px 12px; font-size: 0.84rem; line-height: 1.45; border-top: 1px dotted #ccc; white-space: pre-wrap;">
+              <strong>Notes &amp; Tactics:</strong> {{ heroStore.character.notes.trim() }}
+            </div>
           </div>
 
           <div class="r20-equip-grid">
-            <div class="r20-panel">
+            <div v-if="uiStore.exportOptions.showComplications" class="r20-panel">
               <div class="r20-panel-title complications-title">
                 <span>MOTIVATIONS &amp; COMPLICATIONS</span>
               </div>
@@ -304,6 +333,28 @@
                 </div>
                 <div v-else style="color: #666; font-style: italic;">
                   No complications defined. Add complications to earn Hero Points during gameplay.
+                </div>
+              </div>
+            </div>
+
+            <div v-if="uiStore.exportOptions.showEquipment" class="r20-panel" style="margin-top: 12px;">
+              <div class="r20-panel-title movement-title">
+                <span>GEAR, EQUIPMENT &amp; VEHICLES</span>
+                <small style="font-size: 0.75rem; color: #ffcd29;">{{ formattedEquipment.length }} Items</small>
+              </div>
+              <div style="padding: 10px 14px; font-size: 0.82rem; line-height: 1.4;">
+                <div v-if="formattedEquipment.length">
+                  <div v-for="item in formattedEquipment" :key="item.id || item.name" style="margin-bottom: 6px;">
+                    <strong>{{ item.name }}</strong> ({{ item.subtypeLabel }}, {{ item.cost }} EP) [{{ item.statusLabel }}]
+                    <div v-if="item.tacticalSummary" style="color: #334155;">Stats: {{ item.tacticalSummary }}</div>
+                    <div v-if="item.desc" style="color: #475569;">{{ item.desc }}</div>
+                    <div v-for="alt in item.arrayModes" :key="alt.id || alt.name" style="padding-left: 8px; color: #334155;">
+                      • Alt: <strong>{{ alt.name }}</strong> ({{ alt.cost }} EP)<template v-if="alt.tacticalSummary"> • {{ alt.tacticalSummary }}</template>
+                    </div>
+                  </div>
+                </div>
+                <div v-else style="color: #666; font-style: italic;">
+                  No equipment, vehicles, or headquarters registered.
                 </div>
               </div>
             </div>
@@ -363,13 +414,13 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useClipboard } from '@vueuse/core';
 import { useHeroStore } from '../../stores/heroStore.js';
 import { useUiStore } from '../../stores/uiStore.js';
-import { calculatePowerTotalCost } from '../../rules/powerEngine.js';
+import { formatPowerStatblock } from '../../rules/powerFormatter.js';
 import { generateRoll20Macros } from '../../utils/exporters.js';
-import { getSkillAbility } from '../../utils/exporters/helpers.js';
+import { getAllCharacterSkills, getMovementModes, formatEquipmentItem, formatMod } from '../../utils/exporters/helpers.js';
 
 const { copy } = useClipboard();
 
@@ -405,17 +456,29 @@ const defenseList = [
 ];
 
 const movementData = computed(() => {
-  const list = [];
-  for (const p of (heroStore.character.powers || [])) {
-    const eff = p.mainEffect || p;
-    const name = (eff.baseEffect || eff.name || '').toLowerCase();
-    if (name.includes('flight')) list.push({ type: 'Flight', rank: eff.ranks || 1, speed: `${eff.ranks * 30} mph` });
-    if (name.includes('speed')) list.push({ type: 'Enhanced Ground', rank: eff.ranks || 1, speed: `${eff.ranks * 30} mph` });
-    if (name.includes('teleport')) list.push({ type: 'Teleport', rank: eff.ranks || 1, speed: `Rank ${eff.ranks}` });
+  return getMovementModes(heroStore.character);
+});
+
+const displayAdvantages = computed(() => {
+  if (heroStore.effectiveAdvantages?.length) return heroStore.effectiveAdvantages;
+  return heroStore.character.advantages || [];
+});
+
+const displaySkills = computed(() => {
+  let list = getAllCharacterSkills(heroStore.character, heroStore);
+  if (uiStore.exportOptions.skillsMode === 'trained') {
+    list = list.filter(sk => (Number(sk.ranks) || 0) > 0 || (Number(sk.enhBonus) || 0) > 0);
   }
   return list;
 });
 
+const formattedEquipment = computed(() => {
+  return (heroStore.character.resources || []).map(r => formatEquipmentItem(r, heroStore)).filter(Boolean);
+});
+
+function getPowerBlock(power) {
+  return formatPowerStatblock(power, { powerMechanics: uiStore.exportOptions.powerMechanics });
+}
 
 const macrosList = computed(() => {
   return generateRoll20Macros(heroStore.character, heroStore);
@@ -427,8 +490,44 @@ const filteredMacros = computed(() => {
 });
 
 function handlePrint() {
+  if (typeof document !== 'undefined') {
+    document.body.classList.remove('printing-deluxe');
+    document.body.classList.add('printing-roll20');
+  }
   window.print();
 }
+
+function handleBeforePrint() {
+  if (uiStore.modals.roll20 && currentTab.value === 'preview' && typeof document !== 'undefined') {
+    document.body.classList.remove('printing-deluxe');
+    document.body.classList.add('printing-roll20');
+  }
+}
+
+function handleAfterPrint() {
+  if (typeof document !== 'undefined') {
+    document.body.classList.remove('printing-roll20');
+  }
+}
+
+function handleKeyDown(e) {
+  if (e.key === 'Escape' && uiStore.modals.roll20 && !uiStore.modals.exportStructure) {
+    uiStore.closeModal('roll20');
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleKeyDown);
+  window.addEventListener('beforeprint', handleBeforePrint);
+  window.addEventListener('afterprint', handleAfterPrint);
+});
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleKeyDown);
+  window.removeEventListener('beforeprint', handleBeforePrint);
+  window.removeEventListener('afterprint', handleAfterPrint);
+  handleAfterPrint();
+});
 
 async function copySingleMacro(cmd) {
   await copy(cmd);

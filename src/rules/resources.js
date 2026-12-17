@@ -19,8 +19,7 @@ export const WEAPON_TRAITS = [
   { id: 'Area Burst', label: 'Area (Burst 30 ft)', cost: 1, desc: 'Dodge check DC 10+rank for half effect; targets area.' },
   { id: 'Area Cone', label: 'Area (Cone 60 ft)', cost: 1, desc: 'Cone shaped blast from user.' },
   { id: 'Area Line', label: 'Area (Line 30 ft)', cost: 1, desc: 'Linear path effect.' },
-  { id: 'Homing', label: 'Homing', cost: 1, desc: 'Reroll attack on following round if missed.' },
-  { id: 'Affliction', label: 'Affliction', cost: 0, desc: 'Inflicts conditions rather than physical damage (e.g. Taser, Tear Gas).' }
+  { id: 'Homing', label: 'Homing', cost: 1, desc: 'Reroll attack on following round if missed.' }
 ];
 
 export const VEHICLE_SIZES = [
@@ -33,47 +32,45 @@ export const VEHICLE_SIZES = [
 ];
 
 export const VEHICLE_FEATURES = [
-  'Autopilot / Autonomous (AI)',
-  'Alarm & Anti-Theft System',
-  'Armor Plating (Impervious)',
-  'Caltrop Dispenser',
-  'Communications (Radio/Satellite)',
-  'Concealed Weapons',
-  'Ejection Seats',
-  'Hidden Cargo Compartments',
-  'Mounted Heavy Weapon',
-  'Navigation System (GPS)',
-  'Oil Slick Dispenser',
+  'Alarm',
+  'Autopilot',
+  'Caltrops',
+  'Communications',
+  'Computer',
+  'Dual Size',
+  'Hidden Compartments',
+  'Navigation System',
+  'Oil Slick',
   'Remote Control',
-  'Smokescreen Dispenser',
-  'Stealth Radar / ECM',
-  'Waterproof / Amphibious Submersion'
+  'Armor Plating (Impervious Power)',
+  'Cloaking (Concealment Power)',
+  'Mounted Weapon (Power)',
+  'Smokescreen (Power)'
 ];
 
 export const HQ_FEATURES = [
-  { name: 'Combat Simulator / Danger Room', desc: 'Tactical training arena for combat practice and drills' },
-  { name: 'Communications System', desc: 'Global & satellite secure communication relay' },
-  { name: 'Computer Mainframe', desc: 'Dedicated computer database and network access' },
-  { name: 'Concealed', desc: 'Disguised or hidden location requiring Investigation/Perception to find' },
-  { name: 'Defense System', desc: 'Automated defensive weaponry (e.g. turret blasters)' },
-  { name: 'Deathtraps', desc: 'Hazardous traps installed for intruders' },
-  { name: 'Fire Prevention System', desc: 'Automatic fire suppression system' },
-  { name: 'Garage / Vehicle Bay', desc: 'Maintenance dock for ground vehicles' },
-  { name: 'Gym / Training Facility', desc: 'Physical conditioning and athletics equipment' },
-  { name: 'Hangar / Helipad', desc: 'Docking or landing pad for aircraft' },
+  { name: 'Combat Simulator', desc: 'Training arena capable of simulating attack effects and environments up to the installation PL' },
+  { name: 'Communications', desc: 'Global & satellite communications transceiver and monitoring station' },
+  { name: 'Computer', desc: 'Dedicated state-of-the-art computer system serving the installation' },
+  { name: 'Concealed', desc: 'Disguised or hidden location (+10 DC to locate; +5 per additional rank, max +30)' },
+  { name: 'Deathtraps', desc: 'Hazardous traps installed against intruders' },
+  { name: 'Defense System', desc: 'Automated defensive weapon emplacements (up to 2x installation PL cost)' },
+  { name: 'Dimensional Portal', desc: 'Two-way gateway to another dimension or related dimensions' },
+  { name: 'Fire Prevention System', desc: 'Automatic fire detection and suppression (Nullify Fire 5)' },
+  { name: 'Garage', desc: 'Maintenance bay and access ramp/elevator for ground vehicles' },
+  { name: 'Gym', desc: 'Physical conditioning, weight-training, and athletics equipment' },
+  { name: 'Hangar', desc: 'Docking or launch pad and maintenance bay for air and space vehicles' },
   { name: 'Holding Cells', desc: 'Secure confinement cells for prisoners' },
-  { name: 'Holding Cells (Power Nullifying)', desc: 'Custom cells designed to restrain superhuman powers' },
-  { name: 'Infirmary / Med-Bay', desc: 'Medical bay equipped with treatment facilities (functions like Treatment tools)' },
-  { name: 'Isolated', desc: 'Located far from civilization (Arctic, ocean, mountain, desert)' },
-  { name: 'Laboratory', desc: 'Science and forensics analysis lab (provides Technology tools)' },
-  { name: 'Library', desc: 'Extensive reference archives for research' },
-  { name: 'Living Space', desc: 'Bedrooms, kitchen, and living quarters' },
-  { name: 'Power System (Backup)', desc: 'Independent generator or backup power supply' },
-  { name: 'Sealed (NBC Protection)', desc: 'Sealed off from outside entry with no exterior doors or windows' },
-  { name: 'Security System', desc: 'Locks, alarms, and sensors (Technology DC 20; +5 per additional EP)' },
-  { name: 'Self-Destruct System', desc: 'Controlled demolition sequence' },
-  { name: 'Teleportation Chamber', desc: 'Portal relay for teleportation' },
-  { name: 'Workshop', desc: 'Heavy manufacturing and inventing workshop' }
+  { name: 'Infirmary', desc: 'Medical beds and equipment for the full use of the Treatment skill' },
+  { name: 'Isolated', desc: 'Located far from civilization (Arctic, ocean, mountain, desert, or orbit)' },
+  { name: 'Laboratory', desc: 'Science and forensics analysis lab supporting Technology and Investigation checks' },
+  { name: 'Library', desc: 'Extensive reference archives supporting Expertise research checks' },
+  { name: 'Living Space', desc: 'Bedrooms, kitchen, and sanitary facilities for full-time residents' },
+  { name: 'Power System', desc: 'Independent generators with emergency backup power' },
+  { name: 'Sealed', desc: 'Sealed off from outside entry with no exterior doors or windows' },
+  { name: 'Security System', desc: 'Locks and alarms (Technology DC 20; +5 DC per additional Feature rank, max DC 40)' },
+  { name: 'Teleport Lock', desc: 'Emits a beacon making authorized Teleport effects to the base Accurate' },
+  { name: 'Workshop', desc: 'Tools and workbenches for crafting, repairs, and inventing' }
 ];
 
 export const RESOURCE_PRESETS = [
@@ -115,15 +112,15 @@ export const RESOURCE_PRESETS = [
     }
   },
   {
-    name: 'Greatsword / Claymore',
+    name: 'Sword (Two-Handed)',
     type: 'Gear',
     subtype: 'weapon_melee',
-    epCost: 5,
+    epCost: 4,
     status: 'equipped',
-    desc: 'Strength-based Damage 4, Critical 19-20, Slashing. Two-handed heavy martial blade.',
+    desc: 'Strength-based Damage 3, Critical 19-20, Slashing.',
     weapon: {
       isStrengthBased: true,
-      damageRank: 4,
+      damageRank: 3,
       attackBonus: 0,
       range: 'Close',
       crit: '19-20',
@@ -171,41 +168,24 @@ export const RESOURCE_PRESETS = [
     subtype: 'weapon_melee',
     epCost: 4,
     status: 'equipped',
-    desc: 'Strength-based Damage 3, Critical 20, Piercing. Reach 5 ft.',
+    desc: 'Strength-based Damage 3, Critical 19-20, Piercing. Archaic pole-arm.',
     weapon: {
       isStrengthBased: true,
       damageRank: 3,
       attackBonus: 0,
       range: 'Close',
-      crit: '20',
+      crit: '19-20',
       resistance: 'Toughness',
-      traits: ['Reach']
+      traits: []
     }
   },
   {
-    name: 'Halberd / Polearm',
+    name: 'Club / Quarterstaff',
     type: 'Gear',
     subtype: 'weapon_melee',
-    epCost: 5,
+    epCost: 2,
     status: 'equipped',
-    desc: 'Strength-based Damage 4, Critical 20, Slashing/Piercing. Reach 5 ft, Two-handed.',
-    weapon: {
-      isStrengthBased: true,
-      damageRank: 4,
-      attackBonus: 0,
-      range: 'Close',
-      crit: '20',
-      resistance: 'Toughness',
-      traits: ['Reach']
-    }
-  },
-  {
-    name: 'Quarterstaff',
-    type: 'Gear',
-    subtype: 'weapon_melee',
-    epCost: 3,
-    status: 'equipped',
-    desc: 'Strength-based Damage 2, Critical 20, Bludgeoning. Reach 5 ft, Double weapon.',
+    desc: 'Strength-based Damage 2, Critical 20, Bludgeoning.',
     weapon: {
       isStrengthBased: true,
       damageRank: 2,
@@ -213,7 +193,7 @@ export const RESOURCE_PRESETS = [
       range: 'Close',
       crit: '20',
       resistance: 'Toughness',
-      traits: ['Reach']
+      traits: []
     }
   },
   {
@@ -268,12 +248,12 @@ export const RESOURCE_PRESETS = [
     }
   },
   {
-    name: 'Stun Baton',
+    name: 'Stun Gun',
     type: 'Gear',
     subtype: 'weapon_melee',
     epCost: 5,
     status: 'equipped',
-    desc: 'Affliction 5 (Dazed, Stunned, Incapacitated), Resisted by Fortitude. DC 15.',
+    desc: 'Affliction 5 (Dazed, Stunned, Incapacitated), Electrical, Resisted by Fortitude. DC 15.',
     weapon: {
       isStrengthBased: false,
       damageRank: 5,
@@ -281,7 +261,7 @@ export const RESOURCE_PRESETS = [
       range: 'Close',
       crit: '20',
       resistance: 'Fortitude',
-      traits: ['Affliction']
+      traits: []
     }
   },
   {
@@ -723,14 +703,14 @@ export const RESOURCE_PRESETS = [
     }
   },
   {
-    name: 'SWAT Ballistic Suit',
+    name: 'Full Riot Armor (Impervious)',
     type: 'Gear',
     subtype: 'armor',
-    epCost: 12,
+    epCost: 10,
     status: 'equipped',
-    desc: 'Protection 8, Impervious Toughness 4. High-threat military assault armor.',
+    desc: 'Protection 6, Impervious Toughness 4. Heavy composite tactical armor.',
     armor: {
-      protectionRank: 8,
+      protectionRank: 6,
       isSubtle: false,
       activeDefenseBonus: 0,
       imperviousRank: 4
@@ -884,7 +864,7 @@ export const RESOURCE_PRESETS = [
       defense: 0,
       toughness: 8,
       impervious: 0,
-      features: ['Navigation System (GPS)']
+      features: ['Navigation System']
     }
   },
   {
@@ -903,7 +883,7 @@ export const RESOURCE_PRESETS = [
       defense: -1,
       toughness: 8,
       impervious: 0,
-      features: ['Alarm & Anti-Theft System', 'Navigation System (GPS)']
+      features: ['Alarm', 'Navigation System']
     }
   },
   {
@@ -922,7 +902,7 @@ export const RESOURCE_PRESETS = [
       defense: -1,
       toughness: 9,
       impervious: 2,
-      features: ['Communications (Radio/Satellite)', 'Navigation System (GPS)']
+      features: ['Communications', 'Navigation System']
     }
   },
   {
@@ -941,7 +921,7 @@ export const RESOURCE_PRESETS = [
       defense: -2,
       toughness: 11,
       impervious: 6,
-      features: ['Armor Plating (Impervious)', 'Communications (Radio/Satellite)', 'Hidden Cargo Compartments']
+      features: ['Armor Plating (Impervious Power)', 'Communications', 'Hidden Compartments']
     }
   },
   {
@@ -950,7 +930,7 @@ export const RESOURCE_PRESETS = [
     subtype: 'vehicle',
     epCost: 21,
     status: 'equipped',
-    desc: 'Military utility helicopter with searchlight and radar. Size: Huge, Str: 8, Flight: 7 (250 MPH), Def: -2, Toughness: 9, Impervious 2.',
+    desc: 'Military utility helicopter with radar and spotlight. Size: Huge, Str: 8, Flight: 7 (250 MPH), Def: -2, Toughness: 9, Impervious 2.',
     vehicle: {
       size: 'Huge',
       str: 8,
@@ -960,7 +940,7 @@ export const RESOURCE_PRESETS = [
       defense: -2,
       toughness: 9,
       impervious: 2,
-      features: ['Communications (Radio/Satellite)', 'Navigation System (GPS)', 'Searchlight']
+      features: ['Communications', 'Navigation System']
     }
   },
   {
@@ -979,7 +959,7 @@ export const RESOURCE_PRESETS = [
       defense: -4,
       toughness: 11,
       impervious: 4,
-      features: ['Stealth Radar / ECM', 'Autopilot / Autonomous (AI)', 'Ejection Seats', 'Navigation System (GPS)']
+      features: ['Cloaking (Concealment Power)', 'Autopilot', 'Navigation System']
     }
   },
   {
@@ -998,7 +978,7 @@ export const RESOURCE_PRESETS = [
       defense: -1,
       toughness: 8,
       impervious: 0,
-      features: ['Navigation System (GPS)', 'Communications (Radio/Satellite)']
+      features: ['Navigation System', 'Communications']
     }
   },
   {
@@ -1017,7 +997,7 @@ export const RESOURCE_PRESETS = [
       defense: -4,
       toughness: 14,
       impervious: 10,
-      features: ['Mounted Heavy Weapon', 'Armor Plating (Impervious)', 'Communications (Radio/Satellite)']
+      features: ['Mounted Weapon (Power)', 'Armor Plating (Impervious Power)', 'Communications']
     }
   },
 
@@ -1034,7 +1014,7 @@ export const RESOURCE_PRESETS = [
     hq: {
       size: 'Large',
       toughness: 8,
-      features: ['Concealed', 'Security System', 'Workshop', 'Living Space', 'Garage / Vehicle Bay']
+      features: ['Concealed', 'Security System', 'Workshop', 'Living Space', 'Garage']
     }
   },
   {
@@ -1047,7 +1027,7 @@ export const RESOURCE_PRESETS = [
     hq: {
       size: 'Medium',
       toughness: 10,
-      features: ['Computer Mainframe', 'Gym / Training Facility', 'Living Space', 'Security System', 'Hangar / Helipad']
+      features: ['Computer', 'Gym', 'Living Space', 'Security System', 'Hangar']
     }
   },
   {
@@ -1060,7 +1040,7 @@ export const RESOURCE_PRESETS = [
     hq: {
       size: 'Huge',
       toughness: 12,
-      features: ['Sealed (NBC Protection)', 'Isolated', 'Power System (Backup)', 'Holding Cells', 'Defense System', 'Infirmary / Med-Bay']
+      features: ['Sealed', 'Isolated', 'Power System', 'Holding Cells', 'Defense System', 'Infirmary']
     }
   },
   {
@@ -1073,7 +1053,7 @@ export const RESOURCE_PRESETS = [
     hq: {
       size: 'Huge',
       toughness: 14,
-      features: ['Sealed (NBC Protection)', 'Isolated', 'Teleportation Chamber', 'Computer Mainframe', 'Laboratory', 'Defense System', 'Power System (Backup)', 'Living Space']
+      features: ['Sealed', 'Isolated', 'Dimensional Portal', 'Computer', 'Laboratory', 'Defense System', 'Power System', 'Living Space']
     }
   },
   {
@@ -1086,7 +1066,7 @@ export const RESOURCE_PRESETS = [
     hq: {
       size: 'Huge',
       toughness: 10,
-      features: ['Concealed', 'Computer Mainframe', 'Gym / Training Facility', 'Hangar / Helipad', 'Garage / Vehicle Bay', 'Holding Cells', 'Infirmary / Med-Bay', 'Laboratory', 'Workshop', 'Security System']
+      features: ['Concealed', 'Computer', 'Gym', 'Hangar', 'Garage', 'Holding Cells', 'Infirmary', 'Laboratory', 'Workshop', 'Security System']
     }
   },
   {
@@ -1099,7 +1079,7 @@ export const RESOURCE_PRESETS = [
     hq: {
       size: 'Gargantuan',
       toughness: 12,
-      features: ['Isolated', 'Concealed', 'Garage / Vehicle Bay', 'Hangar / Helipad', 'Defense System', 'Holding Cells', 'Sealed (NBC Protection)', 'Power System (Backup)', 'Living Space', 'Workshop']
+      features: ['Isolated', 'Concealed', 'Garage', 'Hangar', 'Defense System', 'Holding Cells', 'Sealed', 'Power System', 'Living Space', 'Workshop']
     }
   }
 ];

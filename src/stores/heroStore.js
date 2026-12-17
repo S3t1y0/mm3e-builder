@@ -1287,8 +1287,9 @@ export const useHeroStore = defineStore('hero', {
     // d20 Dice Roll System
     rollCheck(name, modifier = 0, dc = null, category = 'General', extraData = {}) {
       const d20 = rollD20();
+      const isAttack = Boolean(extraData?.isAttack) || /attack/i.test(category || '');
       const isCrit = (d20 === 20);
-      const isCritFail = (d20 === 1);
+      const isCritFail = isAttack && (d20 === 1);
       const total = d20 + (Number(modifier) || 0);
       const degrees = calculateDegrees(total, dc);
 
@@ -1352,8 +1353,9 @@ export const useHeroStore = defineStore('hero', {
       const rawD20 = rollD20();
       const boosted = rawD20 <= 10;
       const d20 = boosted ? (rawD20 + 10) : rawD20;
+      const isAttack = Boolean(prevRoll.isAttack) || /attack/i.test(prevRoll.category || '');
       const isCrit = (rawD20 === 20);
-      const isCritFail = (rawD20 === 1);
+      const isCritFail = isAttack && (rawD20 === 1);
       const modifier = prevRoll.modifier || 0;
       const rerollTotal = d20 + modifier;
       const keptOriginal = (typeof prevRoll.total === 'number') && (prevRoll.total > rerollTotal);
@@ -1564,7 +1566,7 @@ export const useHeroStore = defineStore('hero', {
         modifier,
         total,
         isCrit: rawD20 === 20,
-        isCritFail: rawD20 === 1,
+        isCritFail: false,
         degrees,
         dc: DYING_DC,
         category: 'Defense',

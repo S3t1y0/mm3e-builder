@@ -42,15 +42,14 @@ export function buildPlainTextSheet(character, heroStore, options = {}) {
     txt += `${subDivider}\n`;
     txt += `ABILITIES (${data.ppAccounting.abilitiesCost} PP)\n`;
     txt += `${subDivider}\n`;
-    txt += `${'Ability'.padEnd(16)}${'Score'.padStart(6)}   ${'Mod'.padStart(4)}   ${'Base'.padStart(6)}   ${'Enhanced'.padStart(8)}   ${'Cost'.padStart(6)}\n`;
+    txt += `${'Ability'.padEnd(16)}${'Rank'.padStart(6)}   ${'Base'.padStart(6)}   ${'Enhanced'.padStart(8)}   ${'Cost'.padStart(6)}\n`;
     data.abilities.forEach(abl => {
       const ablLabel = `${abl.code} ${abl.name}`.padEnd(16);
-      const scoreStr = abl.scoreDisplay.padStart(6);
-      const modStr = abl.mod.padStart(4);
+      const rankStr = abl.mod.padStart(6);
       const baseStr = String(abl.baseRank).padStart(6);
       const enhStr = (abl.enhRank > 0 ? `+${abl.enhRank}` : '-').padStart(8);
       const costStr = `${abl.cost} PP`.padStart(6);
-      txt += `${ablLabel}${scoreStr}   ${modStr}   ${baseStr}   ${enhStr}   ${costStr}\n`;
+      txt += `${ablLabel}${rankStr}   ${baseStr}   ${enhStr}   ${costStr}\n`;
     });
     txt += `\n`;
   }
@@ -76,12 +75,15 @@ export function buildPlainTextSheet(character, heroStore, options = {}) {
     txt += `${subDivider}\n`;
     txt += `Initiative: ${data.offense.initiative.total} (${data.offense.initiative.notes})\n\n`;
     if (data.offense.attacks.length > 0) {
-      txt += `${'Attack Name'.padEnd(24)}${'Bonus'.padStart(6)}   ${'Effect & Rank'.padEnd(20)}${'DC & Resistance'.padEnd(22)}Range & Crit\n`;
+      const nameCol = Math.max(24, ...data.offense.attacks.map(a => String(a.name || '').length)) + 2;
+      const effCol = Math.max(20, ...data.offense.attacks.map(a => String(a.effectDesc || '').length)) + 2;
+      const dcCol = Math.max(22, ...data.offense.attacks.map(a => String(a.dcStr || '').length)) + 2;
+      txt += `${'Attack Name'.padEnd(nameCol)}${'Bonus'.padStart(6)}   ${'Effect & Rank'.padEnd(effCol)}${'DC & Resistance'.padEnd(dcCol)}Range & Crit\n`;
       data.offense.attacks.forEach(atk => {
-        const atkName = atk.name.padEnd(24);
-        const bonus = atk.bonusStr.padStart(6);
-        const eff = atk.effectDesc.padEnd(20);
-        const dc = atk.dcStr.padEnd(22);
+        const atkName = String(atk.name || '').padEnd(nameCol);
+        const bonus = String(atk.bonusStr || '').padStart(6);
+        const eff = String(atk.effectDesc || '').padEnd(effCol);
+        const dc = String(atk.dcStr || '').padEnd(dcCol);
         txt += `${atkName}${bonus}   ${eff}${dc}${atk.rangeCrit}\n`;
       });
       txt += `\n`;
@@ -119,13 +121,17 @@ export function buildPlainTextSheet(character, heroStore, options = {}) {
     if (data.skills.length === 0) {
       txt += `No trained skills registered.\n\n`;
     } else {
-      txt += `${'Skill Name'.padEnd(26)}${'Total'.padStart(6)}   ${'Ranks'.padStart(6)}   ${'Ability'.padEnd(14)}Enhanced\n`;
+      const skillCol = Math.max(26, ...data.skills.map(sk => String(sk.displayName || '').length)) + 2;
+      txt += `${'Skill Name'.padEnd(skillCol)}${'Total'.padStart(6)}   ${'Ranks'.padStart(6)}   ${'Ability'.padEnd(14)}Bonuses\n`;
       data.skills.forEach(sk => {
-        const nameStr = sk.displayName.padEnd(26);
+        const nameStr = String(sk.displayName || '').padEnd(skillCol);
         const totalStr = (sk.isAbsent ? '-' : formatMod(sk.totalBonus)).padStart(6);
         const rankStr = String(sk.ranks).padStart(6);
         const ablStr = (sk.isAbsent ? `${sk.abilityCode} (-)` : `${sk.abilityCode} (${formatMod(sk.abilityMod)})`).padEnd(14);
-        const enhStr = sk.enhBonus > 0 ? `+${sk.enhBonus}` : '-';
+        const bonusParts = [];
+        if (sk.enhBonus > 0) bonusParts.push(`+${sk.enhBonus} Enh`);
+        if (sk.advBonus > 0) bonusParts.push(`+${sk.advBonus} Adv`);
+        const enhStr = bonusParts.length > 0 ? bonusParts.join(', ') : '-';
         txt += `${nameStr}${totalStr}   ${rankStr}   ${ablStr}${enhStr}\n`;
       });
       txt += `\n`;
@@ -150,10 +156,10 @@ export function buildPlainTextSheet(character, heroStore, options = {}) {
         const showModRules = opts.modifierRules;
 
         if (showEffRules || showModRules) {
-          if (p.mainLine) txt += `   Effect: ${p.mainLine}\n`;
+          if (p.mainLine && p.mainLine !== p.descriptorsText) txt += `   Effect: ${p.mainLine}\n`;
           if (showMech && p.mechanicsLine) txt += `   Mechanics: ${p.mechanicsLine}\n`;
           if (p.modifiersLine) txt += `   Modifiers: ${p.modifiersLine}\n`;
-          if (p.specialConfigLine) txt += `   Configuration: ${p.specialConfigLine}\n`;
+          if (showMech && p.specialConfigLine) txt += `   Configuration: ${p.specialConfigLine}\n`;
           if (showEffRules && p.effectRuleDescs && p.effectRuleDescs.length > 0) {
             p.effectRuleDescs.forEach(r => txt += `   * Rule: ${r}\n`);
           }
@@ -184,8 +190,15 @@ export function buildPlainTextSheet(character, heroStore, options = {}) {
             });
           }
         } else {
+          const summaryParts = [
+            (p.mainLine && p.mainLine !== p.descriptorsText) ? p.mainLine : null,
+            showMech ? p.specialConfigLine : null,
+            showMech ? p.mechanicsLine : null,
+            p.modifiersLine
+          ].filter(Boolean);
+          if (summaryParts.length > 0) txt += `   ${summaryParts.join(' • ')}\n`;
+
           if (p.subEntries && p.subEntries.length > 0) {
-            if (showMech && p.mechanicsLine) txt += `   ${p.mechanicsLine}\n`;
             p.subEntries.forEach(sub => {
               if (sub.isLinked) {
                 txt += `       ${sub.label}: ${sub.details || sub.effectName} [${sub.costBadge}]\n`;
@@ -193,14 +206,6 @@ export function buildPlainTextSheet(character, heroStore, options = {}) {
                 txt += `   • ${sub.label}: ${sub.details || sub.effectName} [${sub.costBadge}]\n`;
               }
             });
-          } else {
-            const parts = [
-              p.mainLine,
-              p.specialConfigLine,
-              showMech ? p.mechanicsLine : null,
-              p.modifiersLine
-            ].filter(Boolean);
-            if (parts.length > 0) txt += `   ${parts.join(' • ')}\n`;
           }
         }
         txt += `\n`;
@@ -228,12 +233,19 @@ export function buildPlainTextSheet(character, heroStore, options = {}) {
         txt += `${cat.label.toUpperCase()} (${cat.totalEP} EP):\n`;
         cat.items.forEach(r => {
           const statusStr = r.statusLabel ? ` [Status: ${r.statusLabel}]` : '';
-          txt += `• ${r.name} (${r.subtypeLabel}, ${r.cost} EP)${statusStr}\n`;
+          const slotStr = r.activeSlotName ? ` [Active: ${r.activeSlotName}]` : '';
+          txt += `• ${r.name} (${r.subtypeLabel}, ${r.cost} EP)${slotStr}${statusStr}\n`;
           if (r.tacticalSummary) {
             txt += `  Stats: ${r.tacticalSummary}\n`;
           }
           if (r.desc) {
             txt += `  Desc:  ${r.desc}\n`;
+          }
+          if (r.arrayModes && r.arrayModes.length > 0) {
+            r.arrayModes.forEach(alt => {
+              const altStats = alt.tacticalSummary ? ` - ${alt.tacticalSummary}` : '';
+              txt += `  Alt Mode: ${alt.name} (${alt.cost} EP)${altStats}\n`;
+            });
           }
         });
         txt += `\n`;

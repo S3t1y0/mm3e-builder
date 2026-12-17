@@ -23,7 +23,7 @@
         <div class="trait-selector-box">
           <span class="selector-prompt">
             <i class="ri-focus-3-line"></i>
-            <span>2. Target Trait to Drain/Weaken:</span>
+            <span>2. Target Trait to Weaken:</span>
           </span>
           <div class="trait-chips-grid">
             <button

@@ -98,15 +98,19 @@ export function calculateComponentCost(baseCostOrEffect, ranks = 1, extras = [],
  * Calculates Device discount according to M&M 3e rules:
  * - Removable (Cannot be taken in combat, only when incapacitated): -1 PP per 5 PP
  * - Easily Removable (Can be disarmed or grabbed in combat): -2 PP per 5 PP
+ * - Indestructible: reduces total Removable discount by 1 flat point (to a minimum of 0).
  */
-export function calculateDeviceDiscount(subtotalPP, deviceType = 'none') {
+export function calculateDeviceDiscount(subtotalPP, deviceType = 'none', isIndestructible = false) {
+  let discount = 0;
   if (deviceType === 'removable') {
-    return Math.round(subtotalPP / 5) * 1;
+    discount = Math.round(subtotalPP / 5) * 1;
+  } else if (deviceType === 'easily_removable') {
+    discount = Math.round(subtotalPP / 5) * 2;
   }
-  if (deviceType === 'easily_removable') {
-    return Math.round(subtotalPP / 5) * 2;
+  if (discount > 0 && isIndestructible) {
+    discount = Math.max(0, discount - 1);
   }
-  return 0;
+  return discount;
 }
 
 /**
@@ -142,7 +146,7 @@ export function calculatePowerTotalCost(rawPower) {
       subtotalRaw = Math.max(1, subtotalRaw + power.activationCost);
     }
 
-    const discount = calculateDeviceDiscount(subtotalRaw, power.deviceConfig?.type || 'removable');
+    const discount = calculateDeviceDiscount(subtotalRaw, power.deviceConfig?.type || 'removable', Boolean(power.deviceConfig?.indestructible));
     return Math.max(1, subtotalRaw - discount);
   }
 
@@ -171,7 +175,7 @@ export function calculatePowerTotalCost(rawPower) {
       }
     }
     const rawSubtotal = Math.max(1, compoundSum + sharedFlatTotal);
-    const discount = calculateDeviceDiscount(rawSubtotal, power.deviceConfig?.type || 'none');
+    const discount = calculateDeviceDiscount(rawSubtotal, power.deviceConfig?.type || 'none', Boolean(power.deviceConfig?.indestructible));
     return Math.max(1, rawSubtotal - discount);
   }
   const mainCost = calculateEffectCost(power.mainEffect, 0).totalCost;
@@ -193,7 +197,7 @@ export function calculatePowerTotalCost(rawPower) {
   if (power.activationCost) {
     subtotalRaw = Math.max(1, subtotalRaw + power.activationCost);
   }
-  const discount = calculateDeviceDiscount(subtotalRaw, power.deviceConfig?.type || 'none');
+  const discount = calculateDeviceDiscount(subtotalRaw, power.deviceConfig?.type || 'none', Boolean(power.deviceConfig?.indestructible));
   const finalCost = Math.max(1, subtotalRaw - discount);
 
   return finalCost;
@@ -267,7 +271,8 @@ export function calculatePowerDetailedBreakdown(rawPower) {
     const subPowersSum = subPowerBreakdowns.reduce((sum, sp) => sum + sp.totalCost, 0);
     const rawSubtotal = Math.max(1, subPowersSum + (power.activationCost || 0));
     const deviceType = power.deviceConfig?.type || 'removable';
-    const deviceDiscount = calculateDeviceDiscount(rawSubtotal, deviceType);
+    const isIndestructible = Boolean(power.deviceConfig?.indestructible);
+    const deviceDiscount = calculateDeviceDiscount(rawSubtotal, deviceType, isIndestructible);
     const finalCost = Math.max(1, rawSubtotal - deviceDiscount);
     const subParts = subPowerBreakdowns.map(sp => {
       if (sp.isSubArray) {
@@ -281,7 +286,8 @@ export function calculatePowerDetailedBreakdown(rawPower) {
     }
     formulaString += ` = ${rawSubtotal} PP`;
     if (deviceDiscount > 0) {
-      formulaString += ` - Device (${deviceType === 'easily_removable' ? 'Easily Removable' : 'Removable'}): ${deviceDiscount} PP`;
+      const indLabel = isIndestructible ? ', Indestructible -1 flat' : '';
+      formulaString += ` - Device (${deviceType === 'easily_removable' ? 'Easily Removable' : 'Removable'}${indLabel}): ${deviceDiscount} PP`;
     }
     formulaString += ` = ${finalCost} PP`;
 
@@ -391,7 +397,8 @@ export function calculatePowerDetailedBreakdown(rawPower) {
 
     const rawSubtotal = Math.max(1, effectsSum + sharedFlatTotal);
     const deviceType = power.deviceConfig?.type || 'none';
-    const deviceDiscount = calculateDeviceDiscount(rawSubtotal, deviceType);
+    const isIndestructible = Boolean(power.deviceConfig?.indestructible);
+    const deviceDiscount = calculateDeviceDiscount(rawSubtotal, deviceType, isIndestructible);
     const finalCost = Math.max(1, rawSubtotal - deviceDiscount);
 
     const parts = compoundBreakdowns.map(item => `[${item.name}: ${item.totalCost} PP]`);
@@ -405,7 +412,8 @@ export function calculatePowerDetailedBreakdown(rawPower) {
       }
     });
     if (deviceDiscount > 0) {
-      formulaString += ` - Device (${deviceType === 'easily_removable' ? 'Easily Removable' : 'Removable'}): ${deviceDiscount} PP`;
+      const indLabel = isIndestructible ? ', Indestructible -1 flat' : '';
+      formulaString += ` - Device (${deviceType === 'easily_removable' ? 'Easily Removable' : 'Removable'}${indLabel}): ${deviceDiscount} PP`;
     }
     formulaString += ` = ${finalCost} PP`;
 
@@ -473,7 +481,8 @@ export function calculatePowerDetailedBreakdown(rawPower) {
   const subtotalBeforeActivation = mainCost + linkedCost + alternateCost;
   const rawSubtotal = Math.max(1, subtotalBeforeActivation + (power.activationCost || 0));
   const deviceType = power.deviceConfig?.type || 'none';
-  const deviceDiscount = calculateDeviceDiscount(rawSubtotal, deviceType);
+  const isIndestructible = Boolean(power.deviceConfig?.indestructible);
+  const deviceDiscount = calculateDeviceDiscount(rawSubtotal, deviceType, isIndestructible);
   const finalCost = Math.max(1, rawSubtotal - deviceDiscount);
 
   // In M&M 3e, the primary power suite budget capacity is the full value of the primary power
@@ -499,7 +508,8 @@ export function calculatePowerDetailedBreakdown(rawPower) {
     formulaString += ` - Activation (${power.activation === 'move' ? 'Move' : 'Standard'}): ${Math.abs(power.activationCost)} PP`;
   }
   if (deviceDiscount > 0) {
-    formulaString += ` - Device (${deviceType === 'easily_removable' ? 'Easily Removable' : 'Removable'}): ${deviceDiscount} PP`;
+    const indLabel = isIndestructible ? ', Indestructible -1 flat' : '';
+    formulaString += ` - Device (${deviceType === 'easily_removable' ? 'Easily Removable' : 'Removable'}${indLabel}): ${deviceDiscount} PP`;
   }
   formulaString += ` = ${finalCost} PP`;
 

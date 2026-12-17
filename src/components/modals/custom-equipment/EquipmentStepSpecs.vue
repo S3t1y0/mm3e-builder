@@ -144,8 +144,8 @@
       <!-- Active Shield Stepper -->
       <div class="spec-stepper-box">
         <div class="stepper-box-info">
-          <span class="box-title">Tactical Shield / Active Defense</span>
-          <span class="box-desc">Deflection shield adding bonus to Dodge and Parry defenses (1 EP per rank).</span>
+          <span class="box-title">Shield (Enhanced Active Defenses)</span>
+          <span class="box-desc">Grants +1 Dodge and +1 Parry per rank (2 EP per rank).</span>
         </div>
         <div class="studio-stepper-ctrl">
           <button
@@ -312,7 +312,7 @@
           :class="{ active: gadgetConfig.mode === 'custom' }"
           @click="gadgetConfig.mode = 'custom'"
         >
-          <i class="ri-tools-line"></i> Custom Invention / Device
+          <i class="ri-tools-line"></i> Custom Equipment
         </button>
       </div>
 
@@ -339,8 +339,8 @@
       <div v-else class="custom-gadget-fields">
         <div class="spec-stepper-box">
           <div class="stepper-box-info">
-            <span class="box-title">Custom Device Equipment Cost (EP)</span>
-            <span class="box-desc">1 Equipment Point per rank of utility effect.</span>
+            <span class="box-title">Custom Equipment Cost (EP)</span>
+            <span class="box-desc">1 Equipment Point per rank of mundane utility effect.</span>
           </div>
           <div class="studio-stepper-ctrl">
             <button

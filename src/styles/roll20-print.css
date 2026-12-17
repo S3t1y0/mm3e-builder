@@ -932,42 +932,44 @@
 }
 
 /* ==========================================================================
-   PRINT MEDIA - High-Fidelity Tabletop Export
+   PRINT MEDIA - High-Fidelity Tabletop Export (Scoped to active Roll20 Sheet)
    ========================================================================== */
-@media print {
-  @page {
-    size: A4 portrait;
-    margin: 6mm;
-  }
+@page roll20-sheet {
+  size: A4 portrait;
+  margin: 6mm;
+}
 
-  *, *::before, *::after {
+@media print {
+  body.printing-roll20 *,
+  body.printing-roll20 *::before,
+  body.printing-roll20 *::after {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
-  body {
+  body.printing-roll20 {
     background: #fff !important;
     padding: 0 !important;
     margin: 0 !important;
     overflow: visible !important;
   }
 
-  /* Hide regular web app interface */
-  #app,
-  .app-container,
-  .top-menubar,
-  .main-content,
-  .menubar,
-  .modal-overlay,
-  .r20-modal-bar,
-  #toast-container,
-  .warning-banner,
-  .dice-roll-hud {
+  /* Hide regular web app interface only while printing Roll20 Sheet */
+  body.printing-roll20 #app,
+  body.printing-roll20 .app-container,
+  body.printing-roll20 .top-menubar,
+  body.printing-roll20 .main-content,
+  body.printing-roll20 .menubar,
+  body.printing-roll20 .modal-overlay,
+  body.printing-roll20 .r20-modal-bar,
+  body.printing-roll20 #toast-container,
+  body.printing-roll20 .warning-banner,
+  body.printing-roll20 .dice-roll-hud {
     display: none !important;
   }
 
   /* Show Roll20 print sheet container */
-  .r20-modal-overlay {
+  body.printing-roll20 .r20-modal-overlay {
     display: block !important;
     position: static !important;
     inset: auto !important;
@@ -980,7 +982,7 @@
     z-index: auto !important;
   }
 
-  .r20-modal-container {
+  body.printing-roll20 .r20-modal-container {
     max-width: 100% !important;
     width: 100% !important;
     padding: 0 !important;
@@ -989,7 +991,7 @@
     overflow: visible !important;
   }
 
-  .r20-preview-scroll {
+  body.printing-roll20 .r20-preview-scroll {
     display: block !important;
     width: 100% !important;
     padding: 0 !important;
@@ -997,15 +999,16 @@
     overflow: visible !important;
   }
 
-  #roll20-bridge,
-  #roll20-print-sheet {
+  body.printing-roll20 #roll20-bridge,
+  body.printing-roll20 #roll20-print-sheet {
     display: block !important;
     position: static !important;
     width: 100% !important;
     visibility: visible !important;
   }
 
-  .roll20-sheet {
+  body.printing-roll20 .roll20-sheet {
+    page: roll20-sheet;
     max-width: 100% !important;
     box-shadow: none !important;
     border-width: 8px !important;
@@ -1017,21 +1020,24 @@
     break-inside: avoid;
   }
 
-  .r20-page-2 {
+  body.printing-roll20 .r20-page-2 {
+    overflow: visible !important;
     page-break-after: auto;
     break-after: auto;
+    page-break-inside: auto;
+    break-inside: auto;
   }
 
   /* Adjust font sizes slightly for crisp printing */
-  .r20-hero-name {
+  body.printing-roll20 .r20-hero-name {
     font-size: 2.2rem !important;
   }
 
-  .r20-abilities-row {
+  body.printing-roll20 .r20-abilities-row {
     gap: 4px !important;
   }
 
-  .r20-panel {
+  body.printing-roll20 .r20-panel {
     box-shadow: 2px 2px 0 var(--r20-black) !important;
   }
 }

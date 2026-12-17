@@ -39,9 +39,9 @@
           <button
             type="button"
             class="btn-quick-add complication"
-            @click="quickAdd('Secret Identity', 'Secret Identity', 'Must protect mundane civilian double-life and loved ones from villains.')"
+            @click="quickAdd('Identity', 'Secret Identity', 'Must protect mundane civilian double-life and loved ones from villains.')"
           >
-            + Add Secret Identity
+            + Add Identity
           </button>
         </div>
       </div>
@@ -258,7 +258,7 @@
 
             <!-- Title / Name Input -->
             <div class="comp-form-group">
-              <label for="comp-name-input">Descriptor / Title</label>
+              <label for="comp-name-input">Complication Title</label>
               <input
                 id="comp-name-input"
                 v-model="formName"

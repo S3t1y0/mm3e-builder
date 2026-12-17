@@ -84,7 +84,7 @@ export const CONFIGURABLE_EFFECTS = {
   'Affliction': {
     type: 'affliction_builder',
     label: 'Resistance Check & Degrees of Failure',
-    resistanceOptions: ['Fortitude', 'Will'],
+    resistanceOptions: ['Fortitude', 'Will', 'Dodge'],
     defaultResistance: 'Fortitude',
     firstDegree: ['Dazed', 'Fatigued', 'Hindered', 'Impaired', 'Vulnerable', 'Entranced'],
     secondDegree: ['Compelled', 'Defenseless', 'Disabled', 'Exhausted', 'Immobile', 'Prone', 'Stunned'],
@@ -93,9 +93,9 @@ export const CONFIGURABLE_EFFECTS = {
       { id: 'stun', name: 'Stun / Paralyze', first: 'Dazed', second: 'Stunned', third: 'Paralyzed', res: 'Fortitude' },
       { id: 'sleep', name: 'Sleep / Sedative', first: 'Fatigued', second: 'Exhausted', third: 'Asleep', res: 'Fortitude' },
       { id: 'mind_control', name: 'Mind Control', first: 'Dazed', second: 'Compelled', third: 'Controlled', res: 'Will' },
-      { id: 'entangle', name: 'Entangle / Snare', first: 'Hindered', second: 'Immobile', third: 'Incapacitated', res: 'Fortitude' },
+      { id: 'entangle', name: 'Snare / Entangle', first: 'Hindered', second: 'Immobile', third: 'Incapacitated', res: 'Dodge' },
       { id: 'sickness', name: 'Nausea / Poison', first: 'Impaired', second: 'Disabled', third: 'Incapacitated', res: 'Fortitude' },
-      { id: 'terror', name: 'Terror / Fear', first: 'Entranced', second: 'Compelled', third: 'Incapacitated', res: 'Will' }
+      { id: 'terror', name: 'Fear', first: 'Entranced', second: 'Compelled', third: 'Incapacitated', res: 'Will' }
     ]
   },
 
@@ -148,8 +148,7 @@ export const CONFIGURABLE_EFFECTS = {
       { id: 'poison', name: 'Poison', ranks: 1, category: 'survival', desc: 'Immune to natural, chemical, and synthetic toxins and venoms', icon: 'ri-flask-line' },
       { id: 'sleep', name: 'Need for Sleep', ranks: 1, category: 'survival', desc: 'Never need sleep or suffer from exhaustion/sleep deprivation', icon: 'ri-zzz-line' },
       { id: 'starvation', name: 'Starvation & Thirst', ranks: 1, category: 'survival', desc: 'Do not need food, nourishment, or water to survive', icon: 'ri-restaurant-line' },
-      { id: 'suffocation_partial', name: 'Suffocation (One Type)', ranks: 1, category: 'survival', desc: 'Immune to one type of suffocation (e.g. breathe underwater or in an alien atmosphere)', icon: 'ri-lungs-line' },
-      { id: 'suffocation_drowning', name: 'Suffocation (Drowning / Liquids)', ranks: 1, category: 'survival', desc: 'Breathe liquids and water freely without drowning', icon: 'ri-drop-line' },
+      { id: 'suffocation_partial', name: 'Suffocation (One Type)', ranks: 1, category: 'survival', desc: 'Immune to one type of suffocation (e.g. drowning/water or an alien atmosphere)', icon: 'ri-lungs-line' },
       { id: 'suffocation_all', name: 'Suffocation (No Breathing)', ranks: 2, category: 'survival', desc: 'Completely do not breathe air or gas; vacuum & gas proof', icon: 'ri-lungs-fill' },
       { id: 'env_cold', name: 'Environmental Cold', ranks: 1, category: 'survival', desc: 'Unaffected by freezing atmospheric cold temperatures', icon: 'ri-temp-cold-line' },
       { id: 'env_heat', name: 'Environmental Heat', ranks: 1, category: 'survival', desc: 'Unaffected by intense desert or atmospheric heat', icon: 'ri-temp-hot-line' },
@@ -172,7 +171,7 @@ export const CONFIGURABLE_EFFECTS = {
       { id: 'magic', name: 'Common Descriptor: Magic', ranks: 10, category: 'descriptors', desc: 'Immune to all mystical, arcane, eldritch, and spell effects', icon: 'ri-sparkling-line' },
       { id: 'mental', name: 'Common Descriptor: Mental Effects', ranks: 10, category: 'descriptors', desc: 'Immune to all psychic, psionic, and telepathic powers', icon: 'ri-brain-line' },
       { id: 'energy', name: 'Very Common: All Energy', ranks: 20, category: 'descriptors', desc: 'Immune to all energy-based damage (fire, electricity, lasers, radiation, plasma)', icon: 'ri-sun-line' },
-      { id: 'physical', name: 'Very Common: All Physical', ranks: 20, category: 'descriptors', desc: 'Immune to all kinetic, bludgeoning, piercing, and slashing physical attacks', icon: 'ri-shield-line' },
+      { id: 'physical', name: 'Very Common Descriptor (e.g. Bludgeoning)', ranks: 20, category: 'descriptors', desc: 'Immune to all effects of a single very common descriptor (such as bludgeoning, ballistic projectiles, or energy; damage-only is 10 ranks)', icon: 'ri-shield-line' },
 
       { id: 'fortitude', name: 'All Fortitude Effects', ranks: 30, category: 'defenses', desc: 'Immune to any effect requiring a Fortitude resistance check', icon: 'ri-shield-cross-line' },
       { id: 'will', name: 'All Will Effects', ranks: 30, category: 'defenses', desc: 'Immune to any effect requiring a Will resistance check', icon: 'ri-mental-health-line' },
@@ -301,9 +300,10 @@ export const CONFIGURABLE_EFFECTS = {
       { id: 'all', label: 'All' },
       { id: 'visual', label: 'Visual' },
       { id: 'auditory', label: 'Auditory' },
-      { id: 'mental', label: 'Mental & Exotic' },
+      { id: 'radio', label: 'Radio' },
+      { id: 'mental', label: 'Mental & Special' },
       { id: 'tactile', label: 'Tactile & Olfactory' },
-      { id: 'spatial', label: 'Spatial & Utility' }
+      { id: 'spatial', label: 'Sensory Modifiers' }
     ],
     faculties: [
       { id: 'darkvision', name: 'Darkvision', pts: 2, category: 'visual', desc: 'See in total darkness as if normal daylight without light sources', icon: 'ri-eye-line' },
@@ -318,27 +318,27 @@ export const CONFIGURABLE_EFFECTS = {
       { id: 'counters_illusion_vis', name: 'Counters Illusion (Visual)', pts: 2, category: 'visual', desc: 'Automatically see through all optical and holographic illusions', icon: 'ri-shield-check-line' },
 
       { id: 'ultra_hearing', name: 'Ultra-Hearing', pts: 1, category: 'auditory', desc: 'Hear very high and low ultrasonic acoustic frequencies', icon: 'ri-volume-up-line' },
-      { id: 'auditory_radar', name: 'Auditory Radar (Echolocation)', pts: 2, category: 'auditory', desc: 'Accurate sonic reflection sense mapping physical objects via audio bounce', icon: 'ri-broadcast-line' },
+      { id: 'auditory_radar', name: 'Sonar (Accurate Ultrasonic)', pts: 2, category: 'auditory', desc: 'Accurate ultrasonic sound sense mapping physical surroundings by echo', icon: 'ri-broadcast-line' },
       { id: 'counters_concealment_aud', name: 'Counters Concealment (Auditory, 1 Descriptor)', pts: 2, category: 'auditory', desc: 'Ignore auditory Concealment of one descriptor; 5 ranks counters all descriptors', icon: 'ri-sound-module-line' },
 
       { id: 'danger_sense', name: 'Danger Sense', pts: 1, category: 'mental', desc: 'Notice impending surprise attacks with Perception check (never surprised)', icon: 'ri-alarm-warning-line' },
-      { id: 'radio', name: 'Radio', pts: 1, category: 'mental', desc: 'Pick up radio, cellular, WiFi, and wireless data broadcasts', icon: 'ri-radio-line' },
-      { id: 'radar', name: 'Radar', pts: 3, category: 'mental', desc: 'Accurate 360-degree radio sense perceiving physical surroundings in total dark', icon: 'ri-radar-line' },
+      { id: 'radio', name: 'Radio', pts: 1, category: 'radio', desc: 'Pick up radio, cellular, WiFi, and wireless data broadcasts', icon: 'ri-radio-line' },
+      { id: 'radar', name: 'Radar', pts: 3, category: 'radio', desc: 'Accurate 360-degree radio sense perceiving physical surroundings in total dark', icon: 'ri-radar-line' },
       { id: 'mental_awareness', name: 'Mental Awareness', pts: 1, category: 'mental', desc: 'Sense the presence, location, and power activation of psychic minds', icon: 'ri-brain-line' },
-      { id: 'magic_awareness', name: 'Mystical Awareness', pts: 1, category: 'mental', desc: 'Sense the aura, weave, and presence of magic and supernatural energies', icon: 'ri-sparkling-line' },
+      { id: 'magic_awareness', name: 'Magical Awareness', pts: 1, category: 'mental', desc: 'Sense the aura and presence of magic and supernatural energies', icon: 'ri-sparkling-line' },
       { id: 'postcognition', name: 'Postcognition', pts: 4, category: 'mental', desc: 'Perceive past events that transpired at your current location', icon: 'ri-history-line' },
       { id: 'precognition', name: 'Precognition', pts: 4, category: 'mental', desc: 'Receive visions, premonitions, and glimpses of future events', icon: 'ri-compass-3-line' },
 
       { id: 'acute_scent', name: 'Acute Scent', pts: 1, category: 'tactile', desc: 'Distinguish identical scents and uniquely identify individuals by smell', icon: 'ri-drop-line' },
       { id: 'tracking', name: 'Tracking (Speed -1)', pts: 1, category: 'tactile', desc: 'Follow trails or sensory traces at speed rank -1 (2 ranks for full normal speed)', icon: 'ri-footprint-line' },
       { id: 'tracking_full', name: 'Tracking (Full Speed)', pts: 2, category: 'tactile', desc: 'Follow trails or sensory traces at full normal movement speed', icon: 'ri-footprint-line' },
-      { id: 'tremorsense', name: 'Tremorsense', pts: 2, category: 'tactile', desc: 'Detect ground vibrations and underground movements through physical contact', icon: 'ri-pulse-line' },
+      { id: 'tremorsense', name: 'Ranged Tactile (Tremorsense)', pts: 1, category: 'tactile', desc: 'Extend tactile sense to detect vibrations and movement at range (1 rank per sense)', icon: 'ri-pulse-line' },
       { id: 'analytical_taste', name: 'Acute + Analytical Taste', pts: 2, category: 'tactile', desc: 'Includes Acute (1 pt) prerequisite + Analytical (1 pt) to identify exact chemical composition by taste', icon: 'ri-test-tube-line' },
 
       { id: 'direction_sense', name: 'Direction Sense', pts: 1, category: 'spatial', desc: 'Always know which way is true north and spatial orientation', icon: 'ri-compass-line' },
       { id: 'distance_sense', name: 'Distance Sense', pts: 1, category: 'spatial', desc: 'Accurately judge distances and ranges without tools', icon: 'ri-ruler-line' },
       { id: 'time_sense', name: 'Time Sense', pts: 1, category: 'spatial', desc: 'Always know exact elapsed time like an internal atomic clock', icon: 'ri-time-line' },
-      { id: 'extended_sense', name: 'Extended Sense', pts: 1, category: 'spatial', desc: 'Multiplies sensory range increments tenfold (-10 distance penalty threshold)', icon: 'ri-fullscreen-line' },
+      { id: 'extended_sense', name: 'Extended', pts: 1, category: 'spatial', desc: 'Increases sensory range increment tenfold per rank (-1 distance penalty per 100 ft)', icon: 'ri-fullscreen-line' },
       { id: 'radius', name: 'Radius (360 Degree Sense)', pts: 1, category: 'spatial', desc: 'Perceive in all directions simultaneously without blind spots', icon: 'ri-circle-line' }
     ],
     defaultFaculties: ['darkvision'],
@@ -369,7 +369,7 @@ export const CONFIGURABLE_EFFECTS = {
       { id: 'auditory', label: 'Auditory' },
       { id: 'olfactory', label: 'Olfactory' },
       { id: 'radio', label: 'Radio' },
-      { id: 'mental_exotic', label: 'Mental & Exotic' }
+      { id: 'mental_exotic', label: 'Mental & Special' }
     ],
     options: [
       { id: 'visual_normal', name: 'Normal Vision', ranks: 2, category: 'visual', scope: 'single', scopeLabel: 'Single Visual Sense', desc: 'Invisible to normal optical sight (-5 circumstance penalty to visual attacks against you). Standard invisibility.', icon: 'ri-eye-off-line' },
@@ -390,10 +390,10 @@ export const CONFIGURABLE_EFFECTS = {
 
       { id: 'mental_normal', name: 'Mental Awareness', ranks: 1, category: 'mental_exotic', scope: 'single', scopeLabel: 'Single Sense', desc: 'Telepathic mind blank: telepaths, psionic detectors, and mental awareness cannot locate your mind.', icon: 'ri-brain-line' },
       { id: 'mental_all', name: 'All Mental Senses', ranks: 2, category: 'mental_exotic', scope: 'type', scopeLabel: 'Entire Sense Type', desc: 'Total concealment from the entire mental sense type (telepathic scans, mind reading, psychic tracking, and empathic awareness).', icon: 'ri-mind-map' },
-      { id: 'exotic_mystic', name: 'Mystical Awareness', ranks: 1, category: 'mental_exotic', scope: 'single', scopeLabel: 'Single Sense', desc: 'Cloaked from magical divination, aura reading, arcane detection, and witch-sight.', icon: 'ri-sparkling-line' },
-      { id: 'exotic_all', name: 'Other Exotic Sense Type', ranks: 2, category: 'mental_exotic', scope: 'type', scopeLabel: 'Entire Sense Type', desc: 'Total concealment from an entire exotic sense type (e.g. Cosmic Awareness, Divine Awareness, or Dimensional Awareness).', icon: 'ri-compass-3-line' },
+      { id: 'exotic_mystic', name: 'Magical Awareness', ranks: 1, category: 'mental_exotic', scope: 'single', scopeLabel: 'Single Sense', desc: 'Cloaked from magical divination, aura reading, magical detection, and witch-sight.', icon: 'ri-sparkling-line' },
+      { id: 'exotic_all', name: 'Other Special Sense Type', ranks: 2, category: 'mental_exotic', scope: 'type', scopeLabel: 'Entire Sense Type', desc: 'Total concealment from an entire special sense type (e.g. Cosmic Awareness, Divine Awareness, or Dimensional Awareness).', icon: 'ri-compass-3-line' },
 
-      { id: 'all_senses', name: 'All Senses (Non-Tactile)', ranks: 10, category: 'all', scope: 'universal', scopeLabel: 'Universal (All Types)', desc: 'Total concealment from all sense types other than tactile (visual, auditory, olfactory, radio, mental, and exotic).', icon: 'ri-shield-keyhole-line' }
+      { id: 'all_senses', name: 'All Senses (Non-Tactile)', ranks: 10, category: 'all', scope: 'universal', scopeLabel: 'Universal (All Types)', desc: 'Total concealment from all sense types other than tactile (visual, auditory, olfactory, radio, mental, and special).', icon: 'ri-shield-keyhole-line' }
     ],
     defaultSenses: ['visual_normal'],
     computeRanks: (config) => {

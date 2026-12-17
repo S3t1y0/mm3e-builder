@@ -211,7 +211,7 @@
           <p>Extends melee striking reach by +5 feet per rank (max 30 ft).</p>
         </div>
 
-        <!-- 5. Improved Range (Ranged only) -->
+        <!-- 5. Extended Range (Ranged only) -->
         <div
           v-if="weaponConfig.rangeType === 'Ranged'"
           class="trait-chip-card"
@@ -225,7 +225,7 @@
                 @change="toggleImprovedRangeCheckbox"
               />
               <span class="chk-custom-sm"></span>
-              <strong>Improved Range</strong>
+              <strong>Extended Range</strong>
             </label>
 
             <div v-if="(weaponConfig.improvedRangeRanks || 0) > 0" class="trait-inline-stepper">
@@ -405,7 +405,7 @@
     <!-- 3D. HQ FEATURES -->
     <div v-else-if="selectedCategory === 'Headquarters'" class="traits-section">
       <div class="features-summary-hint">
-        <span>SELECT HEADQUARTERS AMENITIES (+1 EP each):</span>
+        <span>SELECT INSTALLATION FEATURES (+1 EP each):</span>
         <span class="features-count-tag">{{ hqConfig.features.length }} selected</span>
       </div>
       <div class="features-chips-grid">

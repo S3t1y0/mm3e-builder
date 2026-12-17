@@ -130,7 +130,7 @@ export function resolveSpecialConfig(effect) {
   }
   if (baseKey === 'weaken') {
     const trait = c.trait || c.targetTrait || 'Target Trait';
-    return `Drains: ${trait} (1 pt per pt below DC, max ${ranks})`;
+    return `Weakens: ${trait} (1 pt per pt below DC, max ${ranks})`;
   }
   if (baseKey === 'healing') {
     return 'Healing: DC 10 check removes 1 condition/degree • Stabilizes dying';
@@ -596,8 +596,11 @@ export function formatPowerStatblock(power, options = {}) {
 
   if (type === 'device') {
     const isEasily = power.deviceConfig?.type === 'easily_removable';
-    const discPerFive = isEasily ? 2 : 1;
-    const badge = isEasily ? 'EASILY REMOVABLE DEVICE' : 'REMOVABLE DEVICE';
+    const isNone = power.deviceConfig?.type === 'none';
+    const isIndestr = Boolean(power.deviceConfig?.indestructible);
+    const badge = isNone
+      ? 'DEVICE (NOT REMOVABLE)'
+      : `${isEasily ? 'EASILY REMOVABLE DEVICE' : 'REMOVABLE DEVICE'}${isIndestr ? ' • INDESTRUCTIBLE' : ''}`;
     const toughness = power.deviceConfig?.toughness || Math.max(1, Math.floor(cost / 5));
     const deviceDesc = power.deviceConfig?.descriptor || 'Technological Device';
 

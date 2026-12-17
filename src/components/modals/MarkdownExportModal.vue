@@ -1,5 +1,12 @@
 <template>
-  <div v-if="uiStore.modals.markdown" class="modal-backdrop" @click.self="uiStore.closeModal('markdown')">
+  <div
+    v-if="uiStore.modals.markdown"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="text-export-modal-title"
+    @click.self="uiStore.closeModal('markdown')"
+  >
     <div class="modal-card markdown-export-card">
       <!-- HEADER -->
       <div class="modal-header">
@@ -8,7 +15,7 @@
             <i class="ri-file-text-line"></i>
           </div>
           <div>
-            <h2 class="modal-title">Text Character Sheet Export</h2>
+            <h2 id="text-export-modal-title" class="modal-title">Text Character Sheet Export</h2>
           </div>
         </div>
         <div style="display: flex; align-items: center; gap: 0.5rem;">
@@ -90,7 +97,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useClipboard } from '@vueuse/core';
 import { useHeroStore } from '../../stores/heroStore.js';
 import { useUiStore } from '../../stores/uiStore.js';
@@ -100,7 +107,7 @@ const heroStore = useHeroStore();
 const uiStore = useUiStore();
 
 const textFormat = ref('markdown');
-const { copy, copied } = useClipboard({ copiedDuring: 2000 });
+const { copy, copied, isSupported } = useClipboard({ copiedDuring: 2000 });
 
 const activeTextContent = computed(() => {
   const opts = uiStore.exportOptions;
@@ -114,10 +121,34 @@ const activeTextContent = computed(() => {
 });
 
 async function copyTextExport() {
-  await copy(activeTextContent.value);
-  const label = textFormat.value === 'plain' ? 'Plain Text' : textFormat.value.toUpperCase();
-  uiStore.showToast(`${label} sheet copied to clipboard!`, 'success');
+  try {
+    if (isSupported.value) {
+      await copy(activeTextContent.value);
+    } else if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(activeTextContent.value);
+    } else {
+      throw new Error('Clipboard API unavailable');
+    }
+    const label = textFormat.value === 'plain' ? 'Plain Text' : textFormat.value.toUpperCase();
+    uiStore.showToast(`${label} sheet copied to clipboard!`, 'success');
+  } catch {
+    uiStore.showToast('Failed to copy to clipboard. Select and copy manually.', 'error');
+  }
 }
+
+function handleKeyDown(e) {
+  if (e.key === 'Escape' && uiStore.modals.markdown && !uiStore.modals.exportStructure) {
+    uiStore.closeModal('markdown');
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleKeyDown);
+});
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleKeyDown);
+});
 
 function downloadTextFile() {
   const safeName = (heroStore.character.name || 'Hero').replace(/[^a-z0-9_-]/gi, '_');

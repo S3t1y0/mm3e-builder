@@ -112,7 +112,8 @@ export function createEmptyPower(type = 'standard') {
     deviceConfig: {
       type: 'none',
       descriptor: '',
-      toughness: null
+      toughness: null,
+      indestructible: false
     },
     active: true,
     activeSlotId: 'main',
@@ -152,7 +153,8 @@ export function normalizePower(rawPower) {
     power.deviceConfig = {
       type: power.type === 'device' ? 'removable' : 'none',
       descriptor: '',
-      toughness: null
+      toughness: null,
+      indestructible: false
     };
   } else {
     power.deviceConfig = {
@@ -160,7 +162,8 @@ export function normalizePower(rawPower) {
       descriptor: power.deviceConfig.descriptor || '',
       toughness: (power.deviceConfig.toughness !== undefined && power.deviceConfig.toughness !== null && Number(power.deviceConfig.toughness) !== 10)
         ? Number(power.deviceConfig.toughness)
-        : (power.deviceConfig._customToughness ? Number(power.deviceConfig.toughness) : null)
+        : (power.deviceConfig._customToughness ? Number(power.deviceConfig.toughness) : null),
+      indestructible: Boolean(power.deviceConfig.indestructible)
     };
   }
 
@@ -297,7 +300,8 @@ export function normalizePower(rawPower) {
       power.deviceConfig = {
         type: 'removable',
         descriptor: power.name || 'Device',
-        toughness: null
+        toughness: null,
+        indestructible: Boolean(power.deviceConfig?.indestructible)
       };
     }
 
@@ -398,6 +402,8 @@ export function normalizeEffect(rawEffect) {
   eff.id = eff.id || ('eff_' + Date.now() + Math.random().toString(36).substr(2, 4));
 
   // Determine actual baseEffect without blindly falling back to 'Damage'
+  const rawOriginalBase = (rawEffect.baseEffect || rawEffect.effectType || rawEffect.type || '').trim();
+  const isLegacyBlast = rawOriginalBase.toLowerCase() === 'blast';
   let determinedBase = eff.baseEffect || eff.effectType || eff.type;
   if (!determinedBase || !BASE_EFFECTS.some(b => b.name === determinedBase)) {
     if (eff.name && BASE_EFFECTS.some(b => b.name === eff.name)) {
@@ -441,14 +447,23 @@ export function normalizeEffect(rawEffect) {
   eff.ranks = Math.max(1, Number(eff.ranks) || 1);
 
   const baseRef = BASE_EFFECTS.find(b => b.name === eff.baseEffect);
-  if (eff.baseCost === undefined || isNaN(eff.baseCost)) {
-    eff.baseCost = baseRef ? baseRef.cost : 1;
+  if (isLegacyBlast) {
+    // Migrate legacy Blast (2 PP/R Ranged) into official Damage (1 PP/R Close) + Increased Range (+1 PP/R)
+    eff.baseCost = 1;
+    eff.action = eff.action || 'Standard';
+    eff.range = 'Close';
+    eff.duration = eff.duration || 'Instant';
+    eff.resistance = eff.resistance || 'Toughness';
   } else {
-    eff.baseCost = Number(eff.baseCost);
+    if (eff.baseCost === undefined || isNaN(eff.baseCost)) {
+      eff.baseCost = baseRef ? baseRef.cost : 1;
+    } else {
+      eff.baseCost = Number(eff.baseCost);
+    }
+    eff.action = eff.action || (baseRef ? baseRef.action : 'Standard');
+    eff.range = eff.range || (baseRef ? baseRef.range : 'Close');
+    eff.duration = eff.duration || (baseRef ? baseRef.duration : 'Instant');
   }
-  eff.action = eff.action || (baseRef ? baseRef.action : 'Standard');
-  eff.range = eff.range || (baseRef ? baseRef.range : 'Close');
-  eff.duration = eff.duration || (baseRef ? baseRef.duration : 'Instant');
 
   const isAttackEffect = baseRef ? (baseRef.category === 'Attack' || ['Damage', 'Blast', 'Affliction', 'Weaken', 'Nullify', 'Mind Reading'].includes(baseRef.name)) : false;
   const hasAttackExtra = Array.isArray(eff.extras) && eff.extras.some(x => (x.name || '').trim().toLowerCase() === 'attack');
@@ -472,6 +487,33 @@ export function normalizeEffect(rawEffect) {
   }
 
   eff.extras = Array.isArray(eff.extras) ? eff.extras.map(normalizeModifier) : [];
+  if (isLegacyBlast) {
+    const existingIncIdx = eff.extras.findIndex(x => (x.name || '').trim().toLowerCase() === 'increased range');
+    if (existingIncIdx >= 0) {
+      const ex = eff.extras[existingIncIdx];
+      const optId = ex.config?.optionId || ex.config?.selectedOption || ex.optionId || '';
+      if (optId === 'perception') {
+        eff.extras[existingIncIdx] = normalizeModifier({
+          ...ex,
+          cost: 2,
+          optionId: 'close_to_perception',
+          config: { ...(ex.config || {}), optionId: 'close_to_perception', optionLabel: 'Close -> Perception (+2/Rank)' }
+        });
+      }
+    } else {
+      eff.extras.push(normalizeModifier({
+        name: 'Increased Range',
+        category: 'Range & Area',
+        type: 'per_rank',
+        cost: 1,
+        hasRanks: false,
+        hasConfig: true,
+        optionId: 'ranged',
+        config: { optionId: 'ranged', optionLabel: 'Close -> Ranged (+1/Rank)' },
+        desc: '+1 PP/Rank: Increases range from Close to Ranged.'
+      }));
+    }
+  }
   eff.flaws = Array.isArray(eff.flaws) ? eff.flaws.map(normalizeModifier) : [];
   const cfg = CONFIGURABLE_EFFECTS[eff.baseEffect];
   if (cfg) {

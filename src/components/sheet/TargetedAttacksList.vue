@@ -167,7 +167,7 @@
           <div v-if="(atk.isCompoundLinked || atk.isLinkedCombo) && atk.linkedTargets?.length > 1" class="linked-effects-wrap">
             <div class="linked-header-banner">
               <i class="ri-git-merge-line"></i>
-              <span>Linked Hit: Target makes separate resistance checks against each linked effect</span>
+              <span>Linked Effects: Target makes separate resistance checks against each linked effect</span>
             </div>
 
             <!-- Sequential Vertical Flow of All Linked Tracks -->
@@ -220,7 +220,7 @@
                   <div v-if="sub.tacticalModifiers?.length" class="tactical-modifiers-box mt-2">
                     <div class="tactical-mod-header">
                       <i class="ri-information-line"></i>
-                      <span>Tactical Modifiers & Traits ({{ getTrackDisplayName(sub, atk) }}):</span>
+                      <span>Modifiers ({{ getTrackDisplayName(sub, atk) }}):</span>
                     </div>
                     <div class="tactical-chips-grid">
                       <div v-for="mod in sub.tacticalModifiers" :key="mod.name" class="tactical-mod-chip">
@@ -272,7 +272,7 @@
             <div v-if="atk.tacticalModifiers?.length" class="tactical-modifiers-box">
               <div class="tactical-mod-header">
                 <i class="ri-information-line"></i>
-                <span>Tactical Modifiers & Traits:</span>
+                <span>Modifiers:</span>
               </div>
               <div class="tactical-chips-grid">
                 <div v-for="mod in atk.tacticalModifiers" :key="mod.name" class="tactical-mod-chip">

@@ -494,7 +494,7 @@ export const EXTRAS = [
     "desc": "Causes you to automatically ignore and suffer no harm from damaging effects whose rank is equal to or less than half your Impervious rank.\n\nEffects with the Penetrating extra can bypass Impervious defense up to the Penetrating rank."
   },
   {
-    "name": "Improvised Weapon",
+    "name": "Improvised Weapon or Throwing Mastery",
     "category": "Combat",
     "type": "flat_per_rank",
     "cost": 1,
@@ -514,7 +514,7 @@ export const EXTRAS = [
     "costDisplay": "+1 per rank",
     "hasRanks": false,
     "hasConfig": true,
-    "desc": "Increases the duration step of an effect: Instant to Concentration (+1 PP/Rank), Sustained to Continuous (+1 PP/Rank), or Instant to Continuous (+3 PP/Rank).\n\nContinuous effects remain active even if you are stunned or unconscious until you choose to dismiss them.",
+    "desc": "Increases the duration step of an effect: Instant to Concentration (+1 PP/Rank) or Sustained to Continuous (+1 PP/Rank).\n\nContinuous effects remain active even if you are stunned or unconscious until you choose to dismiss them.",
     "options": [
       {
         "id": "concentration",
@@ -529,13 +529,6 @@ export const EXTRAS = [
         "cost": 1,
         "type": "per_rank",
         "desc": "+1 PP/Rank: Makes a sustained duration effect continuous."
-      },
-      {
-        "id": "instant_to_continuous",
-        "label": "Instant -> Continuous (+3/Rank)",
-        "cost": 3,
-        "type": "per_rank",
-        "desc": "+3 PP/Rank: Three steps of duration increase (Instant -> Concentration -> Sustained -> Continuous)."
       }
     ]
   },
@@ -1113,7 +1106,7 @@ export const EXTRAS = [
     "costDisplay": "+0 per rank",
     "hasRanks": false,
     "hasConfig": false,
-    "desc": "Changes a permanent duration effect to sustained, allowing you to turn it on and off as a free action.\n\nYou can also modify the effect with extras and feats that cannot normally be applied to permanent traits."
+    "desc": "Changes a permanent duration effect to sustained, allowing you to turn it on and off as a free action.\n\nYou can also modify the effect with extra effort, including using it to perform power stunts."
   },
   {
     "name": "Tether",
@@ -1243,7 +1236,7 @@ export const EXTRAS = [
     "desc": "For Affliction/Weaken: while you concentrate (standard action), the target makes an additional resistance check on your turn without a new attack roll. For Nullify: any countered effect remains suppressed while you concentrate (user may use Extra Effort for a new opposed check)."
   },
   {
-    "name": "Continuous (Permanent State)",
+    "name": "Continuous",
     "category": "Duration & Action",
     "type": "per_rank",
     "cost": 1,
@@ -1462,7 +1455,7 @@ export const EXTRAS = [
     "desc": "Each rank in this extra gives you the benefit of a rank in the Luck advantage, expanding your pool of rerolls."
   },
   {
-    "name": "Permanent (Inherent Trait)",
+    "name": "Permanent",
     "category": "Duration & Action",
     "type": "per_rank",
     "cost": 0,
@@ -1472,7 +1465,7 @@ export const EXTRAS = [
     "appliesTo": [
       "Growth"
     ],
-    "desc": "Growth is permanent, innate, and cannot be deactivated. Typical for naturally giant species, colossi, and towering automatons."
+    "desc": "Growth is permanent and cannot be deactivated. Typical for naturally giant species, colossi, and towering automatons."
   },
   {
     "name": "Attack (Force Insubstantial)",

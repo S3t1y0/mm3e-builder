@@ -20,7 +20,7 @@
               @change="heroStore.pushHistory()"
             />
             <span v-if="heroStore.isDead" class="hero-status-pill deceased">
-              <i class="ri-skull-line"></i> DECEASED
+              <i class="ri-skull-line"></i> DEAD
             </span>
             <span v-else-if="heroStore.isDying" class="hero-status-pill dying">
               <i class="ri-heart-pulse-fill"></i> DYING ({{ heroStore.character.dyingFailures || 0 }}/3)
@@ -72,7 +72,7 @@
               @click="showBioDrawer = !showBioDrawer"
             >
               <i class="ri-fingerprint-line"></i>
-              <span>Bio & Traits</span>
+              <span>Bio &amp; Identity</span>
               <i class="ri-arrow-down-s-line toggle-arrow"></i>
             </button>
           </div>
@@ -194,7 +194,7 @@
           class="dndb-vital-box damage-box"
           :class="{ 'has-injuries': heroStore.character.injuries > 0 }"
         >
-          <span class="dndb-vital-label"><i class="ri-shield-cross-line"></i> BRUISES & INJURIES</span>
+          <span class="dndb-vital-label"><i class="ri-shield-cross-line"></i> DAMAGE PENALTIES</span>
           <div class="dndb-vital-stepper">
             <button
               type="button"
@@ -306,7 +306,7 @@
           <div class="dossier-header-bar">
             <div class="dossier-tag">
               <i class="ri-profile-line"></i>
-              <span>Character Profile &amp; Physical Traits</span>
+              <span>Character Profile &amp; Description</span>
             </div>
             <div class="dossier-meta-badge">
               <span

@@ -38,7 +38,7 @@
                 v-model="searchQuery"
                 type="text"
                 class="palette-search"
-                placeholder="Search effects catalog... (e.g. Damage, Blast, Flight, Protection, Affliction, Teleport)"
+                placeholder="Search effects catalog... (e.g. Damage, Flight, Protection, Affliction, Teleport)"
               />
               <button
                 v-if="searchQuery"

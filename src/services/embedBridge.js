@@ -125,7 +125,7 @@ export function postToParent(type, payload = {}) {
 }
 
 /**
- * Sends a debounced character update notification to the parent DM screen.
+ * Sends a debounced character update notification to the parent GM screen.
  * @param {Object} character - Active character object
  * @param {number} [delayMs=300] - Debounce delay in ms
  */
@@ -148,7 +148,7 @@ export function sendCharacterUpdate(character, delayMs = 300) {
 }
 
 /**
- * Relays a dice roll event to the parent DM screen.
+ * Relays a dice roll event to the parent GM screen.
  * @param {Object} rollData - The roll object from heroStore.lastRoll
  * @param {Object} [character] - The active character
  */
@@ -163,7 +163,7 @@ export function sendDiceRoll(rollData, character = null) {
 }
 
 /**
- * Sends a notification to the parent DM screen that the wizard has completed.
+ * Sends a notification to the parent GM screen that the wizard has completed.
  * @param {Object} character - Created character object
  * @param {Object} [meta] - Metadata such as target faction, role, etc.
  */

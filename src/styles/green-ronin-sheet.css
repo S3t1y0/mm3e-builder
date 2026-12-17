@@ -289,6 +289,14 @@
   min-height: 168px;
 }
 
+.gr-stats-layout.no-defenses {
+  grid-template-columns: 1fr;
+}
+
+.gr-print-mirror {
+  display: none;
+}
+
 .gr-left-combat-col {
   display: flex;
   flex-direction: column;
@@ -567,6 +575,32 @@
   grid-template-columns: 1fr 1fr;
   gap: 5px;
   min-height: 80px;
+}
+
+.gr-mid-grid.is-single {
+  grid-template-columns: 1fr;
+}
+
+.gr-movement-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 7px;
+  min-height: 20px;
+}
+
+.gr-movement-inline-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  font-size: 8px;
+  color: #334155;
+  line-height: 1.25;
+}
+
+.gr-movement-chip strong {
+  color: #0f172a;
 }
 
 .gr-advantages-card,
@@ -1129,7 +1163,9 @@
 /* Page 2: Extended Overflow Sheet */
 .gr-page-2 {
   min-height: 297mm;
-  height: 297mm;
+  height: auto;
+  max-height: none;
+  overflow: visible;
 }
 
 .gr-page-2-header {
@@ -1153,12 +1189,22 @@
   flex: 1;
 }
 
+.gr-overflow-attacks {
+  padding-top: 15px;
+}
+
 .gr-overflow-powers {
   padding-top: 16px;
-  min-height: 220px;
+  min-height: 160px;
   flex: 1;
   background-color: #ffffff;
-  overflow: hidden;
+  overflow: visible;
+}
+
+.gr-item-array-modes {
+  margin-top: 2px;
+  padding-left: 6px;
+  border-left: 1.5px solid #cbd5e1;
 }
 
 .gr-overflow-equipment {
@@ -1320,19 +1366,22 @@
   white-space: nowrap;
 }
 
-/* Print Media Rules */
-@media print {
-  @page {
-    size: A4 portrait;
-    margin: 0 !important;
-  }
+/* Print Media Rules (strictly scoped to active Deluxe Sheet printing) */
+@page deluxe-sheet {
+  size: A4 portrait;
+  margin: 0;
+}
 
-  *, *::before, *::after {
+@media print {
+  body.printing-deluxe *,
+  body.printing-deluxe *::before,
+  body.printing-deluxe *::after {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
-  html, body {
+  html:has(body.printing-deluxe),
+  body.printing-deluxe {
     background: #ffffff !important;
     padding: 0 !important;
     margin: 0 !important;
@@ -1342,21 +1391,21 @@
     overflow: visible !important;
   }
 
-  /* Hide the underlying app when printing deluxe sheet */
-  #app,
-  .app-container,
-  .top-menubar,
-  .main-content,
-  .menubar,
-  .gr-modal-bar,
-  .r20-modal-bar,
-  #toast-container,
-  .dice-roll-hud {
+  /* Hide underlying app only when printing Deluxe Sheet */
+  body.printing-deluxe #app,
+  body.printing-deluxe .app-container,
+  body.printing-deluxe .top-menubar,
+  body.printing-deluxe .main-content,
+  body.printing-deluxe .menubar,
+  body.printing-deluxe .gr-modal-bar,
+  body.printing-deluxe .r20-modal-bar,
+  body.printing-deluxe #toast-container,
+  body.printing-deluxe .dice-roll-hud {
     display: none !important;
   }
 
   /* Container setup for Teleported Deluxe Sheet */
-  .gr-modal-overlay {
+  body.printing-deluxe .gr-modal-overlay {
     position: static !important;
     inset: auto !important;
     background: transparent !important;
@@ -1370,7 +1419,7 @@
     z-index: auto !important;
   }
 
-  .gr-modal-container {
+  body.printing-deluxe .gr-modal-container {
     max-width: 100% !important;
     width: 100% !important;
     padding: 0 !important;
@@ -1379,7 +1428,7 @@
     overflow: visible !important;
   }
 
-  .gr-preview-scroll {
+  body.printing-deluxe .gr-preview-scroll {
     display: block !important;
     width: 100% !important;
     margin: 0 !important;
@@ -1387,13 +1436,13 @@
     overflow: visible !important;
   }
 
-  .gr-sheet-scaler {
+  body.printing-deluxe .gr-sheet-scaler {
     transform: none !important;
     margin: 0 !important;
     width: 100% !important;
   }
 
-  .green-ronin-sheet-wrapper {
+  body.printing-deluxe .green-ronin-sheet-wrapper {
     display: block !important;
     width: 100% !important;
     margin: 0 !important;
@@ -1401,12 +1450,16 @@
     gap: 0 !important;
   }
 
-  .gr-page {
+  body.printing-deluxe .gr-page {
+    page: deluxe-sheet;
     box-sizing: border-box !important;
     box-shadow: none !important;
     border-radius: 0 !important;
     margin: 0 auto !important;
     width: 210mm !important;
+  }
+
+  body.printing-deluxe .gr-page-1 {
     min-height: 297mm !important;
     height: 297mm !important;
     max-height: 297mm !important;
@@ -1417,17 +1470,64 @@
     overflow: hidden !important;
   }
 
-  .gr-page-2 {
+  body.printing-deluxe .gr-page-2 {
+    min-height: 297mm !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
     page-break-after: auto !important;
     break-after: auto !important;
+    page-break-inside: auto !important;
+    break-inside: auto !important;
+  }
+
+  body.printing-deluxe .gr-power-entry,
+  body.printing-deluxe .gr-equipment-detail-item,
+  body.printing-deluxe .gr-equipment-cat-block,
+  body.printing-deluxe .gr-comp-detail-row,
+  body.printing-deluxe .gr-overflow-attacks {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  body.printing-deluxe .gr-screen-only {
+    display: none !important;
+  }
+
+  body.printing-deluxe .gr-print-mirror {
+    display: block !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    font-size: 8.8px !important;
+    line-height: 1.35 !important;
+    color: #0f172a !important;
+    flex: 1;
+    min-width: 0;
+  }
+
+  body.printing-deluxe .gr-comp-line {
+    white-space: normal !important;
+    overflow: visible !important;
+    align-items: flex-start !important;
+  }
+
+  body.printing-deluxe .gr-comp-detail-row {
+    align-items: flex-start !important;
+  }
+
+  body.printing-deluxe .gr-bio-print-mirror {
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 4px 6px;
+    min-height: 36px;
   }
 
   /* Live Input Fields in Print / PDF Mode */
-  .gr-meta-input,
-  .gr-notes-input,
-  .gr-comp-desc-input,
-  .gr-bio-textarea,
-  .gr-power-empty-input {
+  body.printing-deluxe .gr-meta-input,
+  body.printing-deluxe .gr-notes-input,
+  body.printing-deluxe .gr-comp-desc-input,
+  body.printing-deluxe .gr-bio-textarea,
+  body.printing-deluxe .gr-power-empty-input {
     background: transparent !important;
     outline: none !important;
     box-shadow: none !important;
@@ -1436,17 +1536,17 @@
     resize: none !important;
   }
 
-  .gr-meta-input::placeholder,
-  .gr-notes-input::placeholder,
-  .gr-comp-desc-input::placeholder,
-  .gr-bio-textarea::placeholder,
-  .gr-power-empty-input::placeholder {
+  body.printing-deluxe .gr-meta-input::placeholder,
+  body.printing-deluxe .gr-notes-input::placeholder,
+  body.printing-deluxe .gr-comp-desc-input::placeholder,
+  body.printing-deluxe .gr-bio-textarea::placeholder,
+  body.printing-deluxe .gr-power-empty-input::placeholder {
     color: transparent !important;
     opacity: 0 !important;
     -webkit-text-fill-color: transparent !important;
   }
 
-  .gr-power-empty-row {
+  body.printing-deluxe .gr-power-empty-row {
     border-bottom: 1px solid #cbd5e1 !important;
     height: 18px !important;
     min-height: 18px !important;
@@ -1454,21 +1554,21 @@
     display: flex !important;
   }
 
-  .gr-meta-input {
+  body.printing-deluxe .gr-meta-input {
     border: none !important;
     border-bottom: 1.2px solid #0f172a !important;
   }
 
-  .gr-notes-input {
+  body.printing-deluxe .gr-notes-input {
     border: none !important;
   }
 
-  .gr-comp-desc-input {
+  body.printing-deluxe .gr-comp-desc-input {
     border: none !important;
     border-bottom: 1px dotted #94a3b8 !important;
   }
 
-  .gr-bio-textarea {
+  body.printing-deluxe .gr-bio-textarea {
     border: 1px solid #cbd5e1 !important;
     padding: 2px 4px !important;
     overflow: hidden !important;

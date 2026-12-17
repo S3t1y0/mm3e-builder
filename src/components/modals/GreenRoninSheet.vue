@@ -197,11 +197,18 @@
       </header>
 
       <!-- Abilities, Offense, and Defenses -->
-      <div class="gr-stats-layout">
+      <div
+        v-if="uiStore.exportOptions.showAbilities || uiStore.exportOptions.showOffense || uiStore.exportOptions.showDefenses"
+        class="gr-stats-layout"
+        :class="{ 'no-defenses': !uiStore.exportOptions.showDefenses }"
+      >
         <!-- Left Column: Abilities (top) & Offense (bottom) -->
-        <div class="gr-left-combat-col">
+        <div
+          v-if="uiStore.exportOptions.showAbilities || uiStore.exportOptions.showOffense"
+          class="gr-left-combat-col"
+        >
           <!-- 8 Abilities Grid (2 rows of 4) -->
-          <div class="gr-card gr-abilities-grid">
+          <div v-if="uiStore.exportOptions.showAbilities" class="gr-card gr-abilities-grid">
             <div class="gr-ability-badge">
               <span class="gr-ability-name">STRENGTH</span>
               <span class="gr-ability-score">{{ formatMod(heroStore.effectiveAbilities.STR) }}</span>
@@ -261,25 +268,28 @@
                 <span class="gr-attack-crit"></span>
               </div>
             </div>
+            <div v-if="(compiledAttacks || []).length > 3" class="gr-gear-overflow-note">
+              +{{ compiledAttacks.length - 3 }} more attacks detailed on Page 2
+            </div>
           </div>
         </div>
 
         <!-- Right Column: Vertical Defense Card -->
-        <div class="gr-card gr-defense-card">
+        <div v-if="uiStore.exportOptions.showDefenses" class="gr-card gr-defense-card">
           <div class="gr-defense-title-bar">DEFENSE</div>
           <div class="gr-defense-row">
             <div class="gr-defense-label">
               <span class="gr-defense-name">DODGE</span>
               <span class="gr-defense-base">(AGL)</span>
             </div>
-            <span class="gr-defense-val">{{ heroStore.defenseTotals.DODGE }}</span>
+            <span class="gr-defense-val">{{ heroStore.defenseTotals.DODGE !== null ? heroStore.defenseTotals.DODGE : '-' }}</span>
           </div>
           <div class="gr-defense-row">
             <div class="gr-defense-label">
               <span class="gr-defense-name">PARRY</span>
               <span class="gr-defense-base">(FGT)</span>
             </div>
-            <span class="gr-defense-val">{{ heroStore.defenseTotals.PARRY }}</span>
+            <span class="gr-defense-val">{{ heroStore.defenseTotals.PARRY !== null ? heroStore.defenseTotals.PARRY : '-' }}</span>
           </div>
           <div class="gr-defense-row">
             <div class="gr-defense-label">
@@ -293,19 +303,18 @@
               <span class="gr-defense-name">TOUGHNESS</span>
               <span class="gr-defense-base">(STA)</span>
             </div>
-            <span class="gr-defense-val">{{ heroStore.defenseTotals.TOUGHNESS }}</span>
+            <span class="gr-defense-val">{{ heroStore.defenseTotals.TOUGHNESS !== null ? heroStore.defenseTotals.TOUGHNESS : '-' }}</span>
           </div>
           <div class="gr-defense-row">
             <div class="gr-defense-label">
               <span class="gr-defense-name">WILL</span>
               <span class="gr-defense-base">(AWE)</span>
             </div>
-            <span class="gr-defense-val">{{ heroStore.defenseTotals.WILL }}</span>
+            <span class="gr-defense-val">{{ heroStore.defenseTotals.WILL !== null ? heroStore.defenseTotals.WILL : '-' }}</span>
           </div>
         </div>
       </div>
 
-      <!-- Notes Bar -->
       <!-- Notes Bar -->
       <div v-if="uiStore.exportOptions.showNotes" class="gr-card gr-notes-bar">
         <label class="gr-notes-label" for="gr-input-notes">NOTES</label>
@@ -313,27 +322,44 @@
           id="gr-input-notes"
           v-model="heroStore.character.notes"
           type="text"
-          class="gr-notes-input"
+          class="gr-notes-input gr-screen-only"
           placeholder="Brief character notes..."
           maxlength="160"
           autocomplete="off"
           @change="heroStore.pushHistory()"
         />
+        <div class="gr-print-mirror gr-notes-print-mirror">
+          {{ heroStore.character.notes || '' }}
+        </div>
+      </div>
+
+      <!-- Movement Modes Strip -->
+      <div v-if="uiStore.exportOptions.showMovement && movementModes.length" class="gr-card gr-movement-bar">
+        <span class="gr-notes-label">MOVEMENT</span>
+        <div class="gr-movement-inline-list">
+          <span v-for="(mv, mIdx) in movementModes" :key="mv.name + mIdx" class="gr-movement-chip">
+            <strong>{{ mv.name }}:</strong> {{ mv.speed }}
+          </span>
+        </div>
       </div>
 
       <!-- Advantages and Skills -->
-      <div v-if="uiStore.exportOptions.showAdvantages || uiStore.exportOptions.showSkills" class="gr-mid-grid">
+      <div
+        v-if="uiStore.exportOptions.showAdvantages || uiStore.exportOptions.showSkills"
+        class="gr-mid-grid"
+        :class="{ 'is-single': !uiStore.exportOptions.showAdvantages || !uiStore.exportOptions.showSkills }"
+      >
         <!-- Left: Advantages (Clean flowing list, matching physical character sheet) -->
         <div v-if="uiStore.exportOptions.showAdvantages" class="gr-card gr-advantages-card">
           <span class="gr-card-title">ADVANTAGES</span>
-          <div v-if="heroStore.character.advantages?.length" class="gr-advantages-prose">
-            <span v-for="(adv, aIdx) in heroStore.character.advantages" :key="adv.id || adv.name">
+          <div v-if="displayAdvantages.length" class="gr-advantages-prose">
+            <span v-for="(adv, aIdx) in displayAdvantages" :key="adv.id || adv.name">
               <span class="gr-adv-name">{{ adv.name }}{{ adv.specification ? ` (${adv.specification})` : '' }}</span>
-              <strong v-if="(adv.ranks || 1) > 1" class="gr-adv-rank"> {{ adv.ranks }}</strong>{{ aIdx < heroStore.character.advantages.length - 1 ? ', ' : '.' }}
+              <strong v-if="(adv.ranks || 1) > 1" class="gr-adv-rank"> {{ adv.ranks }}</strong>{{ aIdx < displayAdvantages.length - 1 ? ', ' : '.' }}
             </span>
           </div>
           <div v-else class="gr-empty-hint">
-            No combat advantages purchased.
+            No advantages purchased.
           </div>
         </div>
 
@@ -347,7 +373,7 @@
                 <span class="gr-skill-stat">({{ sk.abilityCode }})</span>
               </div>
               <span class="gr-skill-leader"></span>
-              <span class="gr-skill-score">{{ formatMod(sk.totalBonus) }}</span>
+              <span class="gr-skill-score">{{ sk.totalBonus !== null ? formatMod(sk.totalBonus) : '-' }}</span>
             </div>
           </div>
           <div v-else class="gr-empty-hint">
@@ -457,7 +483,7 @@
           </div>
         </div>
         <div v-else class="gr-powers-list">
-          <div v-for="n in PRIMARY_POWERS_CAPACITY" :key="'p-empty-none-' + n" class="gr-power-row gr-power-empty-row">
+          <div v-for="n in effectivePrimaryCapacity" :key="'p-empty-none-' + n" class="gr-power-row gr-power-empty-row">
             <input
               v-model="getManualLine('primary', n - 1).text"
               type="text"
@@ -500,11 +526,15 @@
               <input
                 v-model="c.desc"
                 type="text"
-                class="gr-comp-desc-input"
+                class="gr-comp-desc-input gr-screen-only"
                 placeholder="Complication description..."
                 autocomplete="off"
                 @change="heroStore.pushHistory()"
               />
+              <span class="gr-print-mirror gr-comp-print-mirror">{{ c.desc || '' }}</span>
+            </div>
+            <div v-if="heroStore.character.complications.length > 3" class="gr-gear-overflow-note">
+              +{{ heroStore.character.complications.length - 3 }} more complications detailed on Page 2
             </div>
           </div>
           <div v-else class="gr-empty-hint">
@@ -540,6 +570,19 @@
       </header>
 
       <div class="gr-page-2-content">
+        <!-- Overflow Attacks -->
+        <div v-if="uiStore.exportOptions.showOffense && overflowAttacks.length" class="gr-card gr-overflow-attacks">
+          <span class="gr-card-title">OFFENSE &amp; ATTACKS (CONTINUED)</span>
+          <div class="gr-attack-rows">
+            <div v-for="(atk, aIdx) in overflowAttacks" :key="atk.id || aIdx" class="gr-attack-row">
+              <span class="gr-attack-name">{{ atk.name }}</span>
+              <span class="gr-attack-bonus-box">{{ atk.rollBonus !== null ? formatMod(atk.rollBonus) : 'Area' }}</span>
+              <span class="gr-attack-dc-line">{{ atk.dcDescription || `DC ${atk.dc} vs ${atk.resistance || 'Toughness'}` }}</span>
+              <span class="gr-attack-crit">{{ atk.range || 'Close' }} • {{ atk.crit ? `Crit ${atk.crit}` : 'Crit 20' }}</span>
+            </div>
+          </div>
+        </div>
+
         <!-- Overflow Powers -->
         <div v-if="uiStore.exportOptions.showPowers" class="gr-card gr-overflow-powers">
           <span class="gr-card-title">POWERS &amp; DEVICES (CONTINUED)</span>
@@ -668,6 +711,7 @@
                   <div class="gr-item-headline">
                     <strong class="gr-item-name">{{ item.name }}</strong>
                     <span class="gr-item-cost">({{ item.cost }} EP)</span>
+                    <span v-if="item.activeSlotName" class="gr-item-stats">[Active: {{ item.activeSlotName }}]</span>
                     <span class="gr-item-status" :class="'status-' + (item.status || 'equipped')">[{{ item.statusLabel }}]</span>
                   </div>
                   <div v-if="item.tacticalSummary" class="gr-item-stats">
@@ -675,6 +719,11 @@
                   </div>
                   <div v-if="item.desc" class="gr-item-desc">
                     {{ item.desc }}
+                  </div>
+                  <div v-if="item.arrayModes && item.arrayModes.length" class="gr-item-array-modes">
+                    <div v-for="alt in item.arrayModes" :key="alt.id || alt.name" class="gr-item-stats">
+                      <strong>Alt:</strong> {{ alt.name }} ({{ alt.cost }} EP)<template v-if="alt.tacticalSummary"> • {{ alt.tacticalSummary }}</template>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -696,11 +745,14 @@
               <textarea
                 id="gr-bio-tactics"
                 v-model="heroStore.character.notes"
-                class="gr-bio-textarea"
+                class="gr-bio-textarea gr-screen-only"
                 placeholder="Hero background, origin story, motivations, and tactical combat profile..."
                 rows="4"
                 @change="heroStore.pushHistory()"
               ></textarea>
+              <div class="gr-print-mirror gr-bio-print-mirror">
+                {{ heroStore.character.notes || '' }}
+              </div>
             </div>
             <div v-if="uiStore.exportOptions.showComplications && heroStore.character.complications?.length">
               <strong style="color: #0f172a;">All Complications:</strong>
@@ -709,10 +761,11 @@
                 <input
                   v-model="c.desc"
                   type="text"
-                  class="gr-comp-desc-input"
+                  class="gr-comp-desc-input gr-screen-only"
                   placeholder="Complication description..."
                   @change="heroStore.pushHistory()"
                 />
+                <span class="gr-print-mirror gr-comp-print-mirror">{{ c.desc || '' }}</span>
               </div>
             </div>
           </div>
@@ -729,10 +782,16 @@ import { useUiStore } from '../../stores/uiStore.js';
 import { compileTargetedAttacks } from '../../rules/attacks.js';
 import { calculatePowerTotalCost } from '../../rules/powerEngine.js';
 import { formatPowerStatblock } from '../../rules/powerFormatter.js';
-import { getAllCharacterSkills, formatMod, getSkillAbility, formatEquipmentItem } from '../../utils/exporters/helpers.js';
+import { getAllCharacterSkills, formatMod, formatEquipmentItem, getMovementModes } from '../../utils/exporters/helpers.js';
 
 const heroStore = useHeroStore();
 const uiStore = useUiStore();
+
+const movementModes = computed(() => getMovementModes(heroStore.character));
+const displayAdvantages = computed(() => {
+  if (heroStore.effectiveAdvantages?.length) return heroStore.effectiveAdvantages;
+  return heroStore.character.advantages || [];
+});
 
 // Equipment compilation
 const formattedEquipment = computed(() => {
@@ -772,43 +831,23 @@ const displayAttacks = computed(() => {
   return (compiledAttacks.value || []).slice(0, 3);
 });
 
-// Trained Skills
-const trainedSkills = computed(() => {
-  const skills = heroStore.character.skills || [];
-  return skills
-    .filter(sk => (Number(sk.ranks) || 0) > 0 || sk.subtype)
-    .map(sk => {
-      const abl = getSkillAbility(sk.name);
-      const isAbsent = heroStore.isAbilityAbsent(abl);
-      const ablMod = isAbsent ? null : (heroStore.effectiveAbilities[abl] || 0);
-      const total = isAbsent ? null : ((Number(sk.ranks) || 0) + ablMod);
-      let displayName = sk.name;
-      if (sk.subtype) {
-        // Clean compact specialty display
-        displayName = `${sk.name}: ${sk.subtype}`;
-      }
-      return {
-        id: sk.id || sk.name,
-        displayName,
-        abilityCode: abl,
-        ranks: sk.ranks || 0,
-        totalBonus: total
-      };
-    });
+const overflowAttacks = computed(() => {
+  return (compiledAttacks.value || []).slice(3);
 });
 
-// Display Skills (handles All 16 Core Skills vs Trained Only switch)
+// Display Skills (handles All 16 Core Skills vs Trained Only switch using canonical calculations)
 const displaySkills = computed(() => {
-  if (uiStore.exportOptions.skillsMode === 'all') {
-    return getAllCharacterSkills(heroStore.character, heroStore).map((sk, idx) => ({
-      id: sk.id || `${sk.name}-${sk.subtype || idx}`,
-      displayName: sk.displayName,
-      abilityCode: sk.abilityCode,
-      ranks: sk.ranks,
-      totalBonus: sk.totalBonus
-    }));
+  let list = getAllCharacterSkills(heroStore.character, heroStore);
+  if (uiStore.exportOptions.skillsMode !== 'all') {
+    list = list.filter(sk => (Number(sk.ranks) || 0) > 0 || (Number(sk.enhBonus) || 0) > 0);
   }
-  return trainedSkills.value;
+  return list.map((sk, idx) => ({
+    id: sk.id || `${sk.name}-${sk.subtype || idx}`,
+    displayName: sk.displayName,
+    abilityCode: sk.abilityCode,
+    ranks: sk.ranks,
+    totalBonus: sk.totalBonus
+  }));
 });
 
 function getPowerBlock(power) {
@@ -818,6 +857,10 @@ function getPowerBlock(power) {
 // Layout row limits for A4 page budget
 const PRIMARY_POWERS_CAPACITY = 25;
 const OVERFLOW_POWERS_CAPACITY = 24;
+const effectivePrimaryCapacity = computed(() => {
+  const movementTrim = (uiStore.exportOptions.showMovement && movementModes.value.length > 0) ? 2 : 0;
+  return Math.max(16, PRIMARY_POWERS_CAPACITY - movementTrim);
+});
 
 function getManualLine(section, index) {
   if (!heroStore.character.manualPowers) {
@@ -832,28 +875,51 @@ function getManualLine(section, index) {
   return heroStore.character.manualPowers[section][index];
 }
 
+function estimateWrappedLines(text, charsPerLine = 92) {
+  const str = String(text || '').trim();
+  if (!str) return 0;
+  return Math.max(1, Math.ceil(str.length / charsPerLine));
+}
+
 function getPowerRowCount(power) {
   if (!power) return 0;
   const block = getPowerBlock(power);
   let count = 1;
-  if (uiStore.exportOptions.powerMechanics && block.mechanicsLine) count += 1;
-  if ((uiStore.exportOptions.powerMechanics && block.specialConfigLine) || block.modifiersLine) count += 1;
+  if (uiStore.exportOptions.powerMechanics && block.mechanicsLine) {
+    count += estimateWrappedLines(block.mechanicsLine, 96);
+  }
+  if ((uiStore.exportOptions.powerMechanics && block.specialConfigLine) || block.modifiersLine) {
+    const combined = [uiStore.exportOptions.powerMechanics ? block.specialConfigLine : '', block.modifiersLine].filter(Boolean).join(' ');
+    count += estimateWrappedLines(combined, 96);
+  }
   if (uiStore.exportOptions.effectRules) {
-    count += (block.effectRuleDescs?.length || (block.effectRuleDesc ? 1 : 0));
+    const descs = block.effectRuleDescs?.length ? block.effectRuleDescs : (block.effectRuleDesc ? [block.effectRuleDesc] : []);
+    for (const d of descs) {
+      count += estimateWrappedLines(d, 90);
+    }
   }
   if (uiStore.exportOptions.modifierRules) {
     for (const mr of (block.modifierRules || [])) {
-      count += (mr.lines?.length || 1);
+      const mrLines = mr.lines?.length ? mr.lines : [mr.desc || ''];
+      for (const l of mrLines) {
+        count += estimateWrappedLines(`${mr.name}: ${l}`, 88);
+      }
     }
   }
   for (const sub of (block.subEntries || [])) {
-    count += 1;
+    count += estimateWrappedLines(`${sub.label}: ${sub.details || sub.effectName}`, 86);
     if (uiStore.exportOptions.effectRules) {
-      count += (sub.effectRuleDescs?.length || (sub.effectRuleDesc ? 1 : 0));
+      const subDescs = sub.effectRuleDescs?.length ? sub.effectRuleDescs : (sub.effectRuleDesc ? [sub.effectRuleDesc] : []);
+      for (const sd of subDescs) {
+        count += estimateWrappedLines(sd, 84);
+      }
     }
     if (uiStore.exportOptions.modifierRules) {
       for (const smr of (sub.modifierRules || [])) {
-        count += (smr.lines?.length || 1);
+        const smrLines = smr.lines?.length ? smr.lines : [smr.desc || ''];
+        for (const sl of smrLines) {
+          count += estimateWrappedLines(`${smr.name}: ${sl}`, 82);
+        }
       }
     }
   }
@@ -869,16 +935,17 @@ const totalPowerRows = computed(() => {
 
 const primaryPowers = computed(() => {
   const powers = allPowers.value;
+  const capacity = effectivePrimaryCapacity.value;
   if (!powers.length) return [];
   // If all powers fit on Page 1, keep them all on Page 1
-  if (totalPowerRows.value <= PRIMARY_POWERS_CAPACITY) {
+  if (totalPowerRows.value <= capacity) {
     return powers;
   }
   const result = [];
   let currentRows = 0;
   for (const p of powers) {
     const rows = getPowerRowCount(p);
-    if (result.length > 0 && currentRows + rows > PRIMARY_POWERS_CAPACITY) {
+    if (result.length > 0 && currentRows + rows > capacity) {
       break;
     }
     result.push(p);
@@ -898,7 +965,7 @@ const primaryRowsCount = computed(() => {
 });
 
 const emptyPrimaryLinesCount = computed(() => {
-  return Math.max(0, PRIMARY_POWERS_CAPACITY - primaryRowsCount.value);
+  return Math.max(0, effectivePrimaryCapacity.value - primaryRowsCount.value);
 });
 
 const overflowRowsCount = computed(() => {
@@ -912,8 +979,9 @@ const emptyOverflowLinesCount = computed(() => {
 const hasPage2Content = computed(() => {
   return (
     Boolean(uiStore.alwaysIncludePage2) ||
+    (uiStore.exportOptions.showOffense && overflowAttacks.value.length > 0) ||
     (uiStore.exportOptions.showPowers && overflowPowers.value.length > 0) ||
-    (uiStore.exportOptions.showEquipment && (heroStore.character.resources?.length || 0) > 4) ||
+    (uiStore.exportOptions.showEquipment && (heroStore.character.resources?.length || 0) > 6) ||
     (uiStore.exportOptions.showNotes && (heroStore.character.notes?.length || 0) > 160) ||
     (uiStore.exportOptions.showComplications && (heroStore.character.complications?.length || 0) > 3)
   );

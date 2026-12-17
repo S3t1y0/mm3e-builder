@@ -13,21 +13,28 @@
 
     <div class="dndb-senses-content">
       <div class="dndb-sense-row">
-        <span class="dndb-sense-val">{{ passivePerception }}</span>
+        <span class="dndb-sense-val">{{ routinePerception }}</span>
         <div class="dndb-sense-info">
-          <span class="dndb-sense-label">PASSIVE PERCEPTION</span>
-          <span class="dndb-sense-formula">10 + AWE ({{ aweMod }}) + Skill ({{ percRanks }})</span>
+          <span
+            class="dndb-sense-label"
+            title="Routine Checks add +10 to your Perception modifier when not under time pressure or threat."
+          >ROUTINE PERCEPTION</span>
+          <span class="dndb-sense-formula">Routine Check: 10 + AWE ({{ aweMod }}) + Skill ({{ percRanks }})</span>
         </div>
       </div>
 
       <div class="dndb-sense-list">
         <div class="dndb-sense-item">
           <i class="ri-check-line"></i>
-          <span>Normal Vision & Hearing</span>
+          <span>Normal Visual &amp; Auditory</span>
         </div>
         <div class="dndb-sense-item">
           <i class="ri-check-line"></i>
-          <span>Olfactory & Tactile</span>
+          <span>Normal Olfactory &amp; Tactile</span>
+        </div>
+        <div class="dndb-sense-item">
+          <i class="ri-check-line"></i>
+          <span>Normal Mental (Sense Type)</span>
         </div>
         <div 
           v-for="(sense, idx) in specialSenses" 
@@ -63,7 +70,7 @@ const percRanks = computed(() => {
   return baseRanks + enh;
 });
 
-const passivePerception = computed(() => {
+const routinePerception = computed(() => {
   return 10 + aweMod.value + percRanks.value;
 });
 
