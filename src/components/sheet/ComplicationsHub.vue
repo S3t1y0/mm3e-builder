@@ -988,7 +988,7 @@ function broadcastComplication(item) {
 /* Cards Grid & Dossier Card Architecture (Anti Card-in-Card) */
 .comp-items-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   gap: 0.75rem;
 }
 

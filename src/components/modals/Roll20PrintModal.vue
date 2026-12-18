@@ -4,7 +4,7 @@
       <div id="roll20-bridge" class="r20-modal-container">
         <!-- TOP ACTION BAR -->
         <div class="r20-modal-bar">
-          <div style="display: flex; align-items: center; gap: 1rem;">
+          <div class="r20-bar-left">
             <div class="r20-modal-title">
               <i class="ri-printer-fill" style="margin-right: 0.35rem;"></i>
               Roll20 Character Sheet &amp; Macros
@@ -27,7 +27,7 @@
             </div>
           </div>
 
-          <div style="display: flex; gap: 0.5rem; align-items: center;">
+          <div class="r20-bar-actions">
             <button v-if="currentTab === 'preview'" class="btn btn-primary btn-sm" @click="handlePrint">
               <i class="ri-printer-line"></i> Print / Save PDF
             </button>
@@ -579,6 +579,18 @@ async function copyAllMacros() {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
 }
 
+.r20-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.r20-bar-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
 .r20-modal-title {
   font-family: var(--r20-font-header);
   font-size: 1.4rem;
@@ -710,7 +722,7 @@ async function copyAllMacros() {
 
 .macros-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 0.85rem;
 }
 
@@ -769,5 +781,35 @@ async function copyAllMacros() {
 .text-export-textarea:focus-visible {
   outline: 2px solid var(--accent-secondary);
   outline-offset: 2px;
+}
+
+@media (max-width: 840px) {
+  .r20-modal-overlay {
+    padding: 0.5rem;
+  }
+  .r20-modal-bar {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.65rem 0.85rem;
+  }
+  .r20-bar-left {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .r20-modal-title {
+    font-size: 1.05rem;
+  }
+  .r20-preview-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    align-items: flex-start;
+  }
+  .r20-tab-scroll {
+    padding: 0.85rem;
+  }
+  .macro-category-row {
+    flex-wrap: wrap;
+  }
 }
 </style>

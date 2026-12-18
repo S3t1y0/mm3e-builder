@@ -61,7 +61,7 @@
             </div>
           </div>
 
-          <div style="display: flex; gap: 0.5rem; align-items: center;">
+          <div class="gr-modal-bar-actions">
             <button
               class="btn btn-secondary btn-sm"
               @click="uiStore.openModal('exportStructure')"
@@ -335,6 +335,13 @@ onUnmounted(() => {
   gap: 0.75rem;
 }
 
+.gr-modal-bar-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
 .gr-modal-title {
   font-family: var(--font-heading, inherit);
   font-size: 1.05rem;
@@ -582,6 +589,23 @@ onUnmounted(() => {
   .gr-sheet-scaler {
     width: 100% !important;
     transform: none !important;
+  }
+}
+
+@media (max-width: 840px) {
+  .gr-modal-overlay {
+    padding: 0.5rem;
+  }
+  .gr-modal-bar {
+    padding: 0.55rem 0.75rem;
+    gap: 0.5rem;
+  }
+  .gr-modal-bar-left {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .gr-preview-scroll {
+    align-items: flex-start;
   }
 }
 </style>

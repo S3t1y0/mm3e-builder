@@ -1486,4 +1486,29 @@ function openSkillInspector(ruleSkill, inst = null) {
   opacity: 0.25;
   cursor: not-allowed;
 }
+
+@media (max-width: 768px) {
+  .sheet-skills-list {
+    overflow-y: visible;
+    max-height: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .sheet-skills-table-header,
+  .sheet-skill-row {
+    grid-template-columns: 28px minmax(0, 1fr) auto 48px;
+    gap: 0.28rem;
+    padding: 0.3rem 0.35rem;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .btn-delete-spec-hover {
+    display: flex;
+    width: 22px;
+    height: 22px;
+    opacity: 0.85;
+  }
+}
 </style>

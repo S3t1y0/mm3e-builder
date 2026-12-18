@@ -2471,7 +2471,8 @@ function rollAttackCheck() {
     right: 0;
     width: 100%;
     max-width: 100vw;
-    max-height: 85vh;
+    max-height: 85dvh;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
     border-left: none;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 16px 16px 0 0;
@@ -4199,5 +4200,17 @@ function rollAttackCheck() {
 
 .synergy-adv-chip.is-clickable:hover .adv-chip-name {
   color: #38bdf8;
+}
+
+@media (max-width: 480px) {
+  .audit-pair-row {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .pair-formula {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
 }
 </style>

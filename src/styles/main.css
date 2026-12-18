@@ -1061,13 +1061,8 @@ i[class^="ri-"], i[class*=" ri-"] {
    ========================================================================== */
 @media (max-width: 768px) {
   .app-container {
-    padding: 1rem 0.85rem 1.5rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .app-container {
-    padding: 0.75rem 0.65rem 1.5rem;
+    padding: 0;
+    overflow-x: clip;
   }
 }
 

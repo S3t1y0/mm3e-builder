@@ -238,7 +238,7 @@
 /* 6. STAGE 2: ABILITIES */
 .wizard-abilities-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 1rem;
 }
 
@@ -701,7 +701,7 @@
 /* 9. STAGE 5: ADVANTAGES */
 .wizard-advantages-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 0.75rem;
 }
 
@@ -806,7 +806,7 @@
 /* 12. STAGE 8: REVIEW & FINALIZE */
 .wizard-audit-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 1rem;
 }
 

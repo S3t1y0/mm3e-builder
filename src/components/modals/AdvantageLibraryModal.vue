@@ -670,7 +670,7 @@ function confirmCreateCustomAdv() {
 
 .adv-catalog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 0.85rem;
   flex: 1 1 0;
   min-height: 0;
@@ -1268,4 +1268,29 @@ function confirmCreateCustomAdv() {
 
 .flex-1 { flex: 1; }
 .flex-2 { flex: 2; }
+
+@media (max-width: 640px) {
+  .advantage-modal-dialog {
+    width: calc(100vw - 1rem);
+    height: 92dvh;
+    max-height: 92dvh;
+  }
+  .modal-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.75rem 0.85rem;
+  }
+  .modal-header-actions {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .advantage-modal-body {
+    padding: 0.75rem;
+  }
+  .form-row {
+    flex-direction: column;
+  }
+}
 </style>

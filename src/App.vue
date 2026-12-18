@@ -167,7 +167,7 @@
     <!-- MAIN BODY / ACTIVE WORKSPACE -->
     <main
       class="main-content"
-      :style="isEmbed ? 'padding: 0.5rem 0.75rem 2rem; max-width: 100%; margin: 0 auto; width: 100%;' : 'padding: 1.25rem 1.5rem; max-width: 1560px; margin: 0 auto; width: 100%;'"
+      :class="{ 'is-embed-main': isEmbed }"
     >
       <!-- Runtime Error Boundary Fallback -->
       <div v-if="runtimeError" class="card mb-3 runtime-error-banner">
@@ -250,7 +250,7 @@
     <SheetInspectorDrawer />
 
     <!-- TOAST NOTIFICATIONS CONTAINER -->
-    <div style="position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: var(--z-toast); display: flex; flex-direction: column; gap: 0.5rem;">
+    <div class="app-toast-stack">
       <div
         v-for="toast in uiStore.toasts"
         :key="toast.id"
@@ -489,6 +489,31 @@ onBeforeUnmount(() => {
   background-color: var(--bg-app);
   color: var(--text-primary);
   font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+.main-content {
+  padding: 1.25rem 1.5rem;
+  max-width: 1560px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.main-content.is-embed-main {
+  padding: 0.5rem 0.75rem 2rem;
+  max-width: 100%;
+}
+
+.app-toast-stack {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: calc(100vw - 1.5rem);
 }
 
 .app-container.is-embed-mode {
@@ -822,6 +847,7 @@ onBeforeUnmount(() => {
   top: calc(100% + 8px);
   right: 0;
   width: 270px;
+  max-width: calc(100vw - 1.5rem);
   background: #0f172a;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius-md);
@@ -925,15 +951,92 @@ onBeforeUnmount(() => {
   }
 }
 
-@media (max-width: 640px) {
-  .nav-tab-btn span {
-    display: none;
-  }
-  .app-title {
-    display: none;
+@media (max-width: 900px) {
+  .top-menubar {
+    flex-wrap: wrap;
+    padding: 0.5rem 1rem;
+    gap: 0.5rem 0.75rem;
   }
   .menubar-left {
-    gap: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.55rem 1rem;
+  }
+  .app-title {
+    white-space: nowrap;
+  }
+  .menubar-right {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 0.65rem 0.65rem 4.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .top-menubar {
+    padding: 0.45rem 0.65rem;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .menubar-left {
+    display: contents;
+  }
+  .app-logo {
+    order: 1;
+  }
+  .app-title {
+    font-size: 0.88rem;
+  }
+  .menubar-right {
+    order: 2;
+    margin-left: auto;
+    gap: 0.4rem;
+  }
+  .nav-btn-share,
+  .nav-btn-tools {
+    padding: 0.34rem 0.65rem;
+    font-size: 0.76rem;
+  }
+  .nav-tabs {
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+    gap: 0.25rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .nav-tab-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    font-size: 0.7rem;
+    padding: 0.34rem 0.35rem;
+    gap: 0.25rem;
+  }
+  .nav-tab-btn i {
+    font-size: 0.85rem;
+  }
+  .nav-tab-btn.active::after {
+    display: none;
+  }
+  .hero-command-hub {
+    padding: 0.75rem 0.85rem;
+  }
+  .hub-inner-row {
+    gap: 0.65rem;
+  }
+  .app-toast-stack {
+    bottom: 4.5rem;
+    right: 0.75rem;
+    left: 0.75rem;
+    max-width: none;
   }
 }
 

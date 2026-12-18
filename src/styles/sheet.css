@@ -1086,7 +1086,7 @@
 /* 7. POWERS CARDS GRID */
 .powers-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 1.25rem;
 }
 
@@ -1300,7 +1300,7 @@
 
 .conditions-ref-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 1.5rem;
 }
 
@@ -2932,16 +2932,6 @@
 }
 
 @media (max-width: 640px) {
-  .sheet-skill-row {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.6rem;
-  }
-
-  .sheet-skill-calc-col {
-    align-items: flex-start;
-  }
-
   .power-cascade-top {
     flex-direction: column;
   }
@@ -5417,18 +5407,35 @@
 
 @media (max-width: 768px) {
   .dndb-sheet-view {
-    padding: 0.75rem 0.75rem 1.5rem 0.75rem;
+    padding: 0.5rem 0 1.25rem 0;
     gap: 1rem;
   }
 
   .dndb-skills-card {
-    height: 560px;
-    max-height: 70vh;
+    height: auto;
+    max-height: none;
   }
 
   .dndb-tabbed-hub {
-    height: 560px;
-    max-height: 70vh;
+    height: auto;
+    max-height: none;
+  }
+
+  .dndb-tab-pane {
+    overflow-y: visible;
+    overflow-x: clip;
+    padding: 0.85rem;
+  }
+
+  .dndb-pane-toolbar {
+    position: static;
+    margin: -0.85rem -0.85rem 0.85rem -0.85rem;
+    padding: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .dndb-pane-actions {
+    flex-wrap: wrap;
   }
 
   .dndb-abilities-ribbon {

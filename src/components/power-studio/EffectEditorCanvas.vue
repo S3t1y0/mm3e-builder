@@ -1305,7 +1305,7 @@ function calculateModSubtotal(mod, isFlaw = false) {
 
 .applied-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 0.75rem;
 }
 
@@ -2026,5 +2026,36 @@ function calculateModSubtotal(mod, isFlaw = false) {
   font-weight: 700;
   padding: 0.1rem 0.35rem;
   border-radius: 3px;
+}
+
+@media (max-width: 680px) {
+  .canvas-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .sub-effect-identity-bar {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .sub-name-group {
+    min-width: 0;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .sub-name-label {
+    white-space: normal;
+  }
+  .sub-name-input {
+    min-width: 0;
+    width: 100%;
+  }
+  .hero-left {
+    width: 100%;
+  }
+  .hero-right {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
 }
 </style>

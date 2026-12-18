@@ -450,7 +450,7 @@ const filteredConditions = computed(() => {
 /* CARDS GRID */
 .cond-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 0.75rem;
   max-height: 54vh;
   overflow-y: auto;
@@ -844,5 +844,20 @@ const filteredConditions = computed(() => {
   flex: 1;
   white-space: normal;
   word-break: break-word;
+}
+
+@media (max-width: 640px) {
+  .condition-picker-dialog {
+    width: calc(100vw - 1rem);
+    max-height: 92dvh;
+  }
+  .condition-picker-body {
+    padding: 0.75rem;
+  }
+  .cond-type-tabs {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 </style>

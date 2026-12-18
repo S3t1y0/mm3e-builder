@@ -333,7 +333,7 @@ function selectEffect(effectName) {
 
 .effects-catalog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 0.85rem;
   flex: 1 1 0;
   min-height: 0;

@@ -784,7 +784,7 @@ const netEffectCost = computed(() => {
 
 .mod-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 0.85rem;
   max-height: 52vh;
   overflow-y: auto;

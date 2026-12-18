@@ -570,6 +570,8 @@ const {
 .skills-table-responsive {
   max-height: 560px;
   overflow-y: auto;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: auto;
   will-change: scroll-position;
   scrollbar-width: thin;
@@ -1185,5 +1187,63 @@ const {
 .is-disabled-stepper button:disabled {
   opacity: 0.25;
   cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .skills-table-responsive {
+    max-height: none;
+    overflow-y: visible;
+  }
+}
+
+@media (max-width: 640px) {
+  .wizard-skills-card {
+    padding: 0.3rem;
+  }
+  .table-custom th,
+  .table-custom td {
+    padding: 0.35rem 0.22rem;
+    font-size: 0.72rem;
+  }
+  .table-custom th {
+    font-size: 0.6rem;
+    letter-spacing: 0.02em;
+    white-space: normal;
+    line-height: 1.15;
+  }
+  .skill-title {
+    font-size: 0.76rem;
+  }
+  .sheet-skill-ab-tag {
+    padding: 0.1rem 0.26rem;
+    font-size: 0.6rem;
+  }
+  .stepper-wrap {
+    gap: 0.15rem;
+    padding: 1px 2px;
+  }
+  .btn-step-sm {
+    width: 20px;
+    height: 20px;
+  }
+  .step-value {
+    min-width: 16px;
+    font-size: 0.76rem;
+  }
+  .badge-check {
+    min-width: 32px;
+    padding: 0.15rem 0.3rem;
+    font-size: 0.74rem;
+  }
+  .spec-empty-row td {
+    padding: 0.35rem 0.4rem;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .spec-standalone-row .btn-delete-spec-hover {
+    opacity: 0.85;
+    pointer-events: auto;
+  }
 }
 </style>
