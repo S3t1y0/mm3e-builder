@@ -24,23 +24,6 @@
             {{ narrativeStatus.isValid ? 'Complete' : 'Incomplete' }}
           </span>
         </div>
-
-        <div class="checklist-actions-cluster">
-          <button
-            type="button"
-            class="btn btn-xs btn-add-motivation"
-            @click="openAddDialog('motivation')"
-          >
-            <i class="ri-compass-3-line"></i> Add Motivation
-          </button>
-          <button
-            type="button"
-            class="btn btn-xs btn-add-complication"
-            @click="openAddDialog('complication')"
-          >
-            <i class="ri-alert-line"></i> Add Complication
-          </button>
-        </div>
       </div>
 
       <!-- Two Pillars Status Row -->
@@ -111,9 +94,6 @@
         <p class="empty-text">
           No motivation added yet. Add the reason your character acts as a hero.
         </p>
-        <button type="button" class="btn btn-sm btn-add-motivation" @click="openAddDialog('motivation')">
-          <i class="ri-compass-3-line"></i> Add Motivation
-        </button>
       </div>
 
       <div v-else class="complications-list">
@@ -181,9 +161,6 @@
         <p class="empty-text">
           No complications added yet. Add enemies, secrets, or weaknesses that cause problems in play.
         </p>
-        <button type="button" class="btn btn-sm btn-add-complication" @click="openAddDialog('complication')">
-          <i class="ri-add-line"></i> Add Complication
-        </button>
       </div>
 
       <div v-else class="complications-list">
@@ -195,7 +172,10 @@
           <div class="comp-item-layout">
             <div class="comp-item-main">
               <div class="comp-header-row">
-                <span class="badge-pill pill-complication">
+                <span
+                  v-if="(item.type || '').trim().toLowerCase() !== (item.name || '').trim().toLowerCase()"
+                  class="badge-pill pill-complication"
+                >
                   <i :class="getComplicationIcon(item)"></i>
                   {{ (item.type || 'COMPLICATION').toUpperCase() }}
                 </span>
@@ -246,6 +226,9 @@
       <div
         class="modal-content narrative-modal-box"
         :class="modalMode === 'motivation' ? 'theme-motivation' : 'theme-complication'"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="(editingId ? 'Edit ' : 'Add ') + (modalMode === 'motivation' ? 'Motivation' : 'Complication')"
       >
         <!-- Modal Top Header -->
         <div class="narrative-modal-header">

@@ -101,7 +101,7 @@
           <div class="def-total tabular-nums">{{ dodgeTotal }}</div>
         </div>
         <div class="def-stepper-row">
-          <label class="def-label">Bought Ranks (1 PP/ea):</label>
+          <label class="def-label">Bought Ranks:</label>
           <div class="stepper-controls">
             <button
               class="btn btn-secondary btn-xs stepper-btn"
@@ -127,7 +127,7 @@
           <div class="def-total tabular-nums">{{ parryTotal }}</div>
         </div>
         <div class="def-stepper-row">
-          <label class="def-label">Bought Ranks (1 PP/ea):</label>
+          <label class="def-label">Bought Ranks:</label>
           <div class="stepper-controls">
             <button
               class="btn btn-secondary btn-xs stepper-btn"
@@ -161,7 +161,7 @@
           <span>Absent Stamina: No Fortitude defense. Cannot buy ranks (Constructs buy Immunity 30 separately).</span>
         </div>
         <div v-else class="def-stepper-row">
-          <label class="def-label">Bought Ranks (1 PP/ea):</label>
+          <label class="def-label">Bought Ranks:</label>
           <div class="stepper-controls">
             <button
               class="btn btn-secondary btn-xs stepper-btn"
@@ -187,7 +187,7 @@
           <div class="def-total tabular-nums">{{ willTotal }}</div>
         </div>
         <div class="def-stepper-row">
-          <label class="def-label">Bought Ranks (1 PP/ea):</label>
+          <label class="def-label">Bought Ranks:</label>
           <div class="stepper-controls">
             <button
               class="btn btn-secondary btn-xs stepper-btn"
@@ -426,6 +426,7 @@ function setDefense(key, val) {
   font-size: 0.75rem;
   color: var(--text-secondary);
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .stepper-controls {

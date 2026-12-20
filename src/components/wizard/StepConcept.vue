@@ -88,7 +88,7 @@
           </div>
           <div class="form-group">
             <label class="form-label" style="font-size: 0.75rem;">Height</label>
-            <input v-model="heroStore.character.height" type="text" class="form-control input-sm" placeholder="e.g. 5'10\"" />
+            <input v-model="heroStore.character.height" type="text" class="form-control input-sm" placeholder="e.g. 5'10&quot;" />
           </div>
           <div class="form-group">
             <label class="form-label" style="font-size: 0.75rem;">Weight</label>
@@ -170,18 +170,27 @@ function setPL(pl) {
   heroStore.pushHistory();
 }
 
+function getOriginList() {
+  const raw = heroStore.character.concept?.origin || '';
+  return raw.split(',').map(s => s.trim()).filter(Boolean);
+}
+
 function isOriginSelected(origin) {
-  return (heroStore.character.notes || '').includes(origin);
+  return getOriginList().includes(origin);
 }
 
 function toggleOrigin(origin) {
-  let notes = heroStore.character.notes || '';
-  if (notes.includes(origin)) {
-    notes = notes.replace(origin, '').replace(/,\s*,/g, ',').replace(/^,\s*|,\s*$/g, '').trim();
-  } else {
-    notes = notes ? `${notes}, ${origin}` : origin;
+  if (!heroStore.character.concept) {
+    heroStore.character.concept = { archetype: '', origin: '' };
   }
-  heroStore.character.notes = notes;
+  const list = getOriginList();
+  const idx = list.indexOf(origin);
+  if (idx >= 0) {
+    list.splice(idx, 1);
+  } else {
+    list.push(origin);
+  }
+  heroStore.character.concept.origin = list.join(', ');
   heroStore.pushHistory();
 }
 </script>

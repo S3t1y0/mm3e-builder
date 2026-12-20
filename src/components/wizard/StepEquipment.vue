@@ -33,7 +33,7 @@
               Deficit <strong class="tabular-nums">{{ budgetInfo.totalEP - budgetInfo.maxEP }} EP</strong> (Needs Rank {{ budgetInfo.neededRanks }})
             </template>
             <template v-else>
-              Balanced (<strong class="tabular-nums">{{ budgetInfo.remainingEP }} EP</strong> left)
+              <span>Balanced (<strong class="tabular-nums">{{ budgetInfo.remainingEP }} EP</strong> left)</span>
             </template>
           </span>
         </div>
@@ -105,11 +105,11 @@
           Browse standard gear presets or build custom weapons, armor, gadgets, vehicles, and headquarters.
         </p>
         <div class="empty-actions">
-          <button type="button" class="btn btn-primary btn-sm" @click="showPresetModal = true">
-            <i class="ri-book-read-line" aria-hidden="true"></i> Preset Library
-          </button>
           <button type="button" class="btn btn-secondary btn-sm" @click="openCustomStudio('Weapons')">
             <i class="ri-tools-line" aria-hidden="true"></i> Custom Gear Studio
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" @click="showPresetModal = true">
+            <i class="ri-book-read-line" aria-hidden="true"></i> Preset Library
           </button>
         </div>
       </div>
@@ -139,7 +139,6 @@
               <h5 class="item-name">{{ item.name }}</h5>
               <div class="item-submeta">
                 <span class="item-type-label">{{ getSubtypeLabel(item) }}</span>
-                <span class="submeta-sep" aria-hidden="true">&middot;</span>
                 <button
                   type="button"
                   class="status-toggle-btn"
@@ -530,11 +529,9 @@ onBeforeUnmount(() => {
 .category-tabs {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.35rem;
   box-shadow: inset 0 -1px 0 rgba(148, 163, 184, 0.16);
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
 }
 
 .category-tabs::-webkit-scrollbar {
@@ -961,11 +958,13 @@ onBeforeUnmount(() => {
 
 .preset-info {
   min-width: 0;
+  flex: 1;
 }
 
 .preset-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  justify-content: space-between;
   gap: 0.55rem;
   margin-bottom: 0.2rem;
   flex-wrap: wrap;

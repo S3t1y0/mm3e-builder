@@ -207,6 +207,8 @@ function setAbilityRank(key, val) {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
   background: rgba(59, 130, 246, 0.05);
   border: 1px solid rgba(59, 130, 246, 0.25);
   border-radius: var(--radius-md);
@@ -216,17 +218,20 @@ function setAbilityRank(key, val) {
   font-size: 0.85rem;
   color: #fff;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .budget-val {
   color: var(--accent-secondary, #38bdf8);
   font-size: 1.05rem;
   font-weight: 800;
+  white-space: nowrap;
 }
 
 .budget-strip-remaining {
   font-size: 0.78rem;
   color: var(--text-secondary);
+  white-space: nowrap;
 }
 
 .budget-ok {
@@ -242,6 +247,7 @@ function setAbilityRank(key, val) {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
+  align-items: start;
 }
 
 @media (max-width: 1280px) {

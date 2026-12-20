@@ -109,16 +109,17 @@
     </div>
 
     <!-- ACTION CALLOUT -->
-    <div class="card launch-ready-card">
+    <div class="card launch-ready-card" :class="{ 'has-warnings': buildAuditIssues.length > 0 }">
       <h4 class="launch-ready-title">
-        <i class="ri-checkbox-circle-fill text-emerald"></i> Hero Ready for Play
+        <i :class="buildAuditIssues.length > 0 ? 'ri-alert-fill text-amber' : 'ri-checkbox-circle-fill text-emerald'"></i>
+        {{ buildAuditIssues.length > 0 ? 'Review Warnings Before Play' : 'Hero Ready for Play' }}
       </h4>
-      <p class="launch-ready-desc">
-        Your hero build is ready. You can switch to the character sheet anytime to view traits, roll dice, and manage attacks.
+      <p v-if="buildAuditIssues.length === 0" class="launch-ready-desc">
+        All audit checks passed. Use Finish &amp; Open Sheet below to start tracking rolls, powers, and conditions.
       </p>
-      <button class="btn btn-primary btn-lg btn-launch-sheet" @click="finishWizard">
-        <i class="ri-file-user-line"></i> Open Character Sheet
-      </button>
+      <p v-else class="launch-ready-desc">
+        Remaining items to review: {{ buildAuditIssues.join(', ') }}. You can still open the sheet anytime to continue editing.
+      </p>
     </div>
   </div>
 </template>
@@ -159,6 +160,19 @@ const isDefenseCapsValid = computed(() => {
 
 const isComplicationsValid = computed(() => {
   return heroStore.narrativeTraitsStatus.isValid;
+});
+
+const buildAuditIssues = computed(() => {
+  const issues = [];
+  if (heroStore.remainingPP < 0) issues.push(`PP budget exceeded (${Math.abs(heroStore.remainingPP)} PP over)`);
+  if (!isDefenseCapsValid.value) issues.push('Defense PL caps exceeded');
+  if (heroStore.equipmentBudget.isOverBudget) {
+    issues.push(`Equipment deficit (${heroStore.equipmentBudget.totalEP - heroStore.equipmentBudget.maxEP} EP)`);
+  }
+  if (!heroStore.narrativeTraitsStatus.isValid) {
+    issues.push(!heroStore.narrativeTraitsStatus.hasMotivation ? 'missing motivation' : 'missing complication');
+  }
+  return issues;
 });
 
 function finishWizard() {
@@ -341,10 +355,19 @@ function finishWizard() {
 }
 
 .launch-ready-card {
-  padding: 1.5rem;
+  padding: 1.35rem 1.5rem;
   text-align: center;
   background: var(--bg-surface);
   border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.launch-ready-card.has-warnings {
+  border-color: rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.06);
+}
+
+.text-amber {
+  color: #f59e0b;
 }
 
 .launch-ready-title {
@@ -361,8 +384,8 @@ function finishWizard() {
 .launch-ready-desc {
   font-size: 0.82rem;
   color: var(--text-secondary);
-  max-width: 520px;
-  margin: 0 auto 1.25rem;
+  max-width: 560px;
+  margin: 0 auto;
   line-height: 1.5;
 }
 

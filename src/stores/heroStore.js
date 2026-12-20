@@ -603,9 +603,11 @@ export const useHeroStore = defineStore('hero', {
       return this.equipmentBudget;
     },
 
-    syncEquipmentAdvantage() {
+    syncEquipmentAdvantage(overrideRanks = null) {
       const total = this.totalEP;
-      const neededRanks = Math.ceil(total / 5);
+      const neededRanks = overrideRanks !== null
+        ? Math.max(0, Math.floor(Number(overrideRanks) || 0))
+        : Math.ceil(total / 5);
       const existing = (this.character.advantages || []).find(a => a.name === 'Equipment');
       if (neededRanks === 0) {
         if (existing) {

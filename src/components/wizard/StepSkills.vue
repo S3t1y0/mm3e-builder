@@ -119,10 +119,18 @@
                       class="standard-skill-row spec-standalone-row"
                     >
                       <td>
-                        <div class="skill-name-block">
+                        <div class="skill-name-block spec-name-row">
                           <span 
                             class="skill-title"
                           >{{ inst.subtype || ruleSkill.name }}</span>
+                          <button
+                            type="button"
+                            class="btn-delete-row btn-delete-spec-hover"
+                            aria-label="Remove specialty skill"
+                            @click="removeSpecialtySkill(inst)"
+                          >
+                            <i class="ri-close-line"></i>
+                          </button>
                         </div>
                       </td>
                       <td style="text-align: center;">
@@ -149,13 +157,6 @@
                             :disabled="heroStore.isAbilityAbsent(ruleSkill.ability)"
                             @click="stepSpecialization(inst, 1)"
                           >+</button>
-                          <button
-                            type="button"
-                            class="btn-delete-row btn-delete-spec-hover"
-                            @click="removeSpecialtySkill(inst)"
-                          >
-                            <i class="ri-close-line"></i>
-                          </button>
                         </div>
                       </td>
                       <td style="text-align: center;">
@@ -420,10 +421,17 @@ const {
 .skills-summary-left {
   display: flex;
   align-items: baseline;
-  gap: 0.45rem;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.45rem;
   font-size: 0.85rem;
   color: #fff;
   font-weight: 700;
+}
+
+.summary-label,
+.summary-pp,
+.summary-ranks {
+  white-space: nowrap;
 }
 
 .summary-label {
@@ -471,8 +479,10 @@ const {
 /* Toolbar */
 .wizard-skills-toolbar {
   display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.75rem;
   margin-bottom: 0.75rem;
 }
 
@@ -530,6 +540,8 @@ const {
   display: flex;
   align-items: center;
   gap: 0.45rem;
+  flex: 1 1 200px;
+  max-width: 280px;
   background: rgba(15, 15, 22, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius-sm);
@@ -623,6 +635,12 @@ const {
   display: flex;
   flex-direction: column;
   gap: 0.1rem;
+}
+
+.skill-name-block.spec-name-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
 }
 
 .skill-title {
@@ -1197,6 +1215,14 @@ const {
 }
 
 @media (max-width: 640px) {
+  .skills-search-wrap {
+    max-width: 100%;
+    flex-basis: 100%;
+  }
+  .wizard-skills-summary-card {
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
   .wizard-skills-card {
     padding: 0.3rem;
   }

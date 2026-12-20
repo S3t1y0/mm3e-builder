@@ -1,7 +1,7 @@
 <template>
   <transition name="modal-pop">
     <div v-if="modelValue" class="eq-modal-backdrop" @click.self="closeModal">
-      <div class="eq-studio-card">
+      <div class="eq-studio-card" role="dialog" aria-modal="true" aria-label="Custom Equipment Studio">
         <!-- Studio Header -->
         <div class="eq-studio-header">
           <div class="header-branding">
@@ -754,7 +754,7 @@ const projectedBudgetInfo = computed(() => {
 
 function syncEquipmentAdvantage() {
   const targetRanks = projectedBudgetInfo.value.neededRanks;
-  heroStore.setAdvantageRank('Equipment', targetRanks);
+  heroStore.syncEquipmentAdvantage(targetRanks);
   uiStore.showToast(`Updated Equipment advantage to rank ${targetRanks} (${targetRanks * 5} EP capacity).`, 'success');
 }
 

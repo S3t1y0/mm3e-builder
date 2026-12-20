@@ -987,7 +987,7 @@ function removeAdvantage(idOrName) {
   display: grid;
   grid-template-columns: minmax(320px, 1fr) minmax(440px, 1.45fr);
   gap: 1.25rem;
-  align-items: stretch;
+  align-items: start;
 }
 
 .cockpit-card {
@@ -1083,12 +1083,11 @@ function removeAdvantage(idOrName) {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 2.25rem 1rem;
+  padding: 2rem 1rem;
   color: var(--text-muted);
   border: 1px dashed rgba(255, 255, 255, 0.12);
   border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.015);
-  margin: auto 0;
 }
 
 .empty-icon {
@@ -1412,10 +1411,9 @@ function removeAdvantage(idOrName) {
 .filter-chips-row {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.35rem;
-  overflow-x: auto;
-  padding-bottom: 0.25rem;
-  scrollbar-width: none;
+  padding-bottom: 0.15rem;
 }
 
 .filter-chips-row::-webkit-scrollbar {

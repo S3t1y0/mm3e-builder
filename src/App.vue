@@ -170,6 +170,7 @@
     <main
       class="main-content"
       :class="{ 'is-embed-main': isEmbed }"
+      :aria-hidden="builderStore.isOpen ? 'true' : undefined"
     >
       <!-- Runtime Error Boundary Fallback -->
       <div v-if="runtimeError" class="card mb-3 runtime-error-banner">
@@ -223,15 +224,14 @@
       </div>
 
       <!-- VISIBLE APP OVERVIEW & FAQ (SEO + User Reference) -->
-      <section v-if="!isEmbed" class="app-seo-overview" aria-labelledby="builder-overview-heading">
+      <section v-if="!isEmbed && uiStore.activeTab === 'sheet'" class="app-seo-overview" aria-labelledby="builder-overview-heading">
         <div class="overview-intro">
-          <component
-            :is="uiStore.activeTab === 'sheet' ? 'h1' : 'h2'"
+          <h1
             id="builder-overview-heading"
             class="overview-heading"
           >
             Mutants &amp; Masterminds 3e Character Builder &amp; Sheet
-          </component>
+          </h1>
           <p class="overview-desc">
             Free browser-based character creator, tactical sheet, and power editor for Mutants &amp; Masterminds 3rd Edition (D20 Hero System).
           </p>

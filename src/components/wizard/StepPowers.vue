@@ -12,7 +12,7 @@
     <div class="card mb-3 powers-summary-strip">
       <div>
         <div class="powers-summary-title">
-          Powers Point Total: <span class="tabular-nums pp-highlight">{{ heroStore.powersCost }} PP</span> (<span class="tabular-nums">{{ heroStore.character.powers?.length || 0 }}</span> Powers Active)
+          Powers Point Total: <span class="tabular-nums pp-highlight">{{ heroStore.powersCost }} PP</span> (<span class="tabular-nums">{{ heroStore.character.powers?.length || 0 }}</span> {{ (heroStore.character.powers?.length || 0) === 1 ? 'Power' : 'Powers' }} Active)
         </div>
         <div class="powers-summary-desc">
           Create and customize power effects, linked suites, and alternate effect arrays using the Power Studio.

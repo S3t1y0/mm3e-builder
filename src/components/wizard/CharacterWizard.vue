@@ -2,7 +2,7 @@
   <div id="creation-wizard" class="wizard-page">
     <!-- STEPPER PROGRESS BAR -->
     <div class="card mb-4" style="padding: 0.85rem 1.25rem;">
-      <div class="stepper-track">
+      <div ref="stepperTrackRef" class="stepper-track">
         <button
           v-for="step in steps"
           :key="step.id"
@@ -22,6 +22,17 @@
             <span class="step-name">{{ step.title }}</span>
           </div>
         </button>
+      </div>
+
+      <!-- Compact Mobile PP Budget Strip (hidden on desktop where sidebar shows it) -->
+      <div class="wizard-mobile-pp-bar">
+        <span class="mobile-pp-pl tabular-nums">PL {{ heroStore.character.powerLevel }}</span>
+        <span class="mobile-pp-spent tabular-nums">
+          <strong>{{ heroStore.totalSpentPP }}</strong> / {{ heroStore.totalBudgetPP }} PP
+        </span>
+        <span class="mobile-pp-rem tabular-nums" :class="{ 'is-over': heroStore.remainingPP < 0 }">
+          {{ heroStore.remainingPP >= 0 ? `${heroStore.remainingPP} PP left` : `${Math.abs(heroStore.remainingPP)} PP over` }}
+        </span>
       </div>
     </div>
 
@@ -145,7 +156,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, watch, nextTick } from 'vue';
 import { useHeroStore } from '../../stores/heroStore.js';
 import { useUiStore } from '../../stores/uiStore.js';
 import { isEmbedMode, sendWizardCompleted } from '../../services/embedBridge.js';
@@ -164,6 +175,19 @@ const heroStore = useHeroStore();
 const uiStore = useUiStore();
 
 const currentStep = ref(1);
+const stepperTrackRef = ref(null);
+
+watch(currentStep, async () => {
+  if (typeof window !== 'undefined') {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  await nextTick();
+  const track = stepperTrackRef.value;
+  const activeNode = track?.querySelector?.('.step-node.active');
+  if (activeNode && typeof activeNode.scrollIntoView === 'function') {
+    activeNode.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }
+});
 
 const steps = [
   { id: 1, title: 'Concept', component: StepConcept, tip: 'Define your hero identity, Power Level (PL), and power origins to establish a strong narrative foundation.' },
@@ -196,6 +220,9 @@ function finishWizard() {
     uiStore.showToast(`${heroStore.character.name || 'Character'} sent to GM Screen!`, 'success');
   } else {
     uiStore.setActiveTab('sheet');
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
     uiStore.showToast(`Hero ${heroStore.character.name || 'Hero'} is ready!`, 'success');
   }
 }
@@ -338,5 +365,52 @@ function finishWizard() {
   margin-top: 1.5rem;
   padding-top: 1rem;
   border-top: 1px solid var(--border-subtle);
+  gap: 0.65rem;
+}
+
+.wizard-mobile-pp-bar {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .wizard-mobile-pp-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    margin-top: 0.65rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.78rem;
+  }
+  .mobile-pp-pl {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #60a5fa;
+    background: rgba(0, 111, 184, 0.16);
+    border: 1px solid rgba(0, 111, 184, 0.35);
+    padding: 0.12rem 0.45rem;
+    border-radius: var(--radius-xs);
+  }
+  .mobile-pp-spent {
+    color: var(--text-secondary);
+  }
+  .mobile-pp-spent strong {
+    color: #fff;
+  }
+  .mobile-pp-rem {
+    font-weight: 800;
+    color: #10b981;
+  }
+  .mobile-pp-rem.is-over {
+    color: #ef4444;
+  }
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .wizard-footer-nav .btn {
+    min-height: 44px;
+    padding: 0.5rem 0.9rem;
+  }
 }
 </style>
