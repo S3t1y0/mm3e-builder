@@ -13,22 +13,24 @@
         </div>
 
         <nav class="nav-tabs">
-          <button
+          <a
+            href="/"
             class="nav-tab-btn"
             :class="{ active: uiStore.activeTab === 'sheet' }"
-            @click="uiStore.setActiveTab('sheet')"
+            @click.prevent="uiStore.setActiveTab('sheet')"
           >
             <i class="ri-file-user-line"></i>
             <span>Character Sheet</span>
-          </button>
-          <button
+          </a>
+          <a
+            href="/wizard"
             class="nav-tab-btn"
             :class="{ active: uiStore.activeTab === 'wizard' }"
-            @click="uiStore.setActiveTab('wizard')"
+            @click.prevent="uiStore.setActiveTab('wizard')"
           >
             <i class="ri-compass-3-line"></i>
             <span>Character Wizard</span>
-          </button>
+          </a>
           <a
             href="https://s3t1y0.github.io/mm3e-reference/"
             target="_blank"
@@ -186,9 +188,9 @@
               <i class="ri-shield-user-line"></i>
             </div>
             <div>
-              <div class="hub-name-row">
+              <h1 class="hub-name-row">
                 <span>{{ uiStore.activeTab === 'wizard' ? 'Character Builder' : 'SRD Rules Reference' }}</span>
-              </div>
+              </h1>
               <div class="hub-meta-desc">
                 <template v-if="heroStore.character.concept?.archetype">{{ heroStore.character.concept.archetype }} &bull; </template>{{ heroStore.character.identity || 'Secret Identity' }} &bull; {{ heroStore.character.player || 'Player' }} &bull; {{ heroStore.character.concept?.origin || 'Origin Unspecified' }}
               </div>
@@ -220,6 +222,67 @@
         <RulesReference />
       </div>
 
+      <!-- VISIBLE APP OVERVIEW & FAQ (SEO + User Reference) -->
+      <section v-if="!isEmbed" class="app-seo-overview" aria-labelledby="builder-overview-heading">
+        <div class="overview-intro">
+          <component
+            :is="uiStore.activeTab === 'sheet' ? 'h1' : 'h2'"
+            id="builder-overview-heading"
+            class="overview-heading"
+          >
+            Mutants &amp; Masterminds 3e Character Builder &amp; Sheet
+          </component>
+          <p class="overview-desc">
+            Free browser-based character creator, tactical sheet, and power editor for Mutants &amp; Masterminds 3rd Edition (D20 Hero System).
+          </p>
+        </div>
+
+        <div class="overview-features-grid">
+          <div class="overview-feature-item">
+            <strong>Power Point &amp; PL Validation</strong>
+            <span>Tracks spent PP against your Power Level budget and flags Dodge/Parry + Toughness, Fortitude + Will, and attack + effect caps.</span>
+          </div>
+          <a href="/wizard" class="overview-feature-item is-link" @click.prevent="uiStore.setActiveTab('wizard')">
+            <strong>9-Step Character Wizard</strong>
+            <span>Start from PL 10 archetypes (Battlesuit, Speedster, Mystic, Paragon, Martial Artist, and more) or build from scratch.</span>
+          </a>
+          <a href="/power-studio" class="overview-feature-item is-link" @click.prevent="builderStore.openNewPower('standard')">
+            <strong>Power Studio</strong>
+            <span>Configure extras, flaws, fractional costs, linked effects, alternate effect arrays, and removable devices.</span>
+          </a>
+          <a href="/roll20" class="overview-feature-item is-link" @click.prevent="uiStore.openModal('roll20')">
+            <strong>PDF Print &amp; Roll20 Export</strong>
+            <span>Print a two-page A4/Letter sheet, generate Roll20 macros, or export JSON, Markdown, BBCode, and plain text.</span>
+          </a>
+        </div>
+
+        <div class="overview-faq-wrap">
+          <details class="overview-faq-item">
+            <summary>How does the Power Point and Power Level calculator work?</summary>
+            <p>The builder tracks Power Points spent across abilities, defenses, skills, advantages, and powers against your Power Level budget (default PL 10 = 150 PP), while checking Dodge+Toughness, Parry+Toughness, Fortitude+Will, and attack+effect caps.</p>
+          </details>
+          <details class="overview-faq-item">
+            <summary>Can I build alternate effect arrays, linked effects, and devices?</summary>
+            <p>Yes. Power Studio supports standard powers, compound powers, removable and easily removable devices, linked effects, flat and per-rank extras and flaws, fractional costs, and regular or dynamic alternate effect arrays.</p>
+          </details>
+          <details class="overview-faq-item">
+            <summary>What export and VTT options are included?</summary>
+            <p>You can print a two-page A4/Letter PDF sheet, generate a Roll20 sheet and macro set, use the companion Chrome extension to send rolls to Roll20, or export JSON, Markdown, BBCode, and plain text statblocks.</p>
+          </details>
+          <details class="overview-faq-item">
+            <summary>Where are my characters saved?</summary>
+            <p>Characters save automatically in your browser local storage. You can also back up a JSON file or generate a shareable link to move sheets between devices.</p>
+          </details>
+        </div>
+
+        <div class="overview-links-row">
+          <a href="/wizard" @click.prevent="uiStore.setActiveTab('wizard')">Character Wizard</a>
+          <a href="/power-studio" @click.prevent="builderStore.openNewPower('standard')">Power Studio</a>
+          <a href="/roll20" @click.prevent="uiStore.openModal('roll20')">Roll20 Sheet &amp; Macros</a>
+          <a href="https://s3t1y0.github.io/mm3e-reference/" target="_blank" rel="noopener noreferrer">M&amp;M 3e SRD Quick Reference</a>
+        </div>
+      </section>
+
       <!-- LEGAL DISCLAIMER FOOTER -->
       <footer class="app-disclaimer-footer">
         <div class="disclaimer-content">
@@ -231,17 +294,17 @@
     </main>
 
     <!-- DEDICATED FULL-WINDOW POWER STUDIO (NOT FLOATING MODAL) -->
-    <PowerStudioWorkspace />
+    <PowerStudioWorkspace v-if="builderStore.isOpen" />
 
     <!-- MODALS -->
-    <ExportImportModal />
-    <ShareModal />
-    <GreenRoninPrintModal />
-    <Roll20PrintModal />
-    <MarkdownExportModal />
-    <AdvantageLibraryModal />
-    <ConditionPickerModal />
-    <ExportStructureModal />
+    <ExportImportModal v-if="uiStore.modals.exportImport" />
+    <ShareModal v-if="uiStore.modals.share" />
+    <GreenRoninPrintModal v-if="uiStore.modals.printOfficial" />
+    <Roll20PrintModal v-if="uiStore.modals.roll20" />
+    <MarkdownExportModal v-if="uiStore.modals.markdown" />
+    <AdvantageLibraryModal v-if="uiStore.modals.advantage" />
+    <ConditionPickerModal v-if="uiStore.modals.conditions" />
+    <ExportStructureModal v-if="uiStore.modals.exportStructure" />
 
     <!-- FLOATING TACTICAL DICE ROLL HUD -->
     <DiceRollHud />
@@ -265,7 +328,7 @@
 </template>
 
 <script setup>
-import { ref, watch, onMounted, onBeforeUnmount, onErrorCaptured } from 'vue';
+import { ref, watch, onMounted, onBeforeUnmount, onErrorCaptured, defineAsyncComponent } from 'vue';
 import { useHeroStore } from './stores/heroStore.js';
 import { useUiStore } from './stores/uiStore.js';
 import { usePowerBuilderStore } from './stores/powerBuilderStore.js';
@@ -274,19 +337,20 @@ import { isEmbedMode, getEmbedType, initEmbedBridge } from './services/embedBrid
 import { initUrlSync, syncUiStateToUrl } from './utils/urlSync.js';
 
 import TacticalCharacterSheet from './components/sheet/TacticalCharacterSheet.vue';
-import CharacterWizard from './components/wizard/CharacterWizard.vue';
-import RulesReference from './components/rules/RulesReference.vue';
-import PowerStudioWorkspace from './components/power-studio/PowerStudioWorkspace.vue';
-import ExportImportModal from './components/modals/ExportImportModal.vue';
-import ShareModal from './components/modals/ShareModal.vue';
-import GreenRoninPrintModal from './components/modals/GreenRoninPrintModal.vue';
-import Roll20PrintModal from './components/modals/Roll20PrintModal.vue';
-import MarkdownExportModal from './components/modals/MarkdownExportModal.vue';
-import AdvantageLibraryModal from './components/modals/AdvantageLibraryModal.vue';
-import ConditionPickerModal from './components/modals/ConditionPickerModal.vue';
-import ExportStructureModal from './components/modals/ExportStructureModal.vue';
 import DiceRollHud from './components/sheet/DiceRollHud.vue';
 import SheetInspectorDrawer from './components/sheet/SheetInspectorDrawer.vue';
+
+const CharacterWizard = defineAsyncComponent(() => import('./components/wizard/CharacterWizard.vue'));
+const RulesReference = defineAsyncComponent(() => import('./components/rules/RulesReference.vue'));
+const PowerStudioWorkspace = defineAsyncComponent(() => import('./components/power-studio/PowerStudioWorkspace.vue'));
+const ExportImportModal = defineAsyncComponent(() => import('./components/modals/ExportImportModal.vue'));
+const ShareModal = defineAsyncComponent(() => import('./components/modals/ShareModal.vue'));
+const GreenRoninPrintModal = defineAsyncComponent(() => import('./components/modals/GreenRoninPrintModal.vue'));
+const Roll20PrintModal = defineAsyncComponent(() => import('./components/modals/Roll20PrintModal.vue'));
+const MarkdownExportModal = defineAsyncComponent(() => import('./components/modals/MarkdownExportModal.vue'));
+const AdvantageLibraryModal = defineAsyncComponent(() => import('./components/modals/AdvantageLibraryModal.vue'));
+const ConditionPickerModal = defineAsyncComponent(() => import('./components/modals/ConditionPickerModal.vue'));
+const ExportStructureModal = defineAsyncComponent(() => import('./components/modals/ExportStructureModal.vue'));
 
 const heroStore = useHeroStore();
 const uiStore = useUiStore();
@@ -1040,8 +1104,115 @@ onBeforeUnmount(() => {
   }
 }
 
+.app-seo-overview {
+  margin-top: 3rem;
+  padding: 1.5rem 1.25rem;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.overview-heading {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 0.35rem;
+}
+
+.overview-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 72ch;
+}
+
+.overview-features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 0.75rem;
+}
+
+.overview-feature-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 0.85rem;
+  background: rgba(8, 13, 26, 0.55);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color var(--trans-fast), background-color var(--trans-fast);
+}
+
+.overview-feature-item.is-link:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.overview-feature-item strong {
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+
+.overview-feature-item span {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.overview-faq-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.overview-faq-item {
+  background: rgba(8, 13, 26, 0.4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.85rem;
+}
+
+.overview-faq-item summary {
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  list-style-position: inside;
+}
+
+.overview-faq-item p {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin: 0.45rem 0 0;
+  line-height: 1.5;
+  max-width: 80ch;
+}
+
+.overview-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.15rem;
+  padding-top: 0.25rem;
+  font-size: 0.76rem;
+}
+
+.overview-links-row a {
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.overview-links-row a:hover {
+  text-decoration: underline;
+}
+
 .app-disclaimer-footer {
-  margin-top: 3.5rem;
+  margin-top: 1.75rem;
   padding: 1.5rem 1rem;
   border-top: 1px solid var(--border-subtle);
   text-align: center;

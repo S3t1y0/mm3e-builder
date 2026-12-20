@@ -416,6 +416,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useClipboard } from '@vueuse/core';
+import '../../styles/roll20-print.css';
 import { useHeroStore } from '../../stores/heroStore.js';
 import { useUiStore } from '../../stores/uiStore.js';
 import { formatPowerStatblock } from '../../rules/powerFormatter.js';

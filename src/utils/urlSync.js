@@ -10,6 +10,121 @@
  * Works 100% seamlessly on Vercel thanks to vercel.json rewrite rule: { "source": "/(.*)", "destination": "/index.html" }.
  */
 
+const SITE_ORIGIN = 'https://mm3e-builder.vercel.app';
+const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+const NOINDEX_ROBOTS = 'noindex, follow';
+
+const DEFAULT_SEO_META = {
+  title: 'Mutants & Masterminds 3e Character Builder & Sheet',
+  description: 'Free online character builder and interactive sheet for Mutants & Masterminds 3rd Edition (M&M 3e). Automated Power Point calculator, PL caps, PDF print, and Roll20 export.',
+  canonical: `${SITE_ORIGIN}/`,
+  robots: INDEX_ROBOTS
+};
+
+const ROUTE_SEO_META = {
+  '/': DEFAULT_SEO_META,
+  '/wizard': {
+    title: 'Mutants & Masterminds 3e Character Creation Wizard | MM3E Builder',
+    description: 'Step-by-step Mutants & Masterminds 3e character creator with PL 10 archetypes, automated Power Point budgeting, defenses, skills, advantages, powers, and gear.',
+    canonical: `${SITE_ORIGIN}/wizard`,
+    robots: INDEX_ROBOTS
+  },
+  '/power-studio': {
+    title: 'M&M 3e Power Studio & Cost Calculator | MM3E Builder',
+    description: 'Build custom Mutants & Masterminds 3e powers with extras, flaws, linked effects, alternate effect arrays, and devices using automated M&M 3e point math.',
+    canonical: `${SITE_ORIGIN}/power-studio`,
+    robots: INDEX_ROBOTS
+  },
+  '/roll20': {
+    title: 'M&M 3e Roll20 Character Sheet & Macro Generator | MM3E Builder',
+    description: 'Export Mutants & Masterminds 3e characters to Roll20 with printable sheet layout, attack and skill macros, and Chrome companion bridge.',
+    canonical: `${SITE_ORIGIN}/roll20`,
+    robots: INDEX_ROBOTS
+  },
+  '/print-deluxe': {
+    title: 'Print Deluxe PDF Sheet | MM3E Builder',
+    description: DEFAULT_SEO_META.description,
+    canonical: `${SITE_ORIGIN}/`,
+    robots: NOINDEX_ROBOTS
+  },
+  '/markdown': {
+    title: 'Markdown & Text Export | MM3E Builder',
+    description: DEFAULT_SEO_META.description,
+    canonical: `${SITE_ORIGIN}/`,
+    robots: NOINDEX_ROBOTS
+  },
+  '/export-import': {
+    title: 'Storage, Export & Import | MM3E Builder',
+    description: DEFAULT_SEO_META.description,
+    canonical: `${SITE_ORIGIN}/`,
+    robots: NOINDEX_ROBOTS
+  },
+  '/advantage-library': {
+    title: 'Advantages Catalog | MM3E Builder',
+    description: DEFAULT_SEO_META.description,
+    canonical: `${SITE_ORIGIN}/`,
+    robots: NOINDEX_ROBOTS
+  },
+  '/skill-library': {
+    title: 'Skills Catalog | MM3E Builder',
+    description: DEFAULT_SEO_META.description,
+    canonical: `${SITE_ORIGIN}/`,
+    robots: NOINDEX_ROBOTS
+  },
+  '/conditions': {
+    title: 'Conditions Tracker | MM3E Builder',
+    description: DEFAULT_SEO_META.description,
+    canonical: `${SITE_ORIGIN}/`,
+    robots: NOINDEX_ROBOTS
+  },
+  '/share': {
+    title: 'Share Character Sheet | MM3E Builder',
+    description: DEFAULT_SEO_META.description,
+    canonical: `${SITE_ORIGIN}/`,
+    robots: NOINDEX_ROBOTS
+  }
+};
+
+function upsertMeta(selector, attrName, attrValue, content) {
+  let el = document.head.querySelector(selector);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attrName, attrValue);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
+/**
+ * Synchronizes document title, meta description, robots directive, canonical link,
+ * and Open Graph / Twitter metadata to match the active route pathname.
+ * @param {string} pathname
+ */
+export function applyRouteSeoMeta(pathname) {
+  if (typeof document === 'undefined') return;
+  const normalized = (pathname || '/').toLowerCase().replace(/\/$/, '') || '/';
+  const meta = ROUTE_SEO_META[normalized] || DEFAULT_SEO_META;
+
+  document.title = meta.title;
+  upsertMeta('meta[name="title"]', 'name', 'title', meta.title);
+  upsertMeta('meta[name="description"]', 'name', 'description', meta.description);
+  upsertMeta('meta[name="robots"]', 'name', 'robots', meta.robots);
+  upsertMeta('meta[property="og:title"]', 'property', 'og:title', meta.title);
+  upsertMeta('meta[property="og:description"]', 'property', 'og:description', meta.description);
+  upsertMeta('meta[property="og:url"]', 'property', 'og:url', meta.canonical);
+  upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', meta.title);
+  upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', meta.description);
+  upsertMeta('meta[name="twitter:url"]', 'name', 'twitter:url', meta.canonical);
+
+  let canonicalLink = document.head.querySelector('link[rel="canonical"]');
+  if (!canonicalLink) {
+    canonicalLink = document.createElement('link');
+    canonicalLink.setAttribute('rel', 'canonical');
+    document.head.appendChild(canonicalLink);
+  }
+  canonicalLink.setAttribute('href', meta.canonical);
+}
+
 const MODAL_PATH_MAP = {
   powerStudio: '/power-studio',
   printOfficial: '/print-deluxe',
@@ -89,6 +204,8 @@ export function syncUiStateToUrl(uiStore, builderStore = null, replace = false) 
       window.history.pushState({ path: targetPath }, '', newUrl);
     }
   }
+
+  applyRouteSeoMeta(targetPath);
 }
 
 /**
@@ -158,6 +275,7 @@ export function initUrlSync(uiStore, builderStore = null) {
           uiStore.setActiveTab('sheet');
         }
       }
+      applyRouteSeoMeta(getTargetPathname(uiStore, builderStore));
     } finally {
       setTimeout(() => {
         isApplyingPopState = false;

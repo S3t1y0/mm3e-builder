@@ -481,7 +481,7 @@ watch(() => uiStore.modals.advantage, (isOpen) => {
       if (gridRef.value) gridRef.value.scrollTop = 0;
     });
   }
-});
+}, { immediate: true });
 
 watch([activeCategory, searchQuery], () => {
   nextTick(() => {

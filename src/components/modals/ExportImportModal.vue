@@ -504,7 +504,7 @@ watch(() => uiStore.modals.exportImport, (open) => {
     parsedPreview.value = null;
     heroStore.refreshRoster();
   }
-});
+}, { immediate: true });
 </script>
 
 <style scoped>

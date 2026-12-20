@@ -16,9 +16,7 @@
   <title>Mutants & Masterminds 3e Character Builder & Sheet</title>
   <meta name="title" content="Mutants & Masterminds 3e Character Builder & Sheet" />
   <meta name="description"
-    content="Free online character builder and sheet for Mutants & Masterminds 3rd Edition (M&M 3e). Automated PP calculator, PL caps, and Roll20 export." />
-  <meta name="keywords"
-    content="mutants and masterminds, mm3e, mutants & masterminds 3e, character builder, character sheet, power studio, tabletop rpg, d20 hero system, roll20 vtt, superhero rpg character generator, m&m 3e builder" />
+    content="Free online character builder and interactive sheet for Mutants & Masterminds 3rd Edition (M&M 3e). Automated Power Point calculator, PL caps, PDF print, and Roll20 export." />
   <meta name="author" content="Mutants & Masterminds Community" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#0d1117" />
@@ -32,6 +30,7 @@
 
   <!-- Open Graph / Facebook / Discord / Reddit -->
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://mm3e-builder.vercel.app/" />
   <meta property="og:site_name" content="MM3E Character Builder" />
   <meta property="og:title" content="Mutants & Masterminds 3e Character Builder & Sheet" />
@@ -74,6 +73,7 @@
           "@id": "https://mm3e-builder.vercel.app/#webapp",
           "name": "Mutants & Masterminds 3e Character Builder",
           "url": "https://mm3e-builder.vercel.app/",
+          "image": "https://mm3e-builder.vercel.app/og-image.jpg?v=2",
           "description": "Interactive character builder, play sheet, and power editor for Mutants & Masterminds 3rd Edition tabletop roleplaying game.",
           "applicationCategory": "GameApplication",
           "genre": "Tabletop RPG",
@@ -91,6 +91,44 @@
             "Interactive character sheet with d20 dice rolls",
             "Roll20 VTT extension bridge, PDF sheet print, and JSON/Markdown/BBCode exports"
           ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://mm3e-builder.vercel.app/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How does the Power Point and Power Level calculator work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The builder tracks Power Points spent across abilities, defenses, skills, advantages, and powers against your Power Level budget (default PL 10 = 150 PP), while checking Dodge+Toughness, Parry+Toughness, Fortitude+Will, and attack+effect caps."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I build alternate effect arrays, linked effects, and devices?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Power Studio supports standard powers, compound powers, removable and easily removable devices, linked effects, flat and per-rank extras and flaws, fractional costs, and regular or dynamic alternate effect arrays."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What export and VTT options are included?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You can print a two-page A4/Letter PDF sheet, generate a Roll20 sheet and macro set, use the companion Chrome extension to send rolls to Roll20, or export JSON, Markdown, BBCode, and plain text statblocks."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Where are my characters saved?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Characters save automatically in your browser local storage. You can also back up a JSON file or generate a shareable link to move sheets between devices."
+              }
+            }
+          ]
         }
       ]
     }
@@ -107,23 +145,33 @@
       margin: 0;
       background-color: #0b1120;
     }
-    .seo-crawler-content {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: normal;
-      border: 0;
+    .app-boot-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      color: #cbd5e1;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+    }
+    .app-boot-shell h1 {
+      color: #f8fafc;
+      font-size: 1.75rem;
+      margin: 0 0 0.75rem;
+    }
+    .app-boot-shell h2 {
+      color: #f1f5f9;
+      font-size: 1.1rem;
+      margin: 1.5rem 0 0.5rem;
+    }
+    .app-boot-shell a {
+      color: #38bdf8;
     }
   </style>
 </head>
 
 <body>
   <div id="app">
-    <main class="seo-crawler-content">
+    <main class="app-boot-shell">
       <header>
         <h1>Mutants &amp; Masterminds 3e Character Builder &amp; Sheet</h1>
         <p>Browser-based character builder, interactive sheet, and power editor for Mutants &amp; Masterminds 3rd Edition (D20 Hero System).</p>
@@ -132,17 +180,17 @@
       <section id="core-capabilities">
         <h2>Features</h2>
         <ul>
-          <li id="character-sheet"><strong>Character Sheet:</strong> Tracks abilities, defenses, skills, advantages, conditions, equipment, and attack rolls during play.</li>
-          <li id="creation-wizard"><strong>Character Wizard:</strong> Nine-step builder with PL 10 archetypes (Battlesuit, Speedster, Mystic, Paragon, Martial Artist, and others).</li>
-          <li id="power-studio"><strong>Power Studio:</strong> Builds custom powers with extras, flaws, linked effects, alternate arrays, and devices using M&amp;M 3e point math.</li>
-          <li id="official-print"><strong>Print &amp; Exports:</strong> Two-page A4/Letter sheet print, Roll20 macros, JSON backup, Markdown, BBCode, and plain text.</li>
-          <li id="roll20-bridge"><strong>Roll20 Companion Extension:</strong> Sends sheet rolls directly to Roll20 campaign chat.</li>
+          <li><a href="/"><strong>Character Sheet:</strong></a> Tracks abilities, defenses, skills, advantages, conditions, equipment, and attack rolls during play.</li>
+          <li><a href="/wizard"><strong>Character Wizard:</strong></a> Nine-step builder with PL 10 archetypes (Battlesuit, Speedster, Mystic, Paragon, Martial Artist, and others).</li>
+          <li><a href="/power-studio"><strong>Power Studio:</strong></a> Builds custom powers with extras, flaws, linked effects, alternate arrays, and devices using M&amp;M 3e point math.</li>
+          <li><a href="/roll20"><strong>Roll20 &amp; PDF Exports:</strong></a> Two-page A4/Letter sheet print, Roll20 macros, JSON backup, Markdown, BBCode, and plain text.</li>
         </ul>
       </section>
 
       <section id="tabletop-resources">
         <h2>References</h2>
         <ul>
+          <li><a href="https://s3t1y0.github.io/mm3e-reference/" target="_blank" rel="noopener noreferrer">M&amp;M 3e SRD Quick Reference</a>: Action economy, conditions, maneuvers, and measurements calculator.</li>
           <li><a href="https://greenronin.com/" target="_blank" rel="noopener noreferrer">Green Ronin Publishing</a>: Publisher of Mutants &amp; Masterminds.</li>
           <li><a href="https://www.d20herosrd.com/" target="_blank" rel="noopener noreferrer">D20 Hero SRD</a>: Open Game License rules reference for M&amp;M 3e.</li>
           <li><a href="https://roll20.net/" target="_blank" rel="noopener noreferrer">Roll20 Virtual Tabletop</a>: Virtual tabletop platform for online campaigns.</li>

@@ -96,6 +96,7 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue';
+import '../../styles/green-ronin-sheet.css';
 import { useUiStore } from '../../stores/uiStore.js';
 import GreenRoninSheet from './GreenRoninSheet.vue';
 
