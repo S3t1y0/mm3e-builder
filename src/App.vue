@@ -182,7 +182,7 @@
         </button>
       </div>
       <!-- Hero Command Hub Banner (For Wizard & Rules Reference views) -->
-      <div v-if="!isEmbed && uiStore.activeTab !== 'sheet'" class="card mb-3 hero-command-hub">
+      <div v-if="!isEmbed && uiStore.activeTab !== 'sheet' && uiStore.activeTab !== 'about'" class="card mb-3 hero-command-hub">
         <div class="hub-inner-row">
           <div class="hub-identity-block">
             <div class="hub-avatar">
@@ -223,68 +223,19 @@
         <RulesReference />
       </div>
 
-      <!-- VISIBLE APP OVERVIEW & FAQ (SEO + User Reference) -->
-      <section v-if="!isEmbed && uiStore.activeTab === 'sheet'" class="app-seo-overview" aria-labelledby="builder-overview-heading">
-        <div class="overview-intro">
-          <h1
-            id="builder-overview-heading"
-            class="overview-heading"
-          >
-            Mutants &amp; Masterminds 3e Character Builder &amp; Sheet
-          </h1>
-          <p class="overview-desc">
-            Free browser-based character creator, tactical sheet, and power editor for Mutants &amp; Masterminds 3rd Edition (D20 Hero System).
-          </p>
-        </div>
-
-        <div class="overview-features-grid">
-          <div class="overview-feature-item">
-            <strong>Power Point &amp; PL Validation</strong>
-            <span>Tracks spent PP against your Power Level budget and flags Dodge/Parry + Toughness, Fortitude + Will, and attack + effect caps.</span>
-          </div>
-          <a href="/wizard" class="overview-feature-item is-link" @click.prevent="uiStore.setActiveTab('wizard')">
-            <strong>9-Step Character Wizard</strong>
-            <span>Start from PL 10 archetypes (Battlesuit, Speedster, Mystic, Paragon, Martial Artist, and more) or build from scratch.</span>
-          </a>
-          <a href="/power-studio" class="overview-feature-item is-link" @click.prevent="builderStore.openNewPower('standard')">
-            <strong>Power Studio</strong>
-            <span>Configure extras, flaws, fractional costs, linked effects, alternate effect arrays, and removable devices.</span>
-          </a>
-          <a href="/roll20" class="overview-feature-item is-link" @click.prevent="uiStore.openModal('roll20')">
-            <strong>PDF Print &amp; Roll20 Export</strong>
-            <span>Print a two-page A4/Letter sheet, generate Roll20 macros, or export JSON, Markdown, BBCode, and plain text.</span>
-          </a>
-        </div>
-
-        <div class="overview-faq-wrap">
-          <details class="overview-faq-item">
-            <summary>How does the Power Point and Power Level calculator work?</summary>
-            <p>The builder tracks Power Points spent across abilities, defenses, skills, advantages, and powers against your Power Level budget (default PL 10 = 150 PP), while checking Dodge+Toughness, Parry+Toughness, Fortitude+Will, and attack+effect caps.</p>
-          </details>
-          <details class="overview-faq-item">
-            <summary>Can I build alternate effect arrays, linked effects, and devices?</summary>
-            <p>Yes. Power Studio supports standard powers, compound powers, removable and easily removable devices, linked effects, flat and per-rank extras and flaws, fractional costs, and regular or dynamic alternate effect arrays.</p>
-          </details>
-          <details class="overview-faq-item">
-            <summary>What export and VTT options are included?</summary>
-            <p>You can print a two-page A4/Letter PDF sheet, generate a Roll20 sheet and macro set, use the companion Chrome extension to send rolls to Roll20, or export JSON, Markdown, BBCode, and plain text statblocks.</p>
-          </details>
-          <details class="overview-faq-item">
-            <summary>Where are my characters saved?</summary>
-            <p>Characters save automatically in your browser local storage. You can also back up a JSON file or generate a shareable link to move sheets between devices.</p>
-          </details>
-        </div>
-
-        <div class="overview-links-row">
-          <a href="/wizard" @click.prevent="uiStore.setActiveTab('wizard')">Character Wizard</a>
-          <a href="/power-studio" @click.prevent="builderStore.openNewPower('standard')">Power Studio</a>
-          <a href="/roll20" @click.prevent="uiStore.openModal('roll20')">Roll20 Sheet &amp; Macros</a>
-          <a href="https://s3t1y0.github.io/mm3e-reference/" target="_blank" rel="noopener noreferrer">M&amp;M 3e SRD Quick Reference</a>
-        </div>
-      </section>
+      <!-- ABOUT & FAQ PAGE (/about) -->
+      <div v-else-if="uiStore.activeTab === 'about'">
+        <AboutPage />
+      </div>
 
       <!-- LEGAL DISCLAIMER FOOTER -->
       <footer class="app-disclaimer-footer">
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="/about" @click.prevent="goToAbout">About &amp; FAQ</a>
+          <a href="/wizard" @click.prevent="uiStore.setActiveTab('wizard')">Character Wizard</a>
+          <a href="https://s3t1y0.github.io/mm3e-reference/" target="_blank" rel="noopener noreferrer">SRD Quick Reference</a>
+          <a href="https://github.com/S3t1y0/mm3e-builder" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
         <div class="disclaimer-content">
           <p>
             <strong>Mutants &amp; Masterminds</strong> is a trademark of Green Ronin Publishing, LLC. This application is an unofficial, non-commercial fan-created utility and is not affiliated with, authorized, or endorsed by Green Ronin Publishing. Game mechanics are referenced under the Open Game License (OGL v1.0a).
@@ -342,6 +293,7 @@ import SheetInspectorDrawer from './components/sheet/SheetInspectorDrawer.vue';
 
 const CharacterWizard = defineAsyncComponent(() => import('./components/wizard/CharacterWizard.vue'));
 const RulesReference = defineAsyncComponent(() => import('./components/rules/RulesReference.vue'));
+const AboutPage = defineAsyncComponent(() => import('./components/AboutPage.vue'));
 const PowerStudioWorkspace = defineAsyncComponent(() => import('./components/power-studio/PowerStudioWorkspace.vue'));
 const ExportImportModal = defineAsyncComponent(() => import('./components/modals/ExportImportModal.vue'));
 const ShareModal = defineAsyncComponent(() => import('./components/modals/ShareModal.vue'));
@@ -395,6 +347,13 @@ watch(
   },
   { deep: true }
 );
+
+function goToAbout() {
+  uiStore.setActiveTab('about');
+  if (typeof window !== 'undefined') {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+}
 
 function flushSave() {
   heroStore.saveToStorage();
@@ -1104,118 +1063,32 @@ onBeforeUnmount(() => {
   }
 }
 
-.app-seo-overview {
-  margin-top: 3rem;
-  padding: 1.5rem 1.25rem;
-  background: rgba(15, 23, 42, 0.55);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.overview-heading {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--text-primary);
-  margin: 0 0 0.35rem;
-}
-
-.overview-desc {
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-  margin: 0;
-  max-width: 72ch;
-}
-
-.overview-features-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: 0.75rem;
-}
-
-.overview-feature-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.75rem 0.85rem;
-  background: rgba(8, 13, 26, 0.55);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  text-decoration: none;
-  color: inherit;
-  transition: border-color var(--trans-fast), background-color var(--trans-fast);
-}
-
-.overview-feature-item.is-link:hover {
-  border-color: rgba(56, 189, 248, 0.45);
-  background: rgba(15, 23, 42, 0.9);
-}
-
-.overview-feature-item strong {
-  font-size: 0.8rem;
-  color: var(--text-primary);
-}
-
-.overview-feature-item span {
-  font-size: 0.74rem;
-  color: var(--text-secondary);
-  line-height: 1.45;
-}
-
-.overview-faq-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.overview-faq-item {
-  background: rgba(8, 13, 26, 0.4);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 0.55rem 0.85rem;
-}
-
-.overview-faq-item summary {
-  cursor: pointer;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  list-style-position: inside;
-}
-
-.overview-faq-item p {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  margin: 0.45rem 0 0;
-  line-height: 1.5;
-  max-width: 80ch;
-}
-
-.overview-links-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.15rem;
-  padding-top: 0.25rem;
-  font-size: 0.76rem;
-}
-
-.overview-links-row a {
-  color: #38bdf8;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.overview-links-row a:hover {
-  text-decoration: underline;
-}
-
 .app-disclaimer-footer {
-  margin-top: 1.75rem;
+  margin-top: 2.5rem;
   padding: 1.5rem 1rem;
   border-top: 1px solid var(--border-subtle);
   text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem 1.25rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.78rem;
+}
+
+.footer-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color var(--trans-fast);
+}
+
+.footer-links a:hover {
+  color: #38bdf8;
+  text-decoration: underline;
 }
 
 .disclaimer-content p {

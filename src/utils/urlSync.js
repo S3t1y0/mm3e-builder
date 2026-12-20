@@ -41,6 +41,12 @@ const ROUTE_SEO_META = {
     canonical: `${SITE_ORIGIN}/roll20`,
     robots: INDEX_ROBOTS
   },
+  '/about': {
+    title: 'About & FAQ | Mutants & Masterminds 3e Character Builder',
+    description: 'Learn how to build Mutants & Masterminds 3e characters, calculate Power Points and PL caps, design power arrays and devices, and export sheets to PDF or Roll20.',
+    canonical: `${SITE_ORIGIN}/about`,
+    robots: INDEX_ROBOTS
+  },
   '/print-deluxe': {
     title: 'Print Deluxe PDF Sheet | MM3E Builder',
     description: DEFAULT_SEO_META.description,
@@ -172,6 +178,9 @@ function getTargetPathname(uiStore, builderStore) {
   if (activeTab === 'wizard') {
     return '/wizard';
   }
+  if (activeTab === 'about') {
+    return '/about';
+  }
 
   return '/';
 }
@@ -240,6 +249,8 @@ export function initUrlSync(uiStore, builderStore = null) {
   const tabQuery = searchParams.get('tab');
   if (pathname === '/wizard' || tabQuery === 'wizard') {
     uiStore.setActiveTab('wizard');
+  } else if (pathname === '/about' || tabQuery === 'about') {
+    uiStore.setActiveTab('about');
   } else if (pathname === '/' || pathname === '/sheet' || tabQuery === 'sheet') {
     uiStore.setActiveTab('sheet');
   }
@@ -271,6 +282,8 @@ export function initUrlSync(uiStore, builderStore = null) {
         // Restore tab
         if (currentPopPath === '/wizard') {
           uiStore.setActiveTab('wizard');
+        } else if (currentPopPath === '/about') {
+          uiStore.setActiveTab('about');
         } else {
           uiStore.setActiveTab('sheet');
         }
