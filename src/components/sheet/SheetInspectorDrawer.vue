@@ -935,7 +935,7 @@
               <div v-if="defKey !== 'TOUGHNESS'" class="ledger-row">
                 <span class="ledger-label">Purchased Ranks (1 PP/ea)</span>
                 <div class="ledger-val">
-                  <span v-if="isDefStaAbsent && defKey === 'FORTITUDE'" class="text-muted font-mono">Absent</span>
+                  <span v-if="isDefStaAbsent && defKey === 'FORTITUDE'" class="text-muted">Absent</span>
                   <div v-else class="stepper-actions">
                     <button
                       type="button"
@@ -996,11 +996,11 @@
               </div>
               <div v-if="heroStore.conditionModifiers.isDefenseless && (defKey === 'DODGE' || defKey === 'PARRY')" class="ledger-row is-penalty-row">
                 <span class="ledger-label">Defenseless Condition</span>
-                <span class="ledger-val font-mono text-crimson">Set to 0</span>
+                <span class="ledger-val text-crimson">Set to 0</span>
               </div>
               <div v-else-if="heroStore.conditionModifiers.isVulnerable && (defKey === 'DODGE' || defKey === 'PARRY')" class="ledger-row is-penalty-row">
                 <span class="ledger-label">Vulnerable Condition</span>
-                <span class="ledger-val font-mono text-amber">Halved</span>
+                <span class="ledger-val text-amber">Halved</span>
               </div>
               <div v-if="heroStore.conditionModifiers.isProne && (defKey === 'DODGE' || defKey === 'PARRY')" class="ledger-row" :class="defKey === 'DODGE' ? 'has-bonus' : 'is-penalty-row'">
                 <span class="ledger-label">Prone Condition</span>
@@ -1243,7 +1243,7 @@
             <div class="dndb-stat-ledger">
               <div class="ledger-row is-total-row">
                 <span class="ledger-label">Category</span>
-                <span class="ledger-val text-amber font-mono">{{ advCategory }}</span>
+                <span class="ledger-val text-amber">{{ advCategory }}</span>
               </div>
               <div class="ledger-row">
                 <span class="ledger-label">Total Cost</span>
@@ -1324,7 +1324,7 @@
             <div class="dndb-stat-ledger">
               <div class="ledger-row is-total-row">
                 <span class="ledger-label">Category</span>
-                <span class="ledger-val text-emerald font-mono">{{ (data.category || data.type || 'Equipment').toUpperCase() }}</span>
+                <span class="ledger-val text-emerald">{{ (data.category || data.type || 'Equipment').replace(/\b\w/g, c => c.toUpperCase()) }}</span>
               </div>
               <div class="ledger-row">
                 <span class="ledger-label">Equipment Cost</span>
@@ -1486,7 +1486,7 @@
                 <div class="degree-card deg-first">
                   <div class="deg-header">
                     <span class="deg-pill">1st Degree Failure</span>
-                    <span class="deg-math font-mono">Missed DC by 1 to 5</span>
+                    <span class="deg-math">Missed DC by 1 to 5</span>
                   </div>
                   <p class="deg-effect">
                     <strong>Damage Penalty:</strong> -1 cumulative circumstance penalty to future Toughness checks against Damage.
@@ -1496,7 +1496,7 @@
                 <div class="degree-card deg-second">
                   <div class="deg-header">
                     <span class="deg-pill">2nd Degree Failure</span>
-                    <span class="deg-math font-mono">Missed DC by 6 to 10</span>
+                    <span class="deg-math">Missed DC by 6 to 10</span>
                   </div>
                   <p class="deg-effect">
                     <strong>Dazed:</strong> Limited to a free action and a single standard action per turn, plus -1 Toughness penalty.
@@ -1506,7 +1506,7 @@
                 <div class="degree-card deg-third">
                   <div class="deg-header">
                     <span class="deg-pill">3rd Degree Failure</span>
-                    <span class="deg-math font-mono">Missed DC by 11 to 15</span>
+                    <span class="deg-math">Missed DC by 11 to 15</span>
                   </div>
                   <p class="deg-effect">
                     <strong>Staggered:</strong> Limited to a standard action, cannot move and attack, and second Staggered result causes Incapacitated!
@@ -1516,7 +1516,7 @@
                 <div class="degree-card deg-fourth">
                   <div class="deg-header">
                     <span class="deg-pill">4th Degree Failure</span>
-                    <span class="deg-math font-mono">Missed DC by 16+</span>
+                    <span class="deg-math">Missed DC by 16+</span>
                   </div>
                   <p class="deg-effect">
                     <strong>Incapacitated:</strong> Defenseless, Stunned, and Unaware. The target is out of the fight!
@@ -2428,7 +2428,7 @@ function rollAttackCheck() {
   top: 0;
   right: 0;
   bottom: 0;
-  width: 440px;
+  width: 520px;
   max-width: 92vw;
   background: #0f172a;
   border-left: 1px solid rgba(255, 255, 255, 0.1);
@@ -2507,7 +2507,7 @@ function rollAttackCheck() {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -2569,11 +2569,11 @@ function rollAttackCheck() {
 }
 
 .is-ability-title .drawer-main-title {
-  font-size: 1.15rem;
+  font-size: 1.3rem;
 }
 
 .drawer-main-title {
-  font-size: 1rem;
+  font-size: 1.25rem;
   font-weight: 800;
   color: #f8fafc;
   margin: 0;
@@ -2584,7 +2584,7 @@ function rollAttackCheck() {
 }
 
 .drawer-sub-title {
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   color: #94a3b8;
   text-transform: capitalize;
 }
@@ -2672,20 +2672,20 @@ function rollAttackCheck() {
 }
 
 .ledger-label {
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: #f1f5f9;
   letter-spacing: -0.01em;
 }
 
 .ledger-sub {
-  font-size: 0.68rem;
+  font-size: 0.8rem;
   color: #94a3b8;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 .ledger-val {
-  font-size: 1rem;
+  font-size: 0.94rem;
   font-weight: 800;
   display: flex;
   align-items: center;
@@ -2699,8 +2699,8 @@ function rollAttackCheck() {
 }
 
 .ledger-row-status .btn-absent-toggle {
-  padding: 0.25rem 0.55rem;
-  font-size: 0.72rem;
+  padding: 0.28rem 0.6rem;
+  font-size: 0.8rem;
 }
 
 /* Red / Coral Accent Divider Line (D&D Beyond signature) */
@@ -2765,8 +2765,8 @@ function rollAttackCheck() {
 }
 
 .editorial-overview {
-  font-size: 0.86rem;
-  line-height: 1.65;
+  font-size: 0.9rem;
+  line-height: 1.6;
   color: #cbd5e1;
   margin: 0;
   border-left: 3px solid rgba(56, 189, 248, 0.45);
@@ -2782,7 +2782,7 @@ function rollAttackCheck() {
 }
 
 .editorial-heading {
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   font-weight: 800;
   color: #f8fafc;
   margin: 0;
@@ -2797,9 +2797,9 @@ function rollAttackCheck() {
 }
 
 .editorial-prose {
-  font-size: 0.83rem;
+  font-size: 0.88rem;
   line-height: 1.55;
-  color: #94a3b8;
+  color: #cbd5e1;
   margin: 0;
 }
 
@@ -2838,7 +2838,7 @@ function rollAttackCheck() {
 }
 
 .sub-card-badge {
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 800;
   padding: 0.15rem 0.45rem;
   border-radius: 4px;
@@ -2857,9 +2857,9 @@ function rollAttackCheck() {
 }
 
 .sub-card-prose {
-  font-size: 0.78rem;
-  line-height: 1.45;
-  color: #94a3b8;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #cbd5e1;
   margin: 0;
 }
 
@@ -2882,16 +2882,16 @@ function rollAttackCheck() {
 }
 
 .skill-header-ab-tag {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 800;
-  padding: 0.08rem 0.35rem;
+  padding: 0.1rem 0.4rem;
   border-radius: 3px;
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
 
 .skill-header-cat-tag {
-  font-size: 0.68rem;
+  font-size: 0.8rem;
   color: #94a3b8;
   font-weight: 600;
 }
@@ -2900,9 +2900,9 @@ function rollAttackCheck() {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 800;
-  padding: 0.2rem 0.55rem;
+  padding: 0.22rem 0.6rem;
   border-radius: 4px;
 }
 
@@ -2930,18 +2930,18 @@ function rollAttackCheck() {
 .skill-dc-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.8rem;
+  font-size: 0.86rem;
   text-align: left;
 }
 
 .skill-dc-table th {
-  padding: 0.45rem 0.65rem;
+  padding: 0.48rem 0.65rem;
   background: rgba(255, 255, 255, 0.03);
   color: #94a3b8;
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   white-space: nowrap;
 }
@@ -2975,11 +2975,11 @@ function rollAttackCheck() {
 
 .skill-dc-table .col-example {
   color: #cbd5e1;
-  font-size: 0.76rem;
+  font-size: 0.84rem;
 }
 
 .skill-dc-badge {
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 800;
   color: #f59e0b;
   background: rgba(245, 158, 11, 0.12);
@@ -3003,9 +3003,9 @@ function rollAttackCheck() {
   display: inline-flex;
   align-items: center;
   gap: 0.28rem;
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  padding: 0.18rem 0.5rem;
+  padding: 0.2rem 0.55rem;
   border-radius: 4px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -3081,18 +3081,16 @@ function rollAttackCheck() {
 
 .skill-lock-callout .callout-title {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.86rem;
   font-weight: 800;
   color: #fca5a5;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .skill-lock-callout .callout-text {
-  font-size: 0.75rem;
+  font-size: 0.84rem;
   color: #cbd5e1;
   margin: 0.2rem 0 0;
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 .callout-bypass-action {
@@ -3106,9 +3104,9 @@ function rollAttackCheck() {
   background: rgba(239, 68, 68, 0.2);
   border: 1px solid rgba(239, 68, 68, 0.5);
   color: #fecaca;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  padding: 0.32rem 0.65rem;
+  padding: 0.35rem 0.7rem;
   border-radius: 4px;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -3141,9 +3139,9 @@ function rollAttackCheck() {
 /* Attitude Badges */
 .attitude-badge {
   display: inline-block;
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   font-weight: 800;
-  padding: 0.12rem 0.45rem;
+  padding: 0.15rem 0.5rem;
   border-radius: 3px;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -3190,11 +3188,11 @@ function rollAttackCheck() {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.35rem 0.55rem;
+  padding: 0.38rem 0.6rem;
   border-radius: 4px;
   background: rgba(0, 0, 0, 0.25);
   border: 1px solid rgba(255, 255, 255, 0.05);
-  font-size: 0.75rem;
+  font-size: 0.84rem;
   color: #94a3b8;
   transition: all 0.15s ease;
 }
@@ -3214,7 +3212,7 @@ function rollAttackCheck() {
 
 .synergy-adv-chip .adv-chip-rank {
   margin-left: auto;
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   font-weight: 800;
   color: #34d399;
 }
@@ -3230,11 +3228,11 @@ function rollAttackCheck() {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.45rem 0.85rem;
+  padding: 0.48rem 0.9rem;
   background: rgba(239, 68, 68, 0.12);
   border: 1px solid rgba(239, 68, 68, 0.3);
   color: #f87171;
-  font-size: 0.75rem;
+  font-size: 0.82rem;
   font-weight: 700;
   border-radius: 6px;
   cursor: pointer;
@@ -3276,10 +3274,10 @@ function rollAttackCheck() {
 }
 
 .bm-note {
-  font-size: 0.72rem;
-  color: #64748b;
+  font-size: 0.8rem;
+  color: #94a3b8;
   margin: 0.2rem 0 0;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 /* Stat Bar */
@@ -3303,10 +3301,10 @@ function rollAttackCheck() {
 }
 
 .cell-label {
-  font-size: 0.6rem;
+  font-size: 0.78rem;
   font-weight: 800;
-  color: #64748b;
-  letter-spacing: 0.05em;
+  color: #94a3b8;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
@@ -3338,23 +3336,21 @@ function rollAttackCheck() {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   font-weight: 800;
-  color: #94a3b8;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  color: #cbd5e1;
   margin: 0;
 }
 
 .rules-prose {
-  font-size: 0.84rem;
-  line-height: 1.5;
+  font-size: 0.89rem;
+  line-height: 1.55;
   color: #cbd5e1;
   margin: 0;
 }
 
 .rules-prose.sub-notes {
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   color: #94a3b8;
 }
 
@@ -3382,9 +3378,9 @@ function rollAttackCheck() {
 }
 
 .mod-tag {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 800;
-  padding: 0.1rem 0.35rem;
+  padding: 0.1rem 0.4rem;
   border-radius: 3px;
   text-transform: uppercase;
 }
@@ -3400,17 +3396,17 @@ function rollAttackCheck() {
 }
 
 .mod-name {
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   color: #f1f5f9;
 }
 
 .mod-rank {
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   color: #94a3b8;
 }
 
 .mod-cost {
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: #38bdf8;
 }
@@ -3420,9 +3416,9 @@ function rollAttackCheck() {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.25rem 0.55rem;
+  padding: 0.32rem 0.65rem;
   border-radius: 4px;
-  font-size: 0.75rem;
+  font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -3444,7 +3440,7 @@ function rollAttackCheck() {
 .eq-status-cycler-btn.status-stored {
   background: rgba(51, 65, 85, 0.2);
   border-color: rgba(51, 65, 85, 0.4);
-  color: #64748b;
+  color: #94a3b8;
 }
 
 .status-dot {
@@ -3472,9 +3468,9 @@ function rollAttackCheck() {
 }
 
 .w-label {
-  font-size: 0.6rem;
+  font-size: 0.78rem;
   font-weight: 800;
-  color: #64748b;
+  color: #94a3b8;
   text-transform: uppercase;
 }
 
@@ -3550,14 +3546,14 @@ function rollAttackCheck() {
 }
 
 .formula-label {
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   font-weight: 800;
-  color: #64748b;
+  color: #94a3b8;
   text-transform: uppercase;
 }
 
 .formula-sub {
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   color: #94a3b8;
 }
 
@@ -3573,7 +3569,7 @@ function rollAttackCheck() {
   border-radius: 5px;
   background: rgba(0, 0, 0, 0.25);
   border: 1px solid rgba(255, 255, 255, 0.05);
-  border-left: 3px solid #64748b;
+  border-left: 3px solid #94a3b8;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -3591,21 +3587,21 @@ function rollAttackCheck() {
 }
 
 .deg-pill {
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 800;
   color: #f1f5f9;
 }
 
 .deg-math {
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   color: #94a3b8;
 }
 
 .deg-effect {
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   color: #cbd5e1;
   margin: 0;
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 /* Action Buttons Strip */
@@ -3622,9 +3618,9 @@ function rollAttackCheck() {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: 0.6rem 0.9rem;
+  padding: 0.65rem 0.9rem;
   border-radius: 5px;
-  font-size: 0.8rem;
+  font-size: 0.86rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -3672,9 +3668,9 @@ function rollAttackCheck() {
 
 .descriptor-pill,
 .trait-pill {
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  padding: 0.12rem 0.45rem;
+  padding: 0.18rem 0.5rem;
   border-radius: 3px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -3688,8 +3684,8 @@ function rollAttackCheck() {
 }
 
 .spec-example-chip {
-  font-size: 0.72rem;
-  padding: 0.2rem 0.45rem;
+  font-size: 0.8rem;
+  padding: 0.22rem 0.5rem;
   border-radius: 4px;
   background: rgba(245, 158, 11, 0.1);
   border: 1px solid rgba(245, 158, 11, 0.25);
@@ -3715,7 +3711,7 @@ function rollAttackCheck() {
 }
 
 .stepper-label {
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--text-muted);
   text-transform: uppercase;
@@ -3777,7 +3773,14 @@ function rollAttackCheck() {
     min-height: 44px;
   }
 
-  .btn-absent-toggle {
+  .btn-absent-toggle,
+  .eq-status-cycler-btn,
+  .w-roll-chip,
+  .attack-check-roll-btn,
+  .btn-callout-bypass,
+  .btn-delete-spec-drawer,
+  .btn-drawer-roll,
+  .btn-drawer-action {
     min-height: 44px;
     padding: 0.5rem 0.85rem;
   }
@@ -3800,12 +3803,12 @@ function rollAttackCheck() {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.45rem 0.85rem;
+  padding: 0.5rem 0.9rem;
   background: var(--accent-primary);
   border: 1px solid var(--accent-secondary);
   border-radius: 5px;
   color: #fff;
-  font-size: 0.78rem;
+  font-size: 0.86rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -3832,7 +3835,7 @@ function rollAttackCheck() {
   background: rgba(239, 68, 68, 0.08);
   border: 1px solid rgba(239, 68, 68, 0.25);
   color: #fca5a5;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 700;
   padding: 0.35rem 0.65rem;
   border-radius: 4px;
@@ -3852,10 +3855,10 @@ function rollAttackCheck() {
 }
 
 .absent-warning-text {
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   color: #fca5a5;
   margin-top: 0.35rem;
-  line-height: 1.35;
+  line-height: 1.45;
 }
 
 .derived-stats-grid {
@@ -3865,20 +3868,20 @@ function rollAttackCheck() {
 }
 
 .derived-k {
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
 }
 
 .derived-chip {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  padding: 0.2rem 0.55rem;
+  padding: 0.22rem 0.6rem;
   border-radius: 4px;
 }
 
@@ -3908,7 +3911,7 @@ function rollAttackCheck() {
 }
 
 .lift-label {
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   color: var(--text-secondary);
 }
 
@@ -3924,12 +3927,12 @@ function rollAttackCheck() {
 }
 
 .total-dc-pill {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 800;
   color: #fbbf24;
   background: rgba(245, 158, 11, 0.15);
   border: 1px solid rgba(245, 158, 11, 0.35);
-  padding: 0.1rem 0.35rem;
+  padding: 0.12rem 0.42rem;
   border-radius: 3px;
   margin-left: 0.4rem;
   letter-spacing: 0.02em;
@@ -3970,10 +3973,8 @@ function rollAttackCheck() {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.75rem;
+  font-size: 0.84rem;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .def-pl-audit-card.cap-legal .audit-title-wrap {
@@ -3985,9 +3986,9 @@ function rollAttackCheck() {
 }
 
 .audit-status-badge {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 800;
-  padding: 0.1rem 0.4rem;
+  padding: 0.12rem 0.45rem;
   border-radius: 3px;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -4017,11 +4018,11 @@ function rollAttackCheck() {
   align-items: center;
   justify-content: space-between;
   gap: 0.35rem;
-  padding: 0.35rem 0.5rem;
+  padding: 0.4rem 0.55rem;
   background: rgba(0, 0, 0, 0.32);
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 4px;
-  font-size: 0.77rem;
+  font-size: 0.84rem;
 }
 
 .audit-pair-row.pair-exceeded {
@@ -4042,7 +4043,7 @@ function rollAttackCheck() {
 }
 
 .pair-eq {
-  color: #64748b;
+  color: #94a3b8;
   font-weight: 600;
 }
 
@@ -4057,13 +4058,13 @@ function rollAttackCheck() {
 
 .pair-cap {
   color: #94a3b8;
-  font-size: 0.76rem;
+  font-size: 0.8rem;
 }
 
 .pair-mini-badge {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 800;
-  padding: 0.12rem 0.45rem;
+  padding: 0.14rem 0.48rem;
   border-radius: 3px;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -4084,7 +4085,7 @@ function rollAttackCheck() {
 }
 
 .audit-note-text {
-  font-size: 0.76rem;
+  font-size: 0.84rem;
   color: #cbd5e1;
   margin: 0;
   line-height: 1.5;
@@ -4131,7 +4132,7 @@ function rollAttackCheck() {
 }
 
 .mini-card-label {
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   font-weight: 800;
   color: #94a3b8;
   text-transform: uppercase;
@@ -4139,15 +4140,15 @@ function rollAttackCheck() {
 }
 
 .mini-card-val {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 800;
 }
 
 .mini-card-desc {
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   color: #cbd5e1;
   margin: 0;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .injury-counter-wrap {

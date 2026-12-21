@@ -389,11 +389,12 @@ export function getEffectConfigDetails(eff) {
     return {
       type: 'illusion',
       title: 'Sensory Impressions Affected',
-      badge: `${senses.length} Senses (${eff.baseCost || senses.length} PP/R)`,
+      badge: `${senses.length} ${senses.length === 1 ? 'Sense' : 'Senses'} (${eff.baseCost || senses.length} PP/R)`,
       quickText: senses.join(', '),
+      summaryNote: 'Creates false impressions perceived by the selected senses; Insight resists on interaction.',
       items: senses.map(s => ({
         name: s,
-        desc: `Projects holographic sensations affecting ${s} perception.`,
+        desc: '',
         icon: String(s).toLowerCase().includes('aud') ? 'ri-volume-up-line' : 'ri-eye-line'
       }))
     };

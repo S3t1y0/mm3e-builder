@@ -79,15 +79,15 @@
         <!-- BUDGET OVERVIEW CARD -->
         <div class="card mb-3" style="padding: 1.15rem;">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
-            <div style="font-size: 0.75rem; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em;">
+            <div style="font-size: 0.84rem; font-weight: 800; color: var(--text-secondary);">
               Power Point Budget
             </div>
-            <span class="badge badge-primary tabular-nums" style="font-size: 0.7rem;">PL {{ heroStore.character.powerLevel }}</span>
+            <span class="badge badge-primary tabular-nums" style="font-size: 0.76rem;">PL {{ heroStore.character.powerLevel }}</span>
           </div>
 
           <!-- PP PROGRESS BAR -->
           <div style="margin-bottom: 0.5rem;">
-            <div style="display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 700; margin-bottom: 0.35rem;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.35rem;">
               <span style="color: var(--text-secondary);">PP Spent</span>
               <span class="tabular-nums" :style="{ color: heroStore.remainingPP < 0 ? '#ef4444' : '#fff' }">
                 {{ heroStore.totalSpentPP }} / {{ heroStore.totalBudgetPP }} PP
@@ -104,7 +104,7 @@
             </div>
           </div>
 
-          <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-secondary); padding-top: 0.35rem;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-secondary); padding-top: 0.35rem;">
             <span>Remaining:</span>
             <strong class="tabular-nums" :style="{ color: heroStore.remainingPP < 0 ? '#ef4444' : '#10b981' }">
               {{ heroStore.remainingPP }} PP
@@ -114,10 +114,10 @@
 
         <!-- PP ALLOCATION CHIPS -->
         <div class="card mb-3" style="padding: 1rem;">
-          <div style="font-size: 0.75rem; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.65rem;">
+          <div style="font-size: 0.84rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 0.65rem;">
             Point Allocation by Category
           </div>
-          <div style="display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.78rem;">
+          <div style="display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.86rem;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
               <span style="color: #60a5fa;">Abilities</span>
               <strong class="tabular-nums" style="color: #fff;">{{ heroStore.abilitiesCost }} PP</strong>
@@ -143,10 +143,10 @@
 
         <!-- STEP STRATEGY ADVICE -->
         <div class="card" style="padding: 1rem; border-color: rgba(59, 130, 246, 0.3); background: rgba(59, 130, 246, 0.04);">
-          <div style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; font-weight: 800; color: #60a5fa; margin-bottom: 0.5rem;">
+          <div style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; font-weight: 800; color: #60a5fa; margin-bottom: 0.5rem;">
             <i class="ri-lightbulb-line"></i> Advisor Tip: {{ activeStepInfo.title }}
           </div>
-          <p style="font-size: 0.76rem; color: var(--text-secondary); line-height: 1.55; margin: 0;">
+          <p style="font-size: 0.86rem; color: var(--text-secondary); line-height: 1.55; margin: 0;">
             {{ activeStepInfo.tip }}
           </p>
         </div>

@@ -435,10 +435,10 @@ const budgetPercentages = computed(() => {
 }
 
 .inspector-badge-label {
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--text-muted, #94a3b8);
 }
 
@@ -463,10 +463,10 @@ const budgetPercentages = computed(() => {
 }
 
 .structure-caption {
-  font-size: 0.74rem;
+  font-size: 0.84rem;
   color: var(--text-secondary, #cbd5e1);
   margin-top: 0.2rem;
-  line-height: 1.35;
+  line-height: 1.45;
   word-break: break-word;
 }
 
@@ -489,35 +489,31 @@ const budgetPercentages = computed(() => {
 }
 
 .section-title-text {
-  font-size: 0.74rem;
+  font-size: 0.85rem;
   font-weight: 800;
-  text-transform: uppercase;
   color: var(--text-secondary, #cbd5e1);
-  letter-spacing: 0.05em;
 }
 
 /* Zone 2: Formula Ledger */
 .ledger-table {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.4rem;
 }
 
 .ledger-row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 0.5rem;
-  font-size: 0.75rem;
+  font-size: 0.84rem;
 }
 
 .ledger-label {
   color: var(--text-secondary, #cbd5e1);
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.35;
 }
 
 .ledger-val {
@@ -534,7 +530,7 @@ const budgetPercentages = computed(() => {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   padding-left: 0.5rem;
   color: var(--text-muted, #94a3b8);
 }
@@ -559,9 +555,9 @@ const budgetPercentages = computed(() => {
 .primary-badge {
   color: var(--accent-primary, #38bdf8);
   font-weight: 800;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   margin-left: 0.3rem;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
 }
 
 .discount-row .discount {
@@ -575,22 +571,22 @@ const budgetPercentages = computed(() => {
 }
 
 .total-row {
-  font-size: 0.82rem;
-  padding-top: 0.15rem;
+  font-size: 0.9rem;
+  padding-top: 0.2rem;
 }
 
 .total-row .highlight {
   color: var(--accent-primary, #38bdf8);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 900;
 }
 
 /* Zone 3: Character Budget & Segmented Distribution */
 .hero-pl-tag {
   margin-left: auto;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 800;
-  padding: 0.1rem 0.4rem;
+  padding: 0.12rem 0.45rem;
   background: rgba(0, 111, 184, 0.2);
   border: 1px solid rgba(0, 111, 184, 0.4);
   border-radius: var(--radius-xs, 4px);
@@ -612,11 +608,11 @@ const budgetPercentages = computed(() => {
 }
 
 .budget-sub-label {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   color: var(--text-muted, #94a3b8);
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
 }
 
 .budget-figures {
@@ -650,16 +646,16 @@ const budgetPercentages = computed(() => {
 }
 
 .num-unit {
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--text-muted, #94a3b8);
   margin-left: 0.1rem;
 }
 
 .budget-status-pill {
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: 800;
-  padding: 0.22rem 0.55rem;
+  padding: 0.24rem 0.55rem;
   border-radius: var(--radius-xs, 4px);
   display: inline-flex;
   align-items: center;
@@ -725,7 +721,7 @@ const budgetPercentages = computed(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   padding-top: 0.15rem;
 }
 
@@ -751,7 +747,7 @@ const budgetPercentages = computed(() => {
 }
 
 .delta-prev {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 500;
   color: var(--text-muted, #94a3b8);
   margin-left: 0.2rem;
@@ -761,8 +757,8 @@ const budgetPercentages = computed(() => {
 .allocation-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.3rem 0.6rem;
-  padding-top: 0.3rem;
+  gap: 0.35rem 0.6rem;
+  padding-top: 0.35rem;
   border-top: 1px dashed var(--border-subtle, rgba(255, 255, 255, 0.06));
 }
 
@@ -770,7 +766,7 @@ const budgetPercentages = computed(() => {
   display: flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.7rem;
+  font-size: 0.8rem;
 }
 
 .alloc-dot {
@@ -814,7 +810,7 @@ const budgetPercentages = computed(() => {
 }
 
 .alloc-sub {
-  font-size: 0.63rem;
+  font-size: 0.75rem;
   color: var(--text-muted, #94a3b8);
   font-weight: 500;
 }
@@ -834,16 +830,16 @@ const budgetPercentages = computed(() => {
   background: rgba(56, 189, 248, 0.08);
   border: 1px solid rgba(56, 189, 248, 0.2);
   border-radius: var(--radius-xs, 4px);
-  padding: 0.2rem 0.5rem;
-  font-size: 0.7rem;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.8rem;
 }
 
 .target-indicator-label {
   color: var(--text-muted, #94a3b8);
   font-weight: 600;
   text-transform: uppercase;
-  font-size: 0.62rem;
-  letter-spacing: 0.04em;
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
 }
 
 .target-indicator-name {
@@ -856,9 +852,9 @@ const budgetPercentages = computed(() => {
 
 .inline-pl-badge {
   margin-left: auto;
-  font-size: 0.68rem;
+  font-size: 0.76rem;
   font-weight: 800;
-  padding: 0.12rem 0.45rem;
+  padding: 0.14rem 0.48rem;
   border-radius: var(--radius-xs, 4px);
   display: inline-flex;
   align-items: center;
@@ -909,21 +905,21 @@ const budgetPercentages = computed(() => {
 }
 
 .tile-label {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--text-muted, #94a3b8);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
 }
 
 .tile-mod-tag {
-  font-size: 0.58rem;
+  font-size: 0.72rem;
   font-weight: 800;
   color: #38bdf8;
   background: rgba(56, 189, 248, 0.12);
   border: 1px solid rgba(56, 189, 248, 0.28);
   border-radius: 3px;
-  padding: 0.05rem 0.28rem;
+  padding: 0.08rem 0.32rem;
   line-height: 1.1;
   text-transform: uppercase;
   letter-spacing: 0.02em;
@@ -935,7 +931,7 @@ const budgetPercentages = computed(() => {
 }
 
 .tile-val {
-  font-size: 0.76rem;
+  font-size: 0.86rem;
   font-weight: 800;
   color: var(--text-primary, #fff);
   white-space: nowrap;
@@ -948,7 +944,7 @@ const budgetPercentages = computed(() => {
 }
 
 .combat-tile.dc-tile .tile-val {
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   color: var(--accent-primary, #38bdf8);
 }
 
@@ -977,14 +973,14 @@ const budgetPercentages = computed(() => {
 }
 
 .alert-title {
-  font-size: 0.74rem;
+  font-size: 0.84rem;
   font-weight: 800;
   color: #f87171;
 }
 
 .alert-msg {
-  font-size: 0.68rem;
+  font-size: 0.8rem;
   color: #fca5a5;
-  line-height: 1.3;
+  line-height: 1.4;
 }
 </style>

@@ -1048,7 +1048,7 @@ function handleSave() {
 .workspace-main-content {
   flex: 1;
   display: grid;
-  grid-template-columns: 310px minmax(0, 1fr) 315px;
+  grid-template-columns: 320px minmax(0, 1fr) 340px;
   gap: 1.15rem;
   padding: 0.85rem 1.15rem;
   box-sizing: border-box;
@@ -1058,7 +1058,7 @@ function handleSave() {
 
 @media (max-width: 1200px) {
   .workspace-main-content {
-    grid-template-columns: 290px minmax(0, 1fr) 280px;
+    grid-template-columns: 300px minmax(0, 1fr) 300px;
     gap: 0.85rem;
     padding: 0.65rem;
   }
@@ -1115,10 +1115,8 @@ function handleSave() {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--text-muted);
   padding: 0 0.2rem;
 }
@@ -1127,8 +1125,8 @@ function handleSave() {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  padding: 0.2rem 0.45rem;
-  font-size: 0.68rem;
+  padding: 0.22rem 0.5rem;
+  font-size: 0.78rem;
   font-weight: 700;
   background: rgba(0, 111, 184, 0.12);
   border: 1px solid rgba(0, 111, 184, 0.25);
@@ -1242,7 +1240,7 @@ function handleSave() {
 }
 
 .rail-item-title {
-  font-size: 0.78rem;
+  font-size: 0.86rem;
   font-weight: 800;
   color: var(--text-primary);
   white-space: nowrap;
@@ -1253,14 +1251,14 @@ function handleSave() {
 }
 
 .rail-item-cost-badge {
-  font-size: 0.67rem;
+  font-size: 0.78rem;
   font-weight: 800;
   color: var(--accent-secondary);
   font-family: var(--font-mono);
   white-space: nowrap;
   flex-shrink: 0;
   background: rgba(56, 189, 248, 0.08);
-  padding: 0.08rem 0.32rem;
+  padding: 0.08rem 0.35rem;
   border-radius: 3px;
   border: 1px solid rgba(56, 189, 248, 0.2);
 }
@@ -1274,7 +1272,7 @@ function handleSave() {
 }
 
 .rail-item-subtitle {
-  font-size: 0.67rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -1380,8 +1378,8 @@ function handleSave() {
   border: 1px dashed var(--border-subtle);
   border-radius: var(--radius-xs);
   color: var(--text-muted);
-  font-size: 0.7rem;
-  line-height: 1.35;
+  font-size: 0.8rem;
+  line-height: 1.45;
   cursor: pointer;
   transition: all var(--trans-fast);
 }
@@ -1406,7 +1404,7 @@ function handleSave() {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 800;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--border-subtle);
@@ -1466,13 +1464,13 @@ function handleSave() {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   color: #fbbf24;
 }
 
 .btn-rail-harmonize {
-  padding: 0.2rem 0.45rem;
-  font-size: 0.68rem;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.78rem;
   font-weight: 800;
   background: #f59e0b;
   border: none;
@@ -1641,7 +1639,7 @@ function handleSave() {
 }
 
 .power-hero-name-input::placeholder {
-  color: #64748b;
+  color: #94a3b8;
   font-weight: 500;
   font-size: 0.95rem;
 }
@@ -1649,7 +1647,7 @@ function handleSave() {
 .power-hero-edit-indicator {
   position: absolute;
   right: 0.75rem;
-  color: #64748b;
+  color: #94a3b8;
   font-size: 0.95rem;
   pointer-events: none;
   transition: color 0.15s ease;

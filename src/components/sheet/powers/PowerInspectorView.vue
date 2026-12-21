@@ -4,7 +4,7 @@
     <div class="dndb-stat-ledger">
       <div class="ledger-row is-total-row">
         <span class="ledger-label">Structure</span>
-        <span class="ledger-val text-cyan font-mono">{{ structureLabel }}</span>
+        <span class="ledger-val text-cyan">{{ structureLabel }}</span>
       </div>
       <div class="ledger-row">
         <span class="ledger-label">Total Cost</span>
@@ -26,15 +26,15 @@
       </div>
       <div class="ledger-row">
         <span class="ledger-label">Action</span>
-        <span class="ledger-val font-mono">{{ focusedEffect.action || 'Standard' }}</span>
+        <span class="ledger-val">{{ focusedEffect.action || 'Standard' }}</span>
       </div>
       <div class="ledger-row">
         <span class="ledger-label">Range</span>
-        <span class="ledger-val font-mono">{{ formatRange(focusedEffect) }}</span>
+        <span class="ledger-val">{{ formatRange(focusedEffect) }}</span>
       </div>
       <div class="ledger-row">
         <span class="ledger-label">Duration</span>
-        <span class="ledger-val font-mono">{{ focusedEffect.duration || 'Instant' }}</span>
+        <span class="ledger-val">{{ focusedEffect.duration || 'Instant' }}</span>
       </div>
       <div v-if="focusedDC" class="ledger-row">
         <span class="ledger-label">Resistance</span>
@@ -42,7 +42,7 @@
       </div>
       <div v-if="livePower.activation && livePower.activation !== 'none'" class="ledger-row">
         <span class="ledger-label">Activation</span>
-        <span class="ledger-val font-mono text-amber">
+        <span class="ledger-val text-amber">
           {{ livePower.activation === 'move' ? 'Move Action (-1 PP)' : 'Standard Action (-2 PP)' }}
         </span>
       </div>
@@ -173,7 +173,15 @@
           <span class="config-title">{{ focusedConfig.title }}</span>
           <span v-if="focusedConfig.badge" class="config-badge">{{ focusedConfig.badge }}</span>
         </div>
-        <div class="config-items-list">
+        <template v-if="focusedConfig.type === 'illusion'">
+          <div class="config-chips-wrap">
+            <span v-for="(item, iIdx) in focusedConfig.items" :key="iIdx" class="meta-chip desc-chip">
+              {{ item.name }}
+            </span>
+          </div>
+          <p v-if="focusedConfig.summaryNote" class="config-summary-note">{{ focusedConfig.summaryNote }}</p>
+        </template>
+        <div v-else class="config-items-list">
           <div v-for="(item, iIdx) in focusedConfig.items" :key="iIdx" class="config-item-row">
             <strong>{{ item.name }}</strong>
             <span v-if="item.desc">{{ item.desc }}</span>
@@ -309,7 +317,17 @@
             <div class="config-header">
               <span class="config-title">{{ getEffectConfigDetails(le).title }}</span>
             </div>
-            <div class="config-items-list">
+            <template v-if="getEffectConfigDetails(le).type === 'illusion'">
+              <div class="config-chips-wrap">
+                <span v-for="(item, ciIdx) in getEffectConfigDetails(le).items" :key="ciIdx" class="meta-chip desc-chip">
+                  {{ item.name }}
+                </span>
+              </div>
+              <p v-if="getEffectConfigDetails(le).summaryNote" class="config-summary-note">
+                {{ getEffectConfigDetails(le).summaryNote }}
+              </p>
+            </template>
+            <div v-else class="config-items-list">
               <div v-for="(item, ciIdx) in getEffectConfigDetails(le).items" :key="ciIdx" class="config-item-row">
                 <strong>{{ item.name }}</strong>
                 <span v-if="item.desc">{{ item.desc }}</span>
@@ -607,7 +625,7 @@ function openInPowerStudio() {
 .power-inspector-view {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 1.15rem;
 }
 
 .dndb-stat-ledger {
@@ -637,13 +655,13 @@ function openInPowerStudio() {
 }
 
 .ledger-label {
-  font-size: 0.8rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: #f1f5f9;
 }
 
 .ledger-val {
-  font-size: 0.84rem;
+  font-size: 0.94rem;
   font-weight: 700;
   color: #e2e8f0;
   text-align: right;
@@ -657,8 +675,8 @@ function openInPowerStudio() {
   appearance: none;
   border: 1px solid rgba(148, 163, 184, 0.25);
   border-radius: 4px;
-  padding: 0.2rem 0.55rem;
-  font-size: 0.74rem;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
@@ -694,9 +712,9 @@ function openInPowerStudio() {
 }
 
 .meta-chip {
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  padding: 0.2rem 0.5rem;
+  padding: 0.25rem 0.55rem;
   border-radius: 4px;
   background: rgba(15, 23, 42, 0.75);
   border: 1px solid rgba(148, 163, 184, 0.18);
@@ -723,10 +741,8 @@ function openInPowerStudio() {
 
 .section-heading {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: #cbd5e1;
   display: inline-flex;
   align-items: center;
@@ -743,13 +759,13 @@ function openInPowerStudio() {
   border: 1px solid rgba(148, 163, 184, 0.22);
   border-radius: 4px;
   color: #94a3b8;
-  font-size: 0.71rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  padding: 0.18rem 0.5rem;
+  padding: 0.3rem 0.65rem;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 0.2rem;
+  gap: 0.25rem;
 }
 
 .btn-inline-toggle:hover {
@@ -768,8 +784,8 @@ function openInPowerStudio() {
   background: rgba(11, 17, 34, 0.85);
   border: 1px solid rgba(148, 163, 184, 0.22);
   border-radius: 4px;
-  padding: 0.28rem 0.6rem;
-  font-size: 0.76rem;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: #cbd5e1;
   cursor: pointer;
@@ -786,7 +802,7 @@ function openInPowerStudio() {
 
 .sub-pill-btn.offline {
   border-style: dashed;
-  color: #64748b;
+  color: #94a3b8;
 }
 
 .mini-dot {
@@ -799,33 +815,34 @@ function openInPowerStudio() {
 .mini-dot.off { background: #475569; }
 
 .shared-mods-line {
-  font-size: 0.75rem;
+  font-size: 0.84rem;
   color: #cbd5e1;
-  padding: 0.35rem 0.55rem;
+  padding: 0.4rem 0.65rem;
   background: rgba(11, 17, 34, 0.65);
   border-radius: 4px;
   border: 1px solid rgba(148, 163, 184, 0.12);
+  line-height: 1.5;
 }
 
 .effect-summary-strip {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.35rem 0;
+  padding: 0.4rem 0;
   border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-  font-size: 0.85rem;
+  font-size: 0.94rem;
   color: #f8fafc;
 }
 
 .config-block {
-  padding: 0.25rem 0;
+  padding: 0.35rem 0;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.4rem;
 }
 
 .config-block.is-compact {
-  margin-top: 0.1rem;
+  margin-top: 0.15rem;
 }
 
 .config-header {
@@ -833,7 +850,7 @@ function openInPowerStudio() {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  font-size: 0.74rem;
+  font-size: 0.82rem;
 }
 
 .config-title {
@@ -843,22 +860,35 @@ function openInPowerStudio() {
 
 .config-badge {
   color: #94a3b8;
-  font-size: 0.7rem;
+  font-size: 0.78rem;
+}
+
+.config-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.config-summary-note {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #cbd5e1;
+  line-height: 1.5;
 }
 
 .config-items-list {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.45rem;
 }
 
 .config-item-row {
   display: flex;
   flex-direction: column;
-  gap: 0.08rem;
-  font-size: 0.76rem;
+  gap: 0.12rem;
+  font-size: 0.86rem;
   color: #cbd5e1;
-  line-height: 1.35;
+  line-height: 1.5;
 }
 
 .config-item-row strong {
@@ -867,24 +897,22 @@ function openInPowerStudio() {
 
 .srd-rules-callout {
   margin: 0;
-  padding: 0.2rem 0;
-  font-size: 0.77rem;
-  color: #94a3b8;
-  line-height: 1.5;
+  padding: 0.25rem 0;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  line-height: 1.55;
 }
 
 /* Compact 1-line Modifier Rows (Flat Editorial) */
 .mod-group {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.25rem;
 }
 
 .mod-group-label {
-  font-size: 0.7rem;
+  font-size: 0.82rem;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .mod-group-label.is-extra { color: #34d399; }
@@ -907,16 +935,16 @@ function openInPowerStudio() {
   width: 100%;
   background: transparent;
   border: none;
-  padding: 0.42rem 0.15rem;
+  padding: 0.55rem 0.25rem;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.55rem;
   cursor: pointer;
   text-align: left;
   color: #e2e8f0;
-  font-size: 0.78rem;
-  line-height: 1.35;
+  font-size: 0.88rem;
+  line-height: 1.45;
 }
 
 .mod-row-trigger:hover {
@@ -948,7 +976,7 @@ function openInPowerStudio() {
 .mod-ranks {
   margin-left: 0.3rem;
   color: #94a3b8;
-  font-size: 0.72rem;
+  font-size: 0.82rem;
 }
 
 .mod-row-right {
@@ -959,7 +987,7 @@ function openInPowerStudio() {
 }
 
 .mod-cost {
-  font-size: 0.73rem;
+  font-size: 0.82rem;
   font-weight: 700;
 }
 
@@ -967,16 +995,16 @@ function openInPowerStudio() {
 .mod-row-item.is-flaw .mod-cost { color: #f87171; }
 
 .mod-chevron {
-  color: #64748b;
-  font-size: 0.9rem;
+  color: #94a3b8;
+  font-size: 1rem;
 }
 
 .mod-rule-body {
   margin: 0;
-  padding: 0 0.25rem 0.5rem 0.95rem;
-  font-size: 0.75rem;
-  color: #94a3b8;
-  line-height: 1.45;
+  padding: 0 0.25rem 0.6rem 0.95rem;
+  font-size: 0.86rem;
+  color: #cbd5e1;
+  line-height: 1.55;
 }
 
 /* Linked Effects (Flat Flow with Left Accent + Hairline Divider) */
@@ -1009,12 +1037,12 @@ function openInPowerStudio() {
 
 .linked-title {
   color: #f8fafc;
-  font-size: 0.85rem;
+  font-size: 0.94rem;
 }
 
 .linked-rank {
   color: #38bdf8;
-  font-size: 0.75rem;
+  font-size: 0.82rem;
   font-weight: 700;
 }
 
@@ -1023,7 +1051,7 @@ function openInPowerStudio() {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.35rem;
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   color: #94a3b8;
 }
 
@@ -1034,8 +1062,8 @@ function openInPowerStudio() {
 
 .linked-rules-btn {
   margin-left: auto;
-  font-size: 0.68rem;
-  padding: 0.12rem 0.42rem;
+  font-size: 0.78rem;
+  padding: 0.22rem 0.55rem;
 }
 
 /* Actions Footer */
@@ -1052,9 +1080,9 @@ function openInPowerStudio() {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: 0.6rem 0.85rem;
+  padding: 0.65rem 0.9rem;
   border-radius: 5px;
-  font-size: 0.8rem;
+  font-size: 0.86rem;
   font-weight: 700;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -1081,5 +1109,16 @@ function openInPowerStudio() {
 .btn-drawer-action.btn-edit-studio:hover {
   background: rgba(245, 158, 11, 0.28);
   border-color: #fbbf24;
+}
+
+@media (pointer: coarse) {
+  .btn-inline-toggle,
+  .mod-row-trigger,
+  .linked-rules-btn,
+  .status-toggle-chip,
+  .sub-pill-btn,
+  .btn-drawer-action {
+    min-height: 44px;
+  }
 }
 </style>
