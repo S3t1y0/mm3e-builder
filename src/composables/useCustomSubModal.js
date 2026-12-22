@@ -264,11 +264,24 @@ export function useCustomSubModalHost(props, cfg, updateConfig) {
         props.effect.config.selectedSenses.push(itemId);
       }
     } else if (base === 'Enhanced Trait') {
-      if (!Array.isArray(props.effect.config.selectedTraits)) props.effect.config.selectedTraits = [];
-      if (!props.effect.config.selectedTraits.includes(customObj.name)) {
-        props.effect.config.selectedTraits.push(customObj.name);
+      const cat = customObj.category || props.effect.config.traitCategory || 'abilities';
+      if (!Array.isArray(props.effect.config.traitEntries)) {
+        props.effect.config.traitEntries = [];
       }
-      props.effect.config.traitName = customObj.name;
+      if (editingCustomId.value) {
+        const idx = props.effect.config.traitEntries.findIndex(e => e.name === customObj.name || e.id === editingCustomId.value);
+        if (idx !== -1) {
+          props.effect.config.traitEntries[idx] = {
+            ...props.effect.config.traitEntries[idx],
+            category: cat,
+            name: customObj.name
+          };
+        }
+      } else if (!props.effect.config.traitEntries.some(e => e.category === cat && e.name === customObj.name)) {
+        props.effect.config.traitEntries.push({ category: cat, name: customObj.name, ranks: 1 });
+      }
+      props.effect.config.selectedTraits = props.effect.config.traitEntries.map(e => e.name);
+      props.effect.config.traitName = props.effect.config.selectedTraits[0] || customObj.name;
     }
 
     updateConfig();
@@ -331,7 +344,16 @@ export function useCustomSubModalHost(props, cfg, updateConfig) {
     if (item) {
       props.effect.config.customItems = props.effect.config.customItems.filter(c => c.id !== item.id);
     }
-    if (Array.isArray(props.effect?.config?.selectedTraits)) {
+    if (Array.isArray(props.effect?.config?.traitEntries)) {
+      props.effect.config.traitEntries = props.effect.config.traitEntries.filter(e => e.name !== traitName);
+      if (props.effect.config.traitEntries.length === 0) {
+        const defCat = props.effect?.config?.traitCategory || 'abilities';
+        const defaultT = cfg.value?.categories?.[defCat]?.traits?.[0] || 'Strength';
+        props.effect.config.traitEntries = [{ category: defCat, name: defaultT, ranks: 1 }];
+      }
+      props.effect.config.selectedTraits = props.effect.config.traitEntries.map(e => e.name);
+      props.effect.config.traitName = props.effect.config.selectedTraits[0];
+    } else if (Array.isArray(props.effect?.config?.selectedTraits)) {
       props.effect.config.selectedTraits = props.effect.config.selectedTraits.filter(t => t !== traitName);
       if (props.effect.config.selectedTraits.length === 0) {
         const defaultT = cfg.value?.categories?.[props.effect?.config?.traitCategory || 'abilities']?.traits?.[0] || 'Strength';

@@ -102,7 +102,30 @@
 
         <!-- Standard or Array -->
         <template v-else>
-          <div class="ledger-row">
+          <template v-if="builderStore.currentEditingEffect?.baseEffect === 'Enhanced Trait' && activeEffCost.enhancedBreakdown">
+            <div class="ledger-row">
+              <span class="ledger-label">Base Effect (Enhanced Traits):</span>
+              <span class="ledger-val font-mono">{{ activeEffCost.basePointCost }} PP</span>
+            </div>
+            <div
+              v-for="(item, eIdx) in activeEffCost.enhancedBreakdown.items"
+              :key="`${item.category}-${item.name}-${eIdx}`"
+              class="sub-breakdown-row"
+            >
+              <span class="sub-name-txt">• {{ item.name }} +{{ item.ranks }}:</span>
+              <span class="sub-cost-txt font-mono">
+                {{ Number.isInteger(item.rawPP) ? `${item.rawPP} PP` : `${Number(item.rawPP.toFixed(2))} PP` }}
+              </span>
+            </div>
+            <div
+              v-if="Math.abs(activeEffCost.enhancedBreakdown.rawTotalPP - activeEffCost.basePointCost) > 1e-6"
+              class="sub-breakdown-row"
+            >
+              <span class="sub-name-txt">• Rounded up from {{ Number(activeEffCost.enhancedBreakdown.rawTotalPP.toFixed(2)) }} PP</span>
+              <span class="sub-cost-txt font-mono">{{ activeEffCost.basePointCost }} PP</span>
+            </div>
+          </template>
+          <div v-else class="ledger-row">
             <span class="ledger-label">
               Base Effect ({{ activeEffCost.divisor ? `1 PP/${activeEffCost.divisor} Rk` : `${activeEffCost.netPerRank} PP/Rk` }} × {{ builderStore.currentEditingEffect?.ranks ?? builderStore.currentEditingEffect?.rank ?? builderStore.power.mainEffect?.ranks ?? 1 }} Rk):
             </span>

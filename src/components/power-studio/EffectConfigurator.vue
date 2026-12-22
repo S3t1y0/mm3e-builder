@@ -148,7 +148,12 @@
 
 <script setup>
 import { computed, watch, onMounted } from 'vue';
-import { CONFIGURABLE_EFFECTS, normalizeEffect } from '../../rules/powerEngine.js';
+import {
+  CONFIGURABLE_EFFECTS,
+  normalizeEffect,
+  calculateEffectCost,
+  getEnhancedTraitEntries
+} from '../../rules/powerEngine.js';
 import { useCustomSubModalHost } from './configs/useCustomSubModal.js';
 
 import EnhancedTraitConfig from './configs/EnhancedTraitConfig.vue';
@@ -247,27 +252,8 @@ const getConfigIcon = computed(() => {
   }
 });
 
-const selectedTraitsList = computed(() => {
-  const c = props.effect?.config;
-  if (!c) return [];
-  if (Array.isArray(c.selectedTraits) && c.selectedTraits.length > 0) {
-    return c.selectedTraits;
-  }
-  if (c.traitName) return [c.traitName];
-  return ['Strength'];
-});
-
-const calculatedBaseCostDisplay = computed(() => {
-  const cat = props.effect?.config?.traitCategory || 'abilities';
-  const count = selectedTraitsList.value.length;
-  if (cat === 'abilities') return `${count * 2} PP/Rank (${count} × 2 PP)`;
-  if (cat === 'defenses') return `${count} PP/Rank (${count} × 1 PP)`;
-  if (cat === 'advantages') return `${count} PP/Rank (${count} × 1 PP)`;
-  if (cat === 'skills') {
-    const ppPerRank = count * 0.5;
-    return `${ppPerRank} PP/Rank (${count} skills @ 0.5 PP)`;
-  }
-  return `${props.effect.baseCost || 1} PP/Rank`;
+const enhancedEntries = computed(() => {
+  return getEnhancedTraitEntries(props.effect?.config, props.effect?.ranks || 1);
 });
 
 const getConfigSummaryText = computed(() => {
@@ -277,11 +263,11 @@ const getConfigSummaryText = computed(() => {
 
   switch (base) {
     case 'Enhanced Trait': {
-      const cat = c.traitCategory || 'abilities';
-      const targets = selectedTraitsList.value;
-      const targetsStr = targets.length <= 2 ? targets.join(', ') : `${targets[0]}, ${targets[1]} +${targets.length - 2} more`;
-      const costStr = calculatedBaseCostDisplay.value;
-      return `Targets: ${targetsStr} (${cat}) • ${costStr}`;
+      const entries = enhancedEntries.value;
+      const catCount = new Set(entries.map(e => e.category)).size;
+      const costObj = calculateEffectCost(props.effect);
+      const catText = `${catCount} ${catCount === 1 ? 'category' : 'categories'}`;
+      return `${entries.length} ${entries.length === 1 ? 'target' : 'targets'} (${catText}) • Base: ${costObj.basePointCost} PP • Total: ${costObj.totalCost} PP`;
     }
     case 'Senses': {
       const count = (c.selectedFaculties || []).length;

@@ -1,4 +1,11 @@
-import { CONFIGURABLE_EFFECTS, BASE_EFFECTS, EXTRAS, FLAWS } from '../data/index.js';
+import {
+  CONFIGURABLE_EFFECTS,
+  BASE_EFFECTS,
+  EXTRAS,
+  FLAWS,
+  getEnhancedTraitEntries,
+  calculateEnhancedTraitBreakdown
+} from '../data/index.js';
 import { normalizeEffect, normalizePower, normalizeModifier } from './powerNormalizer.js';
 import { getCombatSkillBonus } from './skills.js';
 
@@ -40,22 +47,19 @@ export function calculateEffectCost(effect, activationCost = 0) {
   const netPerRank = norm.baseCost + perRankModifier;
   let basePointCost = 0;
   let divisor = null;
+  let enhancedBreakdown = null;
 
-  // Enhanced Trait (Skills) rule: 1 PP per 2 ranks (ratio 1:2, step 0 on PP:R ladder per skill)
-  if (norm.baseEffect === 'Enhanced Trait' && norm.config?.traitCategory === 'skills') {
-    const targets = Array.isArray(norm.config?.selectedTraits) && norm.config.selectedTraits.length > 0
-      ? norm.config.selectedTraits
-      : [norm.config?.traitName || 'Acrobatics'];
-    const skillCount = targets.length;
-    const totalRanks = skillCount * norm.ranks;
-    const step = Math.round(perRankModifier);
-    if (step >= 1) {
-      basePointCost = step * totalRanks;
-      divisor = null;
-    } else {
-      divisor = 2 - step;
-      basePointCost = Math.ceil(totalRanks / divisor);
-    }
+  // Enhanced Trait RAW multi-category rule: each trait uses its own base PP/rank ladder
+  // and per-rank modifiers shift each trait's ladder; fractional totals round up once.
+  if (norm.baseEffect === 'Enhanced Trait') {
+    const entries = getEnhancedTraitEntries(norm.config, norm.ranks);
+    enhancedBreakdown = calculateEnhancedTraitBreakdown(
+      entries,
+      perRankModifier,
+      norm.config?.customItems || []
+    );
+    basePointCost = enhancedBreakdown.basePointCost;
+    divisor = null;
   } else if (netPerRank >= 1) {
     basePointCost = netPerRank * norm.ranks;
   } else {
@@ -63,8 +67,8 @@ export function calculateEffectCost(effect, activationCost = 0) {
     basePointCost = Math.ceil(norm.ranks / divisor);
   }
 
-  const effectiveNetPerRank = (norm.baseEffect === 'Enhanced Trait' && norm.config?.traitCategory === 'skills')
-    ? (divisor ? 0 : Math.round(perRankModifier) * (Array.isArray(norm.config?.selectedTraits) && norm.config.selectedTraits.length > 0 ? norm.config.selectedTraits.length : 1))
+  const effectiveNetPerRank = norm.baseEffect === 'Enhanced Trait'
+    ? basePointCost
     : netPerRank;
 
   const calculatedTotal = basePointCost + flatTotal;
@@ -75,7 +79,8 @@ export function calculateEffectCost(effect, activationCost = 0) {
     basePointCost,
     flatTotal,
     totalCost: finalTotal,
-    divisor
+    divisor,
+    ...(enhancedBreakdown ? { enhancedBreakdown } : {})
   };
 }
 

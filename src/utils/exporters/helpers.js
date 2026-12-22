@@ -398,6 +398,8 @@ export function formatEffectDetails(eff) {
       parts.push(`Modes: ${names.join(', ')}`);
     } else if (Array.isArray(cfg.senses) && cfg.senses.length) {
       parts.push(`Senses: ${cfg.senses.join(', ')}`);
+    } else if (Array.isArray(cfg.traitEntries) && cfg.traitEntries.length) {
+      parts.push(`Targets: ${cfg.traitEntries.map(e => `${e.name} +${e.ranks}`).join(', ')}`);
     } else if (Array.isArray(cfg.selectedTraits) && cfg.selectedTraits.length) {
       parts.push(`Targets: ${cfg.selectedTraits.join(', ')}`);
     } else if (cfg.traitName || cfg.trait) {

@@ -1,5 +1,148 @@
 import { ADVANTAGES } from '../rules/advantages.js';
 
+export const ENHANCED_TRAIT_CATEGORY_ORDER = ['abilities', 'defenses', 'skills', 'advantages'];
+
+const ENHANCED_TRAIT_BASE_STEPS = {
+  abilities: 2,
+  defenses: 1,
+  skills: 0,
+  advantages: 1
+};
+
+export function getAdvantageRankRule(name) {
+  const key = String(name || '').trim().toLowerCase();
+  const match = ADVANTAGES.find(a => a.name.toLowerCase() === key);
+  if (!match) return { ranked: true, maxRanks: null };
+  return {
+    ranked: match.ranked === true,
+    maxRanks: Number.isFinite(match.maxRanks) ? match.maxRanks : null
+  };
+}
+
+export function normalizeTraitEntryRank(category, name, rawRanks = 1) {
+  let ranks = Math.max(1, parseInt(rawRanks, 10) || 1);
+  if (category === 'advantages') {
+    const rule = getAdvantageRankRule(name);
+    if (!rule.ranked) return 1;
+    if (rule.maxRanks && ranks > rule.maxRanks) ranks = rule.maxRanks;
+  }
+  return ranks;
+}
+
+export function inferTraitCategory(traitName, cfg = null, customItems = []) {
+  const key = String(traitName || '').trim().toLowerCase();
+  if (!key) return 'abilities';
+
+  const customMatch = (customItems || []).find(
+    c => String(c.id || '').toLowerCase() === key || String(c.name || '').toLowerCase() === key
+  );
+  if (customMatch?.category && ENHANCED_TRAIT_CATEGORY_ORDER.includes(customMatch.category)) {
+    return customMatch.category;
+  }
+
+  const cats = cfg?.categories || CONFIGURABLE_EFFECTS?.['Enhanced Trait']?.categories || {};
+  for (const catKey of ENHANCED_TRAIT_CATEGORY_ORDER) {
+    const traits = cats[catKey]?.traits || [];
+    if (traits.some(t => String(t).toLowerCase() === key)) {
+      return catKey;
+    }
+  }
+  return 'abilities';
+}
+
+export function getEnhancedTraitEntries(config = {}, fallbackRanks = 1) {
+  const c = config && typeof config === 'object' ? config : {};
+  const customItems = Array.isArray(c.customItems) ? c.customItems : [];
+  const cfg = CONFIGURABLE_EFFECTS?.['Enhanced Trait'];
+  const defaultCat = ENHANCED_TRAIT_CATEGORY_ORDER.includes(c.traitCategory)
+    ? c.traitCategory
+    : 'abilities';
+
+  const rawList = [];
+  if (Array.isArray(c.traitEntries) && c.traitEntries.length > 0) {
+    for (const item of c.traitEntries) {
+      if (!item || !String(item.name || '').trim()) continue;
+      const cat = ENHANCED_TRAIT_CATEGORY_ORDER.includes(item.category)
+        ? item.category
+        : inferTraitCategory(item.name, cfg, customItems);
+      rawList.push({
+        category: cat,
+        name: String(item.name).trim(),
+        ranks: normalizeTraitEntryRank(cat, item.name, item.ranks ?? fallbackRanks)
+      });
+    }
+  } else {
+    const legacyNames = Array.isArray(c.selectedTraits) && c.selectedTraits.length > 0
+      ? c.selectedTraits
+      : [c.traitName || 'Strength'];
+    for (const rawName of legacyNames) {
+      const name = String(rawName || '').trim();
+      if (!name) continue;
+      const cat = ENHANCED_TRAIT_CATEGORY_ORDER.includes(c.traitCategory)
+        ? defaultCat
+        : inferTraitCategory(name, cfg, customItems);
+      rawList.push({
+        category: cat,
+        name,
+        ranks: normalizeTraitEntryRank(cat, name, fallbackRanks)
+      });
+    }
+  }
+
+  const seen = new Set();
+  const deduped = [];
+  for (const entry of rawList) {
+    const k = `${entry.category}::${entry.name.toLowerCase()}`;
+    if (seen.has(k)) continue;
+    seen.add(k);
+    deduped.push(entry);
+  }
+  return deduped;
+}
+
+export function getTraitBaseLadderStep(entry, customItems = []) {
+  const name = String(entry?.name || '').trim();
+  const custom = (customItems || []).find(c => c.id === name || c.name === name);
+  if (custom && (custom.cost !== undefined || custom.pts !== undefined)) {
+    const val = Number(custom.cost ?? custom.pts);
+    if (Number.isFinite(val)) {
+      if (val === 0.5) return 0;
+      return Math.round(val);
+    }
+  }
+  return ENHANCED_TRAIT_BASE_STEPS[entry?.category] ?? 2;
+}
+
+export function calculateEnhancedTraitBreakdown(entries = [], perRankModifier = 0, customItems = []) {
+  const stepMod = Math.round(Number(perRankModifier) || 0);
+  let rawTotalPP = 0;
+  const items = entries.map(entry => {
+    const ranks = normalizeTraitEntryRank(entry.category, entry.name, entry.ranks);
+    const baseStep = getTraitBaseLadderStep(entry, customItems);
+    const netStep = baseStep + stepMod;
+    let rawPP = 0;
+    let divisor = null;
+    if (netStep >= 1) {
+      rawPP = netStep * ranks;
+    } else {
+      divisor = 2 - netStep;
+      rawPP = ranks / divisor;
+    }
+    rawTotalPP += rawPP;
+    return {
+      category: entry.category,
+      name: entry.name,
+      ranks,
+      baseStep,
+      netStep,
+      divisor,
+      rawPP
+    };
+  });
+  const basePointCost = items.length > 0 ? Math.max(0, Math.ceil(rawTotalPP - 1e-9)) : 0;
+  return { items, rawTotalPP, basePointCost };
+}
+
 export const CONFIGURABLE_EFFECTS = {
   'Illusion': {
     type: 'senses_multiselect',
@@ -30,6 +173,7 @@ export const CONFIGURABLE_EFFECTS = {
         id: 'abilities',
         label: 'Ability (+2 PP/Rank)',
         cost: 2,
+        ladderStep: 2,
         costDisplay: '2 PP/Rank',
         traits: ['Strength', 'Agility', 'Fighting', 'Awareness', 'Stamina', 'Dexterity', 'Intellect', 'Presence']
       },
@@ -37,6 +181,7 @@ export const CONFIGURABLE_EFFECTS = {
         id: 'defenses',
         label: 'Defense (+1 PP/Rank)',
         cost: 1,
+        ladderStep: 1,
         costDisplay: '1 PP/Rank',
         traits: ['Dodge', 'Parry', 'Fortitude', 'Toughness', 'Will']
       },
@@ -44,6 +189,7 @@ export const CONFIGURABLE_EFFECTS = {
         id: 'skills',
         label: 'Skill (+1 PP / 2 Ranks)',
         cost: 0.5,
+        ladderStep: 0,
         costDisplay: '1 PP per 2 Ranks',
         traits: [
           'Acrobatics', 'Athletics', 'Close Combat', 'Deception', 'Expertise',
@@ -55,6 +201,7 @@ export const CONFIGURABLE_EFFECTS = {
         id: 'advantages',
         label: 'Advantage (+1 PP/Rank)',
         cost: 1,
+        ladderStep: 1,
         costDisplay: '1 PP/Rank',
         traits: ADVANTAGES.map(a => a.name)
       }
@@ -63,21 +210,9 @@ export const CONFIGURABLE_EFFECTS = {
     defaultTrait: 'Strength',
     defaultTraits: ['Strength'],
     computeCost: (config) => {
-      const cat = config?.traitCategory || 'abilities';
-      const targets = Array.isArray(config?.selectedTraits) && config.selectedTraits.length > 0
-        ? config.selectedTraits
-        : [config?.traitName || 'Strength'];
-      let total = 0;
-      const defaultCategoryCost = cat === 'defenses' ? 1 : (cat === 'advantages' ? 1 : (cat === 'skills' ? 0.5 : 2));
-      targets.forEach(t => {
-        const custom = (config?.customItems || []).find(c => c.id === t || c.name === t);
-        if (custom && (custom.cost !== undefined || custom.pts !== undefined)) {
-          total += Number(custom.cost ?? custom.pts);
-        } else {
-          total += defaultCategoryCost;
-        }
-      });
-      return Math.max(0.5, total);
+      const entries = getEnhancedTraitEntries(config, 1);
+      const breakdown = calculateEnhancedTraitBreakdown(entries, 0, config?.customItems || []);
+      return Math.max(0.5, breakdown.rawTotalPP);
     }
   },
 

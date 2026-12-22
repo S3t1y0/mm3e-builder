@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
 import { max, sum } from 'radash';
-import { calculatePowerTotalCost, normalizePower, createEmptyPower, createEmptyEffect } from '../rules/powerEngine.js';
+import { calculatePowerTotalCost, normalizePower, createEmptyPower, createEmptyEffect, getEnhancedTraitEntries } from '../rules/powerEngine.js';
 import { compileTargetedAttacks, calculateDegrees } from '../rules/attacks.js';
 import { ARCHETYPES } from '../rules/archetypes.js';
 import { calculateConditionModifiers, resolveActiveConditionSet, evaluateDyingFortitudeCheck, DYING_DC, DEATH_FAILURE_LIMIT } from '../rules/conditions.js';
@@ -178,19 +178,20 @@ export const useHeroStore = defineStore('hero', {
 
       for (const eff of this.activeEffects) {
         const base = (eff.baseEffect || eff.effectType || eff.name || '').trim().toLowerCase();
-        const isEnhanced = base === 'enhanced trait' || (eff.config?.traitCategory && base.startsWith('enhanced'));
+        const hasTraitEntries = Array.isArray(eff.config?.traitEntries) && eff.config.traitEntries.length > 0;
+        const isEnhanced = base === 'enhanced trait' || ((eff.config?.traitCategory || hasTraitEntries) && base.startsWith('enhanced'));
         if (!isEnhanced) continue;
 
-        const category = (eff.config?.traitCategory || 'abilities').toLowerCase();
-        const targets = Array.isArray(eff.config?.selectedTraits) && eff.config.selectedTraits.length > 0
-          ? eff.config.selectedTraits
-          : [(eff.config?.traitName || eff.config?.trait || 'Strength')];
-        const ranks = parseInt(eff.ranks, 10) || 0;
-        if (ranks <= 0) continue;
+        const fallbackRanks = parseInt(eff.ranks, 10) || 0;
+        const entries = getEnhancedTraitEntries(eff.config, fallbackRanks > 0 ? fallbackRanks : 1);
 
-        for (const rawTraitName of targets) {
-          const tName = (rawTraitName || '').trim();
-          if (!tName) continue;
+        for (const entry of entries) {
+          const category = (entry.category || 'abilities').toLowerCase();
+          const tName = (entry.name || '').trim();
+          const ranks = hasTraitEntries
+            ? (parseInt(entry.ranks, 10) || 0)
+            : (fallbackRanks > 0 ? (parseInt(entry.ranks, 10) || fallbackRanks) : 0);
+          if (!tName || ranks <= 0) continue;
 
           if (category === 'abilities') {
             const code = abilityMap[tName.toLowerCase()] || tName.toUpperCase();

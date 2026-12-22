@@ -1,4 +1,4 @@
-import { BASE_EFFECTS, CONFIGURABLE_EFFECTS, EXTRAS, FLAWS } from './powerEngine.js';
+import { BASE_EFFECTS, CONFIGURABLE_EFFECTS, EXTRAS, FLAWS, getEnhancedTraitEntries } from './powerEngine.js';
 import { MEASUREMENT_DISTANCE_TABLE, formatMeasurementDistance } from './powerCalculator.js';
 
 export { MEASUREMENT_DISTANCE_TABLE };
@@ -377,10 +377,8 @@ export function getDynamicEffectRuleSummary(effect) {
   }
 
   if (baseKey === 'enhanced trait') {
-    const targets = Array.isArray(c.selectedTraits) && c.selectedTraits.length > 0
-      ? c.selectedTraits
-      : [c.traitName || 'Strength'];
-    return [`Increases designated traits (${targets.map(t => `${t} +${ranks}`).join(', ')}) while sustained.`];
+    const entries = getEnhancedTraitEntries(c, ranks);
+    return [`Increases designated traits (${entries.map(e => `${e.name} +${e.ranks}`).join(', ')}) while sustained.`];
   }
 
   if (baseKey === 'move object') {

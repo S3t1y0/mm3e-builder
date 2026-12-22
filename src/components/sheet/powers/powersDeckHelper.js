@@ -1,6 +1,6 @@
 import { useHeroStore } from '../../../stores/heroStore.js';
 import { useUiStore } from '../../../stores/uiStore.js';
-import { BASE_EFFECTS, EXTRAS, FLAWS, CONFIGURABLE_EFFECTS, calculatePowerTotalCost, hasResistanceCheck } from '../../../rules/powerEngine.js';
+import { BASE_EFFECTS, EXTRAS, FLAWS, CONFIGURABLE_EFFECTS, calculatePowerTotalCost, hasResistanceCheck, getEnhancedTraitEntries } from '../../../rules/powerEngine.js';
 import { sendFeatureToVTT } from '../../../services/vttBridge.js';
 
 
@@ -104,11 +104,7 @@ export function getEffectConfigDetails(eff) {
   }
 
   if (base === 'Enhanced Trait') {
-    const cat = c.traitCategory || 'abilities';
-    const targets = Array.isArray(c.selectedTraits) && c.selectedTraits.length > 0
-      ? c.selectedTraits
-      : [c.traitName || 'Strength'];
-    const ranks = eff.ranks || 1;
+    const entries = getEnhancedTraitEntries(c, eff.ranks || 1);
     const catLabels = {
       abilities: 'Abilities',
       defenses: 'Defenses',
@@ -121,20 +117,24 @@ export function getEffectConfigDetails(eff) {
       skills: 'ri-tools-line',
       advantages: 'ri-award-line'
     };
+    const uniqueCats = [...new Set(entries.map(e => e.category))];
+    const badgeLabel = uniqueCats.length > 1
+      ? `${uniqueCats.length} Categories`
+      : (catLabels[uniqueCats[0]] || 'Traits');
 
     return {
       type: 'enhanced_trait',
       title: '',
-      badge: `${catLabels[cat] || 'Traits'} (+${ranks})`,
-      quickText: targets.map(t => `${t} +${ranks}`).join(', '),
-      items: targets.map(t => {
-        const custom = (c.customItems || []).find(ci => ci.name === t || ci.id === t);
+      badge: badgeLabel,
+      quickText: entries.map(e => `${e.name} +${e.ranks}`).join(', '),
+      items: entries.map(entry => {
+        const custom = (c.customItems || []).find(ci => ci.name === entry.name || ci.id === entry.name);
         return {
-          name: t,
-          ranks: ranks,
-          category: custom?.category || catLabels[cat] || cat,
-          desc: custom?.desc || `Superhumanly enhances ${t} by +${ranks} rank${ranks > 1 ? 's' : ''}, applying to all associated checks and rolls.`,
-          icon: custom?.icon || catIcons[cat] || 'ri-shield-star-line',
+          name: entry.name,
+          ranks: entry.ranks,
+          category: custom?.category || catLabels[entry.category] || entry.category,
+          desc: custom?.desc || `Superhumanly enhances ${entry.name} by +${entry.ranks} rank${entry.ranks > 1 ? 's' : ''}, applying to all associated checks and rolls.`,
+          icon: custom?.icon || catIcons[entry.category] || 'ri-shield-star-line',
           isCustom: custom?.isCustom || false
         };
       })

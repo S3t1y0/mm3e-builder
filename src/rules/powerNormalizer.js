@@ -1,4 +1,11 @@
-import { BASE_EFFECTS, CONFIGURABLE_EFFECTS, EXTRAS, FLAWS } from '../data/index.js';
+import {
+  BASE_EFFECTS,
+  CONFIGURABLE_EFFECTS,
+  EXTRAS,
+  FLAWS,
+  ENHANCED_TRAIT_CATEGORY_ORDER,
+  getEnhancedTraitEntries
+} from '../data/index.js';
 
 /**
  * Checks whether an effect requires a resistance check according to M&M 3e rules.
@@ -523,11 +530,16 @@ export function normalizeEffect(rawEffect) {
         eff.config.senses = [...(cfg.defaultSenses || ['Visual'])];
       }
     } else if (cfg.type === 'trait_picker') {
-      eff.config.traitCategory = eff.config.traitCategory || cfg.defaultCategory || 'abilities';
-      if (!Array.isArray(eff.config.selectedTraits) || eff.config.selectedTraits.length === 0) {
-        eff.config.selectedTraits = eff.config.traitName ? [eff.config.traitName] : [cfg.defaultTrait || 'Strength'];
+      const entries = getEnhancedTraitEntries(eff.config, eff.ranks || 1);
+      const safeEntries = entries.length > 0
+        ? entries
+        : [{ category: cfg.defaultCategory || 'abilities', name: cfg.defaultTrait || 'Strength', ranks: Math.max(1, parseInt(eff.ranks, 10) || 1) }];
+      eff.config.traitEntries = safeEntries;
+      eff.config.selectedTraits = safeEntries.map(e => e.name);
+      eff.config.traitName = safeEntries[0].name;
+      if (!ENHANCED_TRAIT_CATEGORY_ORDER.includes(eff.config.traitCategory)) {
+        eff.config.traitCategory = safeEntries[0].category || cfg.defaultCategory || 'abilities';
       }
-      eff.config.traitName = eff.config.selectedTraits[0] || cfg.defaultTrait || 'Strength';
     } else if (cfg.type === 'affliction_builder') {
       eff.config.resistance = eff.config.resistance || eff.resistance || cfg.defaultResistance || 'Fortitude';
       eff.config.preset = eff.config.preset || 'stun';

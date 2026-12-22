@@ -149,7 +149,8 @@
             <div class="base-title-row">
               <span class="base-effect-title">{{ effect.baseEffect || 'Damage' }}</span>
               <span class="base-effect-meta">
-                {{ currentBaseInfo?.category || 'Effect' }} &bull; {{ currentBaseInfo?.cost || 1 }} PP / Rank
+                {{ currentBaseInfo?.category || 'Effect' }} &bull;
+                {{ effect.baseEffect === 'Enhanced Trait' ? 'Varies by Trait' : `${currentBaseInfo?.cost || 1} PP / Rank` }}
               </span>
             </div>
           </div>
@@ -164,8 +165,8 @@
         </div>
 
         <div class="hero-right">
-          <!-- Rank Stepper with numeric typing -->
-          <div class="rank-stepper-box">
+          <!-- Rank Stepper with numeric typing (hidden for Enhanced Trait, which uses per-trait ranks) -->
+          <div v-if="effect.baseEffect !== 'Enhanced Trait'" class="rank-stepper-box">
             <span class="rank-lbl">Rank</span>
             <div class="rank-stepper-row">
               <button

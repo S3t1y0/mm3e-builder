@@ -1,4 +1,4 @@
-import { BASE_EFFECTS, CONFIGURABLE_EFFECTS, calculatePowerTotalCost, calculateEffectCost } from './powerEngine.js';
+import { BASE_EFFECTS, CONFIGURABLE_EFFECTS, calculatePowerTotalCost, calculateEffectCost, getEnhancedTraitEntries } from './powerEngine.js';
 import {
   resolveEffectRulesBlock,
   formatTimeRank,
@@ -226,10 +226,8 @@ export function resolveSpecialConfig(effect) {
   }
 
   if (baseKey === 'enhanced trait') {
-    const targets = Array.isArray(c.selectedTraits) && c.selectedTraits.length > 0
-      ? c.selectedTraits
-      : [c.traitName || 'Strength'];
-    return `Enhanced: ${targets.map(t => `${t} +${ranks}`).join(', ')}`;
+    const entries = getEnhancedTraitEntries(c, ranks);
+    return `Enhanced: ${entries.map(e => `${e.name} +${e.ranks}`).join(', ')}`;
   }
 
   if (baseKey === 'movement') {
